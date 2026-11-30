@@ -1,13 +1,11 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
-let harness = fs.readFileSync(path.join(root, 'scripts/test_web_platform_fixes.js'), 'utf8');
-harness = harness.slice(0, harness.lastIndexOf('\n(async () => {'));
-harness = harness.replace("style: { setProperty() {} }, textContent: '', innerHTML: '',", `style: { setProperty() {} }, textContent: '', _html: '', _buttons: [],
-get innerHTML(){return this._html;}, set innerHTML(v){this._html=v;this._buttons=[...v.matchAll(/data-i="(\\d+)"/g)].map(m=>({dataset:{i:m[1]}}));},`);
-harness = harness.replace("querySelectorAll: () => [], appendChild() {},", "querySelectorAll(selector){return selector==='button'?this._buttons:[];}, appendChild() {},");
-harness = harness.replace("vm.runInContext(code, context,", "vm.runInContext(code.replace('boxEl.innerHTML=ch.map', 'window.__balanceChoices=ch; boxEl.innerHTML=ch.map'), context,");
-const make = new Function('require', '__dirname', harness + '\nreturn environment;')(require, path.join(root, 'scripts'));
+const { environment } = require('./test_web_platform_fixes.js');
+const gameScript = new (require('node:vm').Script)(fs.readFileSync(path.join(root, 'index.html'), 'utf8')
+  .match(/<script(?![^>]*src=)[^>]*>([\s\S]*?)<\/script>/i)[1]
+  .replace('boxEl.innerHTML=ch.map', 'window.__balanceChoices=ch; boxEl.innerHTML=ch.map'));
+const make = () => environment({ gameScript });
 function battle(e){
   return e.run(`(()=>{
     const g=G,p=g.p,dt=1/(__run.fps||30),max=__run.seconds||1800;let steps=0,choices=[],waves=[],prevWave=0;

@@ -34,9 +34,10 @@ const mockCv = {
 };
 
 const mockEl = {
-  style: {},
+  style: { setProperty: ()=>{} },
   classList: { add: ()=>{}, remove: ()=>{}, toggle: ()=>{}, contains: ()=>false },
   textContent: '', innerHTML: '', addEventListener: ()=>{},
+  querySelector: () => mockEl, querySelectorAll: () => [], setAttribute: ()=>{},
   getBoundingClientRect: () => ({ left: 0, top: 0, width: 400, height: 800 }),
   focus: ()=>{}, blur: ()=>{}, remove: ()=>{}
 };

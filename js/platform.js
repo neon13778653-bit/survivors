@@ -20,6 +20,13 @@
     interstitialCooldown: 60000, // 60s cooldown between mid-roll ads
 
     /**
+     * Returns true only when running inside a portal/messenger with a real Ad SDK
+     */
+    hasAdSdk() {
+      return this.type !== 'web';
+    },
+
+    /**
      * Platform detection and SDK initialization
      */
     init() {
@@ -436,10 +443,16 @@
      */
     _setupAudioUnlock() {
       const unlock = () => {
+        if (window.Sfx && typeof window.Sfx.init === 'function') {
+          window.Sfx.init(true);
+        }
         if (window.Sfx && window.Sfx.ctx && window.Sfx.ctx.state === 'suspended') {
           window.Sfx.ctx.resume().then(() => {
             console.log('[Platform] AudioContext unlocked successfully');
-          });
+          }).catch(() => {});
+        }
+        if (window.Bgm && typeof window.Bgm.unlock === 'function' && !window.Bgm.unlocked) {
+          window.Bgm.unlock();
         }
       };
       window.addEventListener('pointerdown', unlock, { passive: true });

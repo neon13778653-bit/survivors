@@ -10,7 +10,7 @@ const code = html.match(/<script(?![^>]*src=)[^>]*>([\s\S]*?)<\/script>/i)[1];
 const bridge = fs.readFileSync(path.join(root, 'js/platform.js'), 'utf8');
 const flush = async () => { for (let i = 0; i < 20; i++) await Promise.resolve(); };
 
-function environment({ local = null, search = '', sdk = null } = {}) {
+function environment({ local = null, search = '', sdk = null, gameScript = code, width = 400, height = 800 } = {}) {
   let now = 0, nextTimer = 0;
   const timers = new Map(), images = [], elements = new Map(), events = new Map();
   const storage = new Map(local ? [['surv_save', JSON.stringify(local)]] : []);
@@ -29,17 +29,28 @@ function environment({ local = null, search = '', sdk = null } = {}) {
   function element(id) {
     if (elements.has(id)) return elements.get(id);
     const classes = new Set();
+    let markup = '', buttons = [];
     const el = {
-      style: { setProperty() {} }, textContent: '', innerHTML: '',
+      style: { setProperty() {} }, textContent: '',
+      get innerHTML() { return markup; },
+      set innerHTML(value) {
+        markup = value;
+        if (id === 'levelup-cards-box') {
+          buttons = [...value.matchAll(/data-i="(\d+)"/g)].map(match => ({ dataset: { i: match[1] } }));
+        } else if (id === 'craft-body') {
+          buttons = [...value.matchAll(/<button\b([^>]*data-upstat="([^"]+)"[^>]*data-cost="(\d+)"[^>]*)>/g)]
+            .map(([,attrs,upstat,cost]) => ({ dataset: { upstat, cost }, disabled:/\sdisabled(?:\s|=|$)/.test(attrs) }));
+        }
+      },
       classList: {
         add: (...names) => names.forEach(n => classes.add(n)),
         remove: (...names) => names.forEach(n => classes.delete(n)),
         contains: name => classes.has(name),
         toggle(name, force = !classes.has(name)) { if (force) classes.add(name); else classes.delete(name); }
       },
-      addEventListener() {}, querySelector: selector => element(id + selector),
-      querySelectorAll: () => [], appendChild() {}, setAttribute() {},
-      getBoundingClientRect: () => ({ left: 0, top: 0, right: 400, bottom: 800, width: 400, height: 800 }),
+      addEventListener() {}, closest: () => null, querySelector: selector => element(id + selector),
+      querySelectorAll: selector => selector === 'button' || (id==='craft-body' && selector==='[data-upstat]') ? buttons : [], appendChild() {}, setAttribute() {},
+      getBoundingClientRect: () => ({ left: 0, top: 0, right: width, bottom: height, width, height }),
       getContext: () => new CanvasRenderingContext2D(), focus() {}, blur() {}, remove() {}
     };
     elements.set(id, el);
@@ -61,13 +72,14 @@ function environment({ local = null, search = '', sdk = null } = {}) {
     NodeFilter: { SHOW_TEXT: 4 }, CanvasRenderingContext2D,
     URLSearchParams, location: { search }, performance: { now: () => now },
     setTimeout: (fn, delay = 0) => { timers.set(++nextTimer, { fn, due: now + delay }); return nextTimer; },
-    clearTimeout: id => timers.delete(id), innerWidth: 400, innerHeight: 800
+    clearTimeout: id => timers.delete(id), innerWidth: width, innerHeight: height
   };
   context.window = context;
   if (sdk) context.FBInstant = sdk;
   vm.createContext(context);
   vm.runInContext(bridge, context, { filename: 'js/platform.js' });
-  vm.runInContext(code, context, { filename: 'index.html inline script' });
+  if (typeof gameScript === 'string') gameScript = new vm.Script(gameScript, { filename: 'index.html inline script' });
+  gameScript.runInContext(context);
   let readyCalls = 0;
   context.Platform.gameReady = () => { readyCalls++; };
   function advance(ms) {
@@ -84,7 +96,7 @@ function environment({ local = null, search = '', sdk = null } = {}) {
   return {
     context, element, images, timers, storage, advance,
     run: source => vm.runInContext(source, context),
-    emit: event => (events.get(event) || []).forEach(fn => fn({ code: 'Digit1', preventDefault() {} })),
+    emit: (event, code = 'Digit1') => (events.get(event) || []).forEach(fn => fn({ code, preventDefault() {} })),
     loaders: () => images.filter(img => img.onload && img.onload === img.onerror),
     readyCalls: () => readyCalls,
     async loadAll() { this.loaders().forEach(img => img.onload()); advance(200); await flush(); }
@@ -231,7 +243,10 @@ function testIcons() {
   }
 }
 
+if (typeof module !== 'undefined') module.exports = { environment };
+
 (async () => {
+  if (require.main !== module) return;
   for (const test of [testLoading,testProgression,testLifecycleAndAds,testCloudStartup,testIcons]) {
     await test();
     console.log(`PASS ${test.name}`);
