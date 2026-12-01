@@ -507,5 +507,56 @@ async function testAccountXpAndUnlocks(){
  e.run("openModal('modal-profile')");
  assert.ok(e.element('profile-body').innerHTML.includes('prof-roadmap-list'),'Profile must render unlock roadmap');
 }
-(async()=>{for(const test of [testFrameTransitions,testRevive,testDamageAndStats,testEconomyAndRarity,testSecondaryAndWaves,testGroundDamageAndHealing,testEvolutionSlots,testCadenceAndRefund,testAdaptiveDifficultyAndFixes,testPlaytestAuditFixes,testTesterFeedbackFixes,testAccountXpAndUnlocks]){await test();console.log('PASS '+test.name);}})().catch(e=>{console.error(e);process.exitCode=1;});
+
+async function testEndingCutscene(){
+ const e=await fresh();
+ // 1. Winning Chapter 1 or Chapter 2 must NOT trigger the game-ending cutscene
+ e.run("save.unlockedLvls=[1,2,3];save.accLv=20;selectedLvlIdx=0;startGame();G.wave=30;die(true);");
+ assert.equal(e.run('isEndingCutsceneOpen()'),false,'Ch1 victory must not open final ending cutscene');
+ e.run("quitToMenu();selectedLvlIdx=1;startGame();G.wave=40;die(true);");
+ assert.equal(e.run('isEndingCutsceneOpen()'),false,'Ch2 victory must not open final ending cutscene');
+
+ // 2. Winning Chapter 3 Wave 50 MUST open ending cutscene (Act 0 -> 1 -> 2 -> Finale Card)
+ e.run("quitToMenu();selectedLvlIdx=2;save.inv=Object.keys(ITEMS);save.equip.weapon='m_astral';startGame();G.wave=50;G.t=785;G.kills=2950;die(true);");
+ assert.equal(e.run('save.completedLvls.includes(3)'),true,'Ch3 victory must record Chapter 3 completion');
+ assert.equal(e.run('isEndingCutsceneOpen()'),true,'Ch3 Wave 50 victory must automatically open ending cutscene');
+ assert.equal(e.run('_endingState.act'),0,'Ending cutscene must start on Act I');
+ assert.equal(e.element('ending-finale-wrap').classList.contains('show'),false,'Finale card hidden during Act I');
+
+ // Advance Act I -> II -> III -> IV (THE END)
+ e.run('advanceEndingAct()');
+ assert.equal(e.run('_endingState.act'),1);
+ e.run('advanceEndingAct()');
+ assert.equal(e.run('_endingState.act'),2);
+ e.run('advanceEndingAct()');
+ assert.equal(e.run('_endingState.act'),3,'Advancing past Act III must reveal Finale Card');
+ assert.equal(e.element('ending-finale-wrap').classList.contains('show'),true,'Finale card must be visible on Act IV');
+ assert.ok(e.element('ending-finale-title').textContent.length>0,'Finale title must be populated');
+ assert.ok(e.element('ending-stats-grid').innerHTML.includes('3 / 3'),'Finale stats must show 3 / 3 chapters cleared');
+
+ // Battle Stats button closes ending overlay while keeping gameover modal accessible
+ e.element('btn-ending-stats').onclick({});
+ assert.equal(e.run('isEndingCutsceneOpen()'),false,'View Battle Stats must close ending overlay');
+ assert.equal(e.element('btn-go-ending').style.display,'flex','Gameover modal must offer Watch Ending button after Ch3 win');
+
+ // Re-open from gameover modal, Skip straight to Finale, then Return to Main Menu
+ e.element('btn-go-ending').onclick();
+ assert.equal(e.run('isEndingCutsceneOpen()'),true);
+ e.element('btn-ending-skip').onclick({});
+ assert.equal(e.run('_endingState.act'),3,'Skip button must jump directly to Finale Card');
+ e.element('btn-ending-menu').onclick({});
+ assert.equal(e.run('isEndingCutsceneOpen()'),false,'Return to Main Menu must close ending cutscene');
+ assert.equal(e.run('currentScreen'),'menu','Return to Main Menu must return to lobby menu');
+
+ // Profile shows replay button once Ch3 is cleared
+ e.run("openModal('modal-profile')");
+ assert.ok(e.element('profile-body').innerHTML.includes('btn-prof-ending'),'Profile must show Watch Ending replay button after Ch3 clear');
+
+ // All 6 extra languages translate THE END
+ for(const lang of ['de','es','fr','zh','ja','pt']){
+  assert.notEqual(e.run(`LANG='${lang}';T('THE END','КОНЕЦ ИГРЫ')`),'THE END',`${lang} missing THE END translation`);
+ }
+ e.run("LANG='ru';");
+}
+(async()=>{for(const test of [testFrameTransitions,testRevive,testDamageAndStats,testEconomyAndRarity,testSecondaryAndWaves,testGroundDamageAndHealing,testEvolutionSlots,testCadenceAndRefund,testAdaptiveDifficultyAndFixes,testPlaytestAuditFixes,testTesterFeedbackFixes,testAccountXpAndUnlocks,testEndingCutscene]){await test();console.log('PASS '+test.name);}})().catch(e=>{console.error(e);process.exitCode=1;});
 

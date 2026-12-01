@@ -531,6 +531,123 @@ button:disabled{opacity:.35;cursor:default;transform:none}
 .prof-rm-state{font-size:11px;font-weight:800;color:#94a3b8;white-space:nowrap}
 .prof-rm-row.is-open .prof-rm-state{color:#4ade80}
 .prof-rm-row.is-ready .prof-rm-state{color:#fbbf24}
+.prof-ending-btn{
+  width:100%;margin-bottom:12px;padding:10px 14px;border-radius:12px;
+  background:linear-gradient(180deg,rgba(251,191,36,.22),rgba(180,83,9,.32));
+  border:1px solid rgba(251,191,36,.55);color:#fef08a;
+  font-family:'Russo One',sans-serif;font-size:12px;letter-spacing:.7px;
+  display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;
+}
+/* ===== ФИНАЛЬНАЯ КАТ-СЦЕНА (КОНЕЦ ИГРЫ) ===== */
+#modal-ending{
+  position:absolute;inset:0;z-index:55;background:#04070e;
+  display:none;flex-direction:column;justify-content:space-between;
+  overflow:hidden;pointer-events:auto;padding:0;
+}
+#modal-ending.open{display:flex}
+#ending-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ending-topbar{
+  position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;
+  padding:max(12px,env(safe-area-inset-top,12px)) 14px 8px;
+  background:linear-gradient(180deg,rgba(4,7,14,.84) 0%,rgba(4,7,14,0) 100%);
+}
+.ending-brand{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;
+  background:rgba(15,23,42,.82);border:1px solid rgba(251,191,36,.42);
+  font-family:'Russo One',sans-serif;font-size:11px;letter-spacing:1px;color:#fde68a;
+}
+.ending-dots{display:flex;align-items:center;gap:6px}
+.ending-dot{width:8px;height:8px;border-radius:999px;background:rgba(148,163,184,.35);border:1px solid rgba(255,255,255,.18)}
+.ending-dot.done{background:#fbbf24}
+.ending-dot.act{width:20px;background:#fef08a;border-color:#fff}
+.ending-skip-btn{
+  padding:6px 11px;border-radius:10px;background:rgba(15,23,42,.82);
+  border:1px solid rgba(148,163,184,.35);color:#cbd5e1;
+  font-family:'Rajdhani',sans-serif;font-weight:800;font-size:12px;letter-spacing:.6px;cursor:pointer;
+}
+.ending-story-box{
+  position:relative;z-index:3;margin:auto 14px max(22px,env(safe-area-inset-bottom,22px));
+  padding:16px 18px 14px;border-radius:18px;
+  background:linear-gradient(180deg,rgba(10,15,28,.88),rgba(6,10,20,.95));
+  border:1px solid rgba(251,191,36,.35);box-shadow:0 14px 38px rgba(0,0,0,.78);
+}
+.ending-act-tag{
+  display:inline-block;padding:2px 8px;border-radius:6px;margin-bottom:7px;
+  background:rgba(251,191,36,.16);border:1px solid rgba(251,191,36,.42);
+  color:#fde68a;font-family:'Rajdhani',sans-serif;font-weight:800;font-size:11px;letter-spacing:1px;text-transform:uppercase;
+}
+.ending-story-title{
+  font-family:'Russo One',sans-serif;font-size:19px;line-height:1.2;color:#fff;
+  margin-bottom:8px;text-shadow:0 2px 10px rgba(0,0,0,.6);
+}
+.ending-story-text{
+  font-family:'Rajdhani',sans-serif;font-weight:600;font-size:15px;line-height:1.45;color:#dbeafe;
+  margin-bottom:12px;
+}
+.ending-story-foot{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ending-progress-track{flex:1;height:4px;border-radius:4px;background:rgba(148,163,184,.25);overflow:hidden}
+.ending-progress-fill{height:100%;width:0%;background:linear-gradient(90deg,#38bdf8,#fbbf24)}
+.ending-tap-hint{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:12px;color:#94a3b8;white-space:nowrap}
+.ending-finale-wrap{
+  position:relative;z-index:3;flex:1;display:none;align-items:center;justify-content:center;
+  padding:8px 14px max(18px,env(safe-area-inset-bottom,18px));overflow-y:auto;
+}
+.ending-finale-wrap.show{display:flex}
+.ending-finale-card{
+  width:100%;max-width:368px;padding:18px 16px 16px;border-radius:22px;
+  background:linear-gradient(180deg,rgba(15,23,42,.95),rgba(8,12,24,.98));
+  border:1.5px solid rgba(251,191,36,.58);
+  box-shadow:0 22px 54px rgba(0,0,0,.86),inset 0 1px 0 rgba(255,255,255,.15);
+  text-align:center;
+}
+.ending-crown-badge{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;margin-bottom:8px;
+  background:linear-gradient(90deg,rgba(251,191,36,.24),rgba(234,88,12,.26));
+  border:1px solid rgba(251,191,36,.6);color:#fef08a;
+  font-family:'Russo One',sans-serif;font-size:11px;letter-spacing:1.1px;
+}
+.ending-finale-title{
+  font-family:'Russo One',sans-serif;font-size:24px;line-height:1.15;letter-spacing:.8px;
+  color:#fde047;text-shadow:0 3px 16px rgba(250,204,21,.35);margin-bottom:4px;
+}
+.ending-finale-sub{
+  font-family:'Rajdhani',sans-serif;font-weight:700;font-size:14px;color:#cbd5e1;margin-bottom:12px;
+}
+.ending-hero-strip{
+  display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;margin-bottom:12px;
+  background:rgba(30,41,59,.62);border:1px solid rgba(148,163,184,.24);text-align:left;
+}
+.ending-hero-ava{
+  width:48px;height:48px;border-radius:12px;overflow:hidden;flex-shrink:0;
+  border:1.5px solid rgba(251,191,36,.65);background:#0f172a;
+}
+.ending-hero-ava img{width:100%;height:100%;object-fit:cover;display:block}
+.ending-hero-meta{flex:1;min-width:0}
+.ending-hero-name{font-family:'Russo One',sans-serif;font-size:14px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ending-hero-wep{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:12px;color:#fde68a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ending-stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:12px}
+.ending-stat-tile{
+  padding:8px 8px;border-radius:11px;background:rgba(15,23,42,.75);
+  border:1px solid rgba(148,163,184,.2);
+}
+.ending-stat-tile b{display:block;font-family:'Russo One',sans-serif;font-size:15px;color:#f8fafc;line-height:1.2}
+.ending-stat-tile span{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:11px;color:#94a3b8;text-transform:uppercase;letter-spacing:.4px}
+.ending-thanks{
+  font-family:'Rajdhani',sans-serif;font-weight:600;font-size:13px;line-height:1.4;
+  color:#cbd5e1;margin-bottom:14px;padding:0 4px;
+}
+.ending-actions{display:flex;flex-direction:column;gap:8px}
+.ending-btn-primary{
+  width:100%;padding:12px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.32);
+  background:linear-gradient(180deg,#fbbf24 0%,#ea580c 100%);color:#1c0f02;
+  font-family:'Russo One',sans-serif;font-size:14px;letter-spacing:.7px;cursor:pointer;
+  box-shadow:0 4px 0 #9a3412;
+}
+.ending-btn-secondary{
+  width:100%;padding:10px 14px;border-radius:12px;border:1px solid rgba(148,163,184,.34);
+  background:rgba(30,41,59,.78);color:#e2e8f0;
+  font-family:'Russo One',sans-serif;font-size:12px;letter-spacing:.6px;cursor:pointer;
+}
 
 /* ЦЕНТРАЛЬНАЯ 3D КНОПКА PLAY */
 .dock-play-btn{
@@ -4609,6 +4726,11 @@ button:disabled{opacity:.35;cursor:default;transform:none}
               <span id="btn-go-x2-txt">УДВОИТЬ ЗОЛОТО ×2</span>
             </button>
 
+            <!-- Кнопка 4: Пересмотреть финальную кат-сцену (только победа в Гл.3) -->
+            <button id="btn-go-ending" class="go-btn go-btn-next span2" style="display:none">
+              <span id="btn-go-ending-txt">🎬 ФИНАЛЬНАЯ КАТ-СЦЕНА</span>
+            </button>
+
             <!-- Кнопка 5: В главное меню -->
             <button id="btn-go-menu" class="go-btn go-btn-menu span2" onclick="quitToMenu()">
               <svg class="go-btn-svg" viewBox="0 0 24 24" width="20" height="20" fill="none">
@@ -4616,6 +4738,44 @@ button:disabled{opacity:.35;cursor:default;transform:none}
               </svg>
               <span id="btn-go-menu-txt">В ГЛАВНОЕ МЕНЮ</span>
             </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== ФИНАЛЬНАЯ КАТ-СЦЕНА (КОНЕЦ ИГРЫ ПОСЛЕ ГЛАВЫ 3, ВОЛНЫ 50) ===== -->
+    <div id="modal-ending" role="dialog" aria-modal="true" aria-label="Финал игры">
+      <canvas id="ending-canvas"></canvas>
+      <div class="ending-topbar">
+        <span class="ending-brand" id="ending-brand-txt">★ SURVIVORS · ФИНАЛ</span>
+        <div class="ending-dots" id="ending-dots">
+          <span class="ending-dot act"></span>
+          <span class="ending-dot"></span>
+          <span class="ending-dot"></span>
+          <span class="ending-dot"></span>
+        </div>
+        <button type="button" id="btn-ending-skip" class="ending-skip-btn">ПРОПУСТИТЬ ⏭</button>
+      </div>
+      <div class="ending-story-box" id="ending-story-box">
+        <span class="ending-act-tag" id="ending-act-tag">АКТ I / III</span>
+        <div class="ending-story-title" id="ending-story-title">НУЛЕВОЙ ПАЦИЕНТ УНИЧТОЖЕН</div>
+        <div class="ending-story-text" id="ending-story-text"></div>
+        <div class="ending-story-foot">
+          <div class="ending-progress-track"><div class="ending-progress-fill" id="ending-progress-fill"></div></div>
+          <span class="ending-tap-hint" id="ending-tap-hint">НАЖМИТЕ ДЛЯ ПРОДОЛЖЕНИЯ ▸</span>
+        </div>
+      </div>
+      <div class="ending-finale-wrap" id="ending-finale-wrap">
+        <div class="ending-finale-card">
+          <span class="ending-crown-badge" id="ending-crown-badge">🏆 ВСЕ 3 ГЛАВЫ ПРОЙДЕНЫ</span>
+          <div class="ending-finale-title" id="ending-finale-title">КОНЕЦ ИГРЫ</div>
+          <div class="ending-finale-sub" id="ending-finale-sub">БУНКЕР ОСВОБОЖДЁН · ПОБЕДА</div>
+          <div class="ending-hero-strip" id="ending-hero-strip"></div>
+          <div class="ending-stats-grid" id="ending-stats-grid"></div>
+          <div class="ending-thanks" id="ending-thanks"></div>
+          <div class="ending-actions">
+            <button type="button" id="btn-ending-menu" class="ending-btn-primary">В ГЛАВНОЕ МЕНЮ</button>
+            <button type="button" id="btn-ending-stats" class="ending-btn-secondary">ИТОГИ БОЯ</button>
           </div>
         </div>
       </div>
@@ -5870,12 +6030,14 @@ const Sfx = {
       this._finalize(out, sr, 0.35, 3, 68, 48);
       return out;
     }
-    if (type === 'levelup' || type === 'loot_drop' || type === 'victory') {
-      const cfg = type === 'victory'
-        ? { dur: 0.94, notes: [293.66, 369.99, 440.0, 587.33, 739.99, 880.0], step: 0.085, bass: 146.83, peak: 0.35 }
-        : (type === 'loot_drop'
-          ? { dur: 0.60, notes: [523.25, 659.25, 783.99, 1046.5], step: 0.055, bass: 261.63, peak: 0.33 }
-          : { dur: 0.62, notes: [293.66, 369.99, 440.0, 587.33], step: 0.062, bass: 146.83, peak: 0.33 });
+    if (type === 'levelup' || type === 'loot_drop' || type === 'victory' || type === 'finale') {
+      const cfg = type === 'finale'
+        ? { dur: 1.55, notes: [261.63, 329.63, 392.0, 493.88, 523.25, 659.25, 783.99, 1046.5], step: 0.11, bass: 130.81, peak: 0.36 }
+        : (type === 'victory'
+          ? { dur: 0.94, notes: [293.66, 369.99, 440.0, 587.33, 739.99, 880.0], step: 0.085, bass: 146.83, peak: 0.35 }
+          : (type === 'loot_drop'
+            ? { dur: 0.60, notes: [523.25, 659.25, 783.99, 1046.5], step: 0.055, bass: 261.63, peak: 0.33 }
+            : { dur: 0.62, notes: [293.66, 369.99, 440.0, 587.33], step: 0.062, bass: 146.83, peak: 0.33 }));
       const out = makeBuf(cfg.dur);
       const starts = cfg.notes.map((_, k) => Math.floor(k * cfg.step * sr));
       const phs = cfg.notes.map(() => 0), envs = cfg.notes.map(() => 1), atks = cfg.notes.map(() => 1);
@@ -10032,6 +10194,7 @@ function renderProfile(){
 
     <div class="prof-section-hd">${T('Unlock Roadmap','Открытие функций по уровню')}</div>
     <div class="prof-roadmap-list">${roadmapHtml}</div>
+    ${completed.includes(3) ? `<button type="button" id="btn-prof-ending" class="prof-ending-btn" onclick="closeModal('modal-profile');openEndingCutscene({fromBattle:false})">🏆 ${T('GAME COMPLETE · WATCH ENDING','ИГРА ПРОЙДЕНА · СМОТРЕТЬ ФИНАЛ')}</button>` : ''}
 
     <div class="prof-section-hd">${T('Combat Statistics','Боевая статистика')}</div>
     <div class="prof-stats-grid">
@@ -11138,7 +11301,20 @@ const _I18N_P3_EXTRA = {
     'HARD WITHOUT 2★ SET · TAP AGAIN':'SCHWER OHNE 2★ SET · NOCHMAL TIPPEN',
     'HARD WITHOUT 4★ SET · TAP AGAIN':'SCHWER OHNE 4★ SET · NOCHMAL TIPPEN',
     'Unlock Roadmap':'Freischalt-Fortschritt',
-    'Recommended set progress':'Empfohlener Set-Fortschritt'
+    'Recommended set progress':'Empfohlener Set-Fortschritt',
+    'THE END':'ENDE DES SPIELS',
+    'FINALE':'FINALE',
+    'SKIP ⏭':'ÜBERSPRINGEN ⏭',
+    'TAP TO CONTINUE ▸':'TIPPEN ZUM FORTFAHREN ▸',
+    'GAME COMPLETE · ALL 3 CHAPTERS CLEARED':'SPIEL ABGESCHLOSSEN · ALLE 3 KAPITEL FREI',
+    'SECRET BUNKER LIBERATED · VICTORY':'GEHEIMER BUNKER BEFREIT · SIEG',
+    'PATIENT ZERO ERADICATED':'PATIENT NULL VERNICHTET',
+    'DAWN OVER THE WASTELAND':'MORGENRÖTE ÜBER DEM ÖDLAND',
+    'THE WASTELAND IS FREE':'DAS ÖDLAND IST FREI',
+    'RETURN TO MAIN MENU':'ZUM HAUPTMENÜ',
+    'VIEW BATTLE STATS':'KAMPFSTATISTIK',
+    'WATCH ENDING':'FINALE ANSEHEN',
+    'GAME COMPLETE · WATCH ENDING':'SPIEL BEENDET · FINALE ANSEHEN'
   },
   es: {
     'REVIVE':'REVIVIR',
@@ -11150,7 +11326,20 @@ const _I18N_P3_EXTRA = {
     'HARD WITHOUT 2★ SET · TAP AGAIN':'DIFÍCIL SIN SET 2★ · TOCA OTRA VEZ',
     'HARD WITHOUT 4★ SET · TAP AGAIN':'DIFÍCIL SIN SET 4★ · TOCA OTRA VEZ',
     'Unlock Roadmap':'Desbloqueos por nivel',
-    'Recommended set progress':'Progreso del set recomendado'
+    'Recommended set progress':'Progreso del set recomendado',
+    'THE END':'FIN DEL JUEGO',
+    'FINALE':'FINAL',
+    'SKIP ⏭':'OMITIR ⏭',
+    'TAP TO CONTINUE ▸':'TOCA PARA CONTINUAR ▸',
+    'GAME COMPLETE · ALL 3 CHAPTERS CLEARED':'JUEGO COMPLETADO · LOS 3 CAPÍTULOS SUPERADOS',
+    'SECRET BUNKER LIBERATED · VICTORY':'BÚNKER SECRETO LIBERADO · VICTORIA',
+    'PATIENT ZERO ERADICATED':'PACIENTE CERO ERRADICADO',
+    'DAWN OVER THE WASTELAND':'AMANECER EN EL YERMO',
+    'THE WASTELAND IS FREE':'EL YERMO ES LIBRE',
+    'RETURN TO MAIN MENU':'VOLVER AL MENÚ',
+    'VIEW BATTLE STATS':'VER ESTADÍSTICAS',
+    'WATCH ENDING':'VER FINAL',
+    'GAME COMPLETE · WATCH ENDING':'JUEGO COMPLETADO · VER FINAL'
   },
   fr: {
     'REVIVE':'RÉANIMER',
@@ -11162,7 +11351,20 @@ const _I18N_P3_EXTRA = {
     'HARD WITHOUT 2★ SET · TAP AGAIN':'DIFFICILE SANS SET 2★ · REAPPUYER',
     'HARD WITHOUT 4★ SET · TAP AGAIN':'DIFFICILE SANS SET 4★ · REAPPUYER',
     'Unlock Roadmap':'Déblocages par niveau',
-    'Recommended set progress':'Progression du set recommandé'
+    'Recommended set progress':'Progression du set recommandé',
+    'THE END':'FIN DU JEU',
+    'FINALE':'FINAL',
+    'SKIP ⏭':'PASSER ⏭',
+    'TAP TO CONTINUE ▸':'APPUYER POUR CONTINUER ▸',
+    'GAME COMPLETE · ALL 3 CHAPTERS CLEARED':'JEU TERMINÉ · LES 3 CHAPITRES RÉUSSIS',
+    'SECRET BUNKER LIBERATED · VICTORY':'BUNKER SECRET LIBÉRÉ · VICTOIRE',
+    'PATIENT ZERO ERADICATED':'PATIENT ZÉRO ÉRADIQUÉ',
+    'DAWN OVER THE WASTELAND':'AUBE SUR LES TERRES DÉSOLÉES',
+    'THE WASTELAND IS FREE':'LES TERRES SONT LIBRES',
+    'RETURN TO MAIN MENU':'RETOUR AU MENU',
+    'VIEW BATTLE STATS':'RÉSULTATS DU COMBAT',
+    'WATCH ENDING':'VOIR LA FIN',
+    'GAME COMPLETE · WATCH ENDING':'JEU TERMINÉ · VOIR LA FIN'
   },
   zh: {
     'REVIVE':'复活',
@@ -11174,7 +11376,20 @@ const _I18N_P3_EXTRA = {
     'HARD WITHOUT 2★ SET · TAP AGAIN':'无2★套装较难 · 再次点击确认',
     'HARD WITHOUT 4★ SET · TAP AGAIN':'无4★套装较难 · 再次点击确认',
     'Unlock Roadmap':'等级解锁路线',
-    'Recommended set progress':'推荐套装进度'
+    'Recommended set progress':'推荐套装进度',
+    'THE END':'游戏通关',
+    'FINALE':'终章',
+    'SKIP ⏭':'跳过 ⏭',
+    'TAP TO CONTINUE ▸':'点击继续 ▸',
+    'GAME COMPLETE · ALL 3 CHAPTERS CLEARED':'通关完成 · 全部3章已解放',
+    'SECRET BUNKER LIBERATED · VICTORY':'秘密地堡已解放 · 最终胜利',
+    'PATIENT ZERO ERADICATED':'零号病人已被消灭',
+    'DAWN OVER THE WASTELAND':'废土黎明',
+    'THE WASTELAND IS FREE':'废土重获自由',
+    'RETURN TO MAIN MENU':'返回主菜单',
+    'VIEW BATTLE STATS':'查看战绩',
+    'WATCH ENDING':'重温结局',
+    'GAME COMPLETE · WATCH ENDING':'已通关 · 重温结局'
   },
   ja: {
     'REVIVE':'復活',
@@ -11186,7 +11401,20 @@ const _I18N_P3_EXTRA = {
     'HARD WITHOUT 2★ SET · TAP AGAIN':'2★一式なしは高難度 · もう一度タップ',
     'HARD WITHOUT 4★ SET · TAP AGAIN':'4★一式なしは高難度 · もう一度タップ',
     'Unlock Roadmap':'レベル解放ロードマップ',
-    'Recommended set progress':'推奨装備の進捗'
+    'Recommended set progress':'推奨装備の進捗',
+    'THE END':'ゲームクリア',
+    'FINALE':'エンディング',
+    'SKIP ⏭':'スキップ ⏭',
+    'TAP TO CONTINUE ▸':'タップして続ける ▸',
+    'GAME COMPLETE · ALL 3 CHAPTERS CLEARED':'全3章制覇 · ゲーム完全クリア',
+    'SECRET BUNKER LIBERATED · VICTORY':'秘密バンカー解放 · 完全勝利',
+    'PATIENT ZERO ERADICATED':'ペイシェント・ゼロ撃破',
+    'DAWN OVER THE WASTELAND':'荒野の夜明け',
+    'THE WASTELAND IS FREE':'荒野に平和が戻る',
+    'RETURN TO MAIN MENU':'メインメニューへ',
+    'VIEW BATTLE STATS':'戦闘結果を見る',
+    'WATCH ENDING':'エンディング再生',
+    'GAME COMPLETE · WATCH ENDING':'クリア済 · エンディング再生'
   },
   pt: {
     'REVIVE':'REVIVER',
@@ -11198,7 +11426,20 @@ const _I18N_P3_EXTRA = {
     'HARD WITHOUT 2★ SET · TAP AGAIN':'DIFÍCIL SEM SET 2★ · TOQUE DE NOVO',
     'HARD WITHOUT 4★ SET · TAP AGAIN':'DIFÍCIL SEM SET 4★ · TOQUE DE NOVO',
     'Unlock Roadmap':'Desbloqueios por nível',
-    'Recommended set progress':'Progresso do set recomendado'
+    'Recommended set progress':'Progresso do set recomendado',
+    'THE END':'FIM DE JOGO',
+    'FINALE':'FINAL',
+    'SKIP ⏭':'PULAR ⏭',
+    'TAP TO CONTINUE ▸':'TOQUE PARA CONTINUAR ▸',
+    'GAME COMPLETE · ALL 3 CHAPTERS CLEARED':'JOGO ZERADO · TODOS OS 3 CAPÍTULOS CONCLUÍDOS',
+    'SECRET BUNKER LIBERATED · VICTORY':'BUNKER SECRETO LIBERTADO · VITÓRIA',
+    'PATIENT ZERO ERADICATED':'PACIENTE ZERO ERRADICADO',
+    'DAWN OVER THE WASTELAND':'AMANHECER NO ERMO',
+    'THE WASTELAND IS FREE':'O ERMO ESTÁ LIVRE',
+    'RETURN TO MAIN MENU':'VOLTAR AO MENU',
+    'VIEW BATTLE STATS':'VER RESULTADOS',
+    'WATCH ENDING':'VER FINAL',
+    'GAME COMPLETE · WATCH ENDING':'JOGO ZERADO · VER FINAL'
   }
 };
 for(const langKey of Object.keys(I18N)){
@@ -14218,6 +14459,19 @@ window.addEventListener('pageshow', () => { recoverCanvasAfterResume(); });
 window.addEventListener('focus', () => { if(!document.hidden) recoverCanvasAfterResume(); });
 addEventListener('keydown',e=>{
   keys[e.code]=1;
+  if(typeof isEndingCutsceneOpen === 'function' && isEndingCutsceneOpen()){
+    if(e.code === 'Space' || e.code === 'Enter' || e.code === 'ArrowRight'){
+      advanceEndingAct();
+      e.preventDefault();
+      return;
+    }
+    if(e.code === 'Escape'){
+      if(_endingState && _endingState.act < _endingState.acts.length) setEndingAct(_endingState.acts.length);
+      else if(_endingState && !_endingState.fromBattle) closeEndingCutscene();
+      e.preventDefault();
+      return;
+    }
+  }
   if(e.code === 'Escape' && (!e.target || (e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA'))){
     if(currentScreen === 'game' && G && G.run){
       const pauseEl = document.getElementById('modal-pause');
@@ -15747,6 +16001,7 @@ function startGame(){
   }
   const gameHudEl=document.getElementById('screen-game');
   if(gameHudEl)gameHudEl.classList.remove('boss-hud-active','boss-warning-active');
+  if(typeof closeEndingCutscene === 'function') closeEndingCutscene();
   if(typeof hideEnrageBanner === 'function') hideEnrageBanner();
   if(typeof hideDropBanner === 'function') hideDropBanner();
   if(typeof hideControlsHint === 'function') hideControlsHint(true);
@@ -15838,6 +16093,7 @@ function testSkipWaves(count=5){
   }
   const gameHudEl=document.getElementById('screen-game');
   if(gameHudEl)gameHudEl.classList.remove('boss-hud-active','boss-warning-active');
+  if(typeof closeEndingCutscene === 'function') closeEndingCutscene();
   if(typeof hideEnrageBanner === 'function') hideEnrageBanner();
   if(typeof hideDropBanner === 'function') hideDropBanner();
   if(typeof hideControlsHint === 'function') hideControlsHint(true);
@@ -15980,7 +16236,8 @@ function testSkipBoss(){
     g.bossArena = null;
     g.bossWarning = null;
     g.bossShockwaves = [];
-    if(typeof hideEnrageBanner === 'function') hideEnrageBanner();
+    if(typeof closeEndingCutscene === 'function') closeEndingCutscene();
+  if(typeof hideEnrageBanner === 'function') hideEnrageBanner();
     const gameHudEl = document.getElementById('screen-game');
     if(gameHudEl) gameHudEl.classList.remove('boss-hud-active', 'boss-warning-active');
 if(typeof hideEnrageBanner === 'function') hideEnrageBanner();
@@ -16051,6 +16308,7 @@ function quitToMenu(){
     G.bossShockwaves = [];
     G.bossCraters = [];
   }
+  if(typeof closeEndingCutscene === 'function') closeEndingCutscene();
   if(typeof hideEnrageBanner === 'function') hideEnrageBanner();
   if(typeof hideDropBanner === 'function') hideDropBanner();
   if(typeof hideControlsHint === 'function') hideControlsHint(true);
@@ -16977,7 +17235,8 @@ function hurt(e,d,opts){
       if(!G.enemies.some(other => other !== e && !other.dead && other.isBoss)){
         G.bossArena = null;
         G.bossWarning = null;
-        if(typeof hideEnrageBanner === 'function') hideEnrageBanner();
+        if(typeof closeEndingCutscene === 'function') closeEndingCutscene();
+  if(typeof hideEnrageBanner === 'function') hideEnrageBanner();
         const gameHudEl = document.getElementById('screen-game');
         if(gameHudEl) gameHudEl.classList.remove('boss-hud-active', 'boss-warning-active');
         const nameEl = document.getElementById('hud-boss-name');
@@ -18750,7 +19009,410 @@ function die(isVictory){
     };
   }
 
+  const hasEnding = !!(isVictory && curLvlId === 3);
+  const goEndingBtn = document.getElementById('btn-go-ending');
+  const goEndingTxt = document.getElementById('btn-go-ending-txt');
+  if(goEndingTxt) goEndingTxt.textContent = '🎬 ' + T('WATCH ENDING','ФИНАЛЬНАЯ КАТ-СЦЕНА');
+  if(goEndingBtn){
+    goEndingBtn.style.display = hasEnding ? 'flex' : 'none';
+    goEndingBtn.onclick = hasEnding ? () => {
+      openEndingCutscene({
+        fromBattle: true,
+        runTime: settledRun?.t || 0,
+        runKills: settledRun?.kills || 0,
+        weaponId: settledRun?.weaponId || save?.equip?.weapon || 'w_pistol'
+      });
+    } : null;
+  }
+
   openModal('modal-gameover');
+  if(hasEnding && typeof openEndingCutscene === 'function'){
+    openEndingCutscene({
+      fromBattle: true,
+      runTime: settledRun?.t || 0,
+      runKills: settledRun?.kills || 0,
+      weaponId: settledRun?.weaponId || save?.equip?.weapon || 'w_pistol'
+    });
+  }
+}
+
+// ===== ФИНАЛЬНАЯ КАТ-СЦЕНА (КОНЕЦ ИГРЫ ПОСЛЕ ПОБЕДЫ НАД 50 ВОЛНОЙ 3-Й ГЛАВЫ) =====
+let _endingState = null;
+function getEndingActs(){
+  return [
+    {
+      tag: T('ACT I / III','АКТ I / III'),
+      title: T('PATIENT ZERO ERADICATED','НУЛЕВОЙ ПАЦИЕНТ УНИЧТОЖЕН'),
+      text: T('The source of the plague has fallen. The Secret Bunker bioreactor cools down forever — the infection is stopped at its root.','Источник заразы пал. Биореактор Секретного Бункера заглушен навсегда — эпидемия остановлена в самом сердце комплекса.'),
+      dur: 5.5
+    },
+    {
+      tag: T('ACT II / III','АКТ II / III'),
+      title: T('DAWN OVER THE WASTELAND','ВОСХОД НАД ПУСТОШЬЮ'),
+      text: T('The blast doors of the Bunker slide open for the first time in years. Warm golden sunlight breaks through the storm clouds above the Abandoned City and Mutant Graveyard.','Тяжёлые гермоворота Бункера раздвигаются впервые за долгие годы. Тёплый рассвет пробивает тучи над Заброшенным Городом и Кладбищем Мутантов.'),
+      dur: 5.8
+    },
+    {
+      tag: T('ACT III / III','АКТ III / III'),
+      title: T('THE WASTELAND IS FREE','ПУСТОШЬ СВОБОДНА'),
+      text: T('All three sectors are cleared and the horde is gone. The survivors can finally rebuild — your watch is over.','Все три сектора зачищены, орда рассеяна. Выжившие наконец могут вернуться домой — ваша вахта окончена.'),
+      dur: 5.5
+    }
+  ];
+}
+function isEndingCutsceneOpen(){
+  const el = document.getElementById('modal-ending');
+  return !!(el && el.classList.contains('open'));
+}
+function closeEndingCutscene(){
+  if(_endingState && _endingState.rafId && typeof cancelAnimationFrame === 'function'){
+    cancelAnimationFrame(_endingState.rafId);
+  }
+  _endingState = null;
+  const el = document.getElementById('modal-ending');
+  if(el) el.classList.remove('open');
+}
+function setEndingAct(actIdx){
+  if(!_endingState) return;
+  const acts = _endingState.acts;
+  const clamped = Math.max(0, Math.min(acts.length, actIdx));
+  _endingState.act = clamped;
+  _endingState.actT = 0;
+
+  const dotsBox = document.getElementById('ending-dots');
+  if(dotsBox && dotsBox.children){
+    for(let i = 0; i < dotsBox.children.length; i++){
+      const d = dotsBox.children[i];
+      if(!d || !d.classList) continue;
+      d.classList.toggle('done', i < clamped);
+      d.classList.toggle('act', i === clamped);
+    }
+  }
+  const skipBtn = document.getElementById('btn-ending-skip');
+  const storyBox = document.getElementById('ending-story-box');
+  const finaleWrap = document.getElementById('ending-finale-wrap');
+  const isFinale = clamped >= acts.length;
+  if(skipBtn) skipBtn.style.display = isFinale ? 'none' : '';
+  if(storyBox) storyBox.style.display = isFinale ? 'none' : '';
+  if(finaleWrap) finaleWrap.classList.toggle('show', isFinale);
+
+  if(!isFinale){
+    const cur = acts[clamped];
+    const tagEl = document.getElementById('ending-act-tag');
+    const titleEl = document.getElementById('ending-story-title');
+    const textEl = document.getElementById('ending-story-text');
+    const progEl = document.getElementById('ending-progress-fill');
+    if(tagEl) tagEl.textContent = cur.tag;
+    if(titleEl) titleEl.textContent = cur.title;
+    if(textEl) textEl.textContent = cur.text;
+    if(progEl) progEl.style.width = '0%';
+    if(clamped > 0 && typeof Sfx !== 'undefined' && Sfx.play) Sfx.play('loot_drop');
+  } else {
+    if(typeof Sfx !== 'undefined' && Sfx.play) Sfx.play('finale');
+  }
+}
+function advanceEndingAct(){
+  if(!_endingState) return;
+  if(_endingState.act < _endingState.acts.length){
+    setEndingAct(_endingState.act + 1);
+  }
+}
+function drawEndingScene(ctx, w, h, st){
+  const act = st.act, t = st.actT, total = st.totalT;
+  ctx.clearRect(0, 0, w, h);
+
+  if(act === 0){
+    // Акт I: Бункер — ядро гаснет из красного перегрева в спокойный циан + ударная волна
+    const calm = Math.min(1, t / 2.8);
+    const bg = ctx.createLinearGradient(0, 0, 0, h);
+    bg.addColorStop(0, '#070b14');
+    bg.addColorStop(0.55, calm > 0.5 ? '#0b1829' : '#1b0d14');
+    bg.addColorStop(1, '#050810');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, w, h);
+
+    // Сетка бункера
+    ctx.strokeStyle = 'rgba(148,163,184,0.08)';
+    ctx.lineWidth = 1;
+    const step = 36;
+    for(let x = 0; x < w; x += step){ ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+    for(let y = 0; y < h; y += step){ ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+
+    const cx0 = w * 0.5, cy0 = h * 0.36;
+    const coreR = Math.min(w, h) * 0.24;
+    const glow = ctx.createRadialGradient(cx0, cy0, 6, cx0, cy0, coreR * (1.2 + calm * 0.6));
+    if(calm < 0.45){
+      glow.addColorStop(0, 'rgba(254,202,202,0.95)');
+      glow.addColorStop(0.35, 'rgba(239,68,68,0.65)');
+      glow.addColorStop(1, 'rgba(239,68,68,0)');
+    } else {
+      glow.addColorStop(0, 'rgba(224,242,254,0.95)');
+      glow.addColorStop(0.4, 'rgba(56,189,248,0.45)');
+      glow.addColorStop(1, 'rgba(56,189,248,0)');
+    }
+    ctx.fillStyle = glow;
+    ctx.beginPath(); ctx.arc(cx0, cy0, coreR * 1.8, 0, 6.283); ctx.fill();
+
+    // Ударная волна очистки ядра
+    const waveR = Math.min(w, h) * 0.65 * Math.min(1, t / 1.8);
+    const waveA = Math.max(0, 1 - t / 2.2);
+    if(waveA > 0.01){
+      ctx.strokeStyle = `rgba(125,211,252,${waveA.toFixed(2)})`;
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(cx0, cy0, waveR, 0, 6.283); ctx.stroke();
+    }
+
+    // Кольца заглушённого реактора
+    ctx.strokeStyle = calm > 0.5 ? 'rgba(56,189,248,0.45)' : 'rgba(248,113,113,0.5)';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(cx0, cy0, coreR * 0.72, total * 0.6, total * 0.6 + 4.4); ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx0, cy0, coreR * 0.96, -total * 0.4, -total * 0.4 + 3.8); ctx.stroke();
+
+    // Портрет победителя в центре реакторного зала
+    if(st.heroImg && st.heroImg.complete && st.heroImg.naturalWidth > 0){
+      const imgR = Math.min(w, h) * 0.13;
+      ctx.save();
+      ctx.beginPath(); ctx.arc(cx0, cy0, imgR, 0, 6.283); ctx.closePath(); ctx.clip();
+      ctx.drawImage(st.heroImg, cx0 - imgR, cy0 - imgR, imgR * 2, imgR * 2);
+      ctx.restore();
+      ctx.strokeStyle = '#fde047';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(cx0, cy0, imgR, 0, 6.283); ctx.stroke();
+    }
+
+    // Искры охлаждения
+    for(const pt of st.particles){
+      const px = ((pt.x * w + total * pt.vx * 16) % w + w) % w;
+      const py = ((pt.y * h - total * pt.vy * 28) % h + h) % h;
+      ctx.fillStyle = calm > 0.45 ? `rgba(125,211,252,${pt.a})` : `rgba(251,146,60,${pt.a})`;
+      ctx.beginPath(); ctx.arc(px, py, pt.r, 0, 6.283); ctx.fill();
+    }
+  } else if(act === 1){
+    // Акт II: Гермоворота Бункера раздвигаются, открывая рассвет над Пустошью
+    const openK = 1 - Math.pow(1 - Math.min(1, t / 2.6), 3);
+    const sky = ctx.createLinearGradient(0, 0, 0, h);
+    sky.addColorStop(0, '#0f172a');
+    sky.addColorStop(0.42, '#9a3412');
+    sky.addColorStop(0.72, '#f59e0b');
+    sky.addColorStop(1, '#fef08a');
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, w, h);
+
+    // Восходящее солнце и лучи
+    const sx = w * 0.5, sy = h * (0.58 - openK * 0.14);
+    const sunGlow = ctx.createRadialGradient(sx, sy, 8, sx, sy, Math.min(w, h) * 0.55);
+    sunGlow.addColorStop(0, 'rgba(255,251,235,0.98)');
+    sunGlow.addColorStop(0.3, 'rgba(251,191,36,0.55)');
+    sunGlow.addColorStop(1, 'rgba(251,191,36,0)');
+    ctx.fillStyle = sunGlow;
+    ctx.beginPath(); ctx.arc(sx, sy, Math.min(w, h) * 0.55, 0, 6.283); ctx.fill();
+
+    // Силуэт Заброшенного города на горизонте
+    ctx.fillStyle = '#171124';
+    const baseY = h * 0.66;
+    ctx.fillRect(0, baseY, w, h - baseY);
+    const towers = [[0.06,0.08,0.14],[0.16,0.07,0.20],[0.26,0.09,0.12],[0.64,0.08,0.17],[0.75,0.10,0.22],[0.88,0.08,0.13]];
+    for(const [tx, tw, th] of towers){
+      ctx.fillRect(w * tx, baseY - h * th, w * tw, h * th + 2);
+    }
+
+    // Две створки стальных гермоворот
+    const doorW = (w * 0.52) * (1 - openK * 0.88);
+    if(doorW > 2){
+      ctx.fillStyle = '#111827';
+      ctx.fillRect(0, 0, doorW, h);
+      ctx.fillRect(w - doorW, 0, doorW, h);
+      // Предупредительные жёлто-чёрные полосы на краях створок
+      ctx.fillStyle = '#f59e0b';
+      ctx.fillRect(doorW - 6, 0, 6, h);
+      ctx.fillRect(w - doorW, 0, 6, h);
+    }
+  } else {
+    // Акт III и Финальный фон (Акт IV): спокойный золотой рассвет, силуэты и восходящие звёзды-фонарики
+    const sky = ctx.createLinearGradient(0, 0, 0, h);
+    sky.addColorStop(0, '#070e1f');
+    sky.addColorStop(0.45, '#1e293b');
+    sky.addColorStop(0.78, '#7c2d12');
+    sky.addColorStop(1, '#1c1917');
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, w, h);
+
+    const sx = w * 0.5, sy = h * 0.62;
+    const horizonGlow = ctx.createRadialGradient(sx, sy, 10, sx, sy, Math.min(w, h) * 0.62);
+    horizonGlow.addColorStop(0, 'rgba(254,240,138,0.65)');
+    horizonGlow.addColorStop(0.4, 'rgba(245,158,11,0.24)');
+    horizonGlow.addColorStop(1, 'rgba(245,158,11,0)');
+    ctx.fillStyle = horizonGlow;
+    ctx.beginPath(); ctx.arc(sx, sy, Math.min(w, h) * 0.62, 0, 6.283); ctx.fill();
+
+    // Силуэт холмов и руин города
+    ctx.fillStyle = '#090d16';
+    ctx.beginPath();
+    ctx.moveTo(0, h);
+    ctx.lineTo(0, h * 0.72);
+    ctx.quadraticCurveTo(w * 0.25, h * 0.63, w * 0.5, h * 0.69);
+    ctx.quadraticCurveTo(w * 0.78, h * 0.75, w, h * 0.66);
+    ctx.lineTo(w, h);
+    ctx.closePath();
+    ctx.fill();
+
+    // Плывущие вверх золотые огни победы
+    for(const pt of st.particles){
+      const px = ((pt.x * w + Math.sin(total * 0.7 + pt.seed) * 14) % w + w) % w;
+      const py = ((pt.y * h - total * pt.vy * 22) % h + h) % h;
+      const twinkle = 0.55 + 0.45 * Math.sin(total * 2.4 + pt.seed);
+      ctx.fillStyle = `rgba(254,240,138,${(pt.a * twinkle).toFixed(2)})`;
+      ctx.beginPath(); ctx.arc(px, py, pt.r * 1.15, 0, 6.283); ctx.fill();
+    }
+  }
+}
+function openEndingCutscene(opts){
+  closeEndingCutscene();
+  const modal = document.getElementById('modal-ending');
+  if(!modal) return;
+  if(typeof clearAllInputs === 'function') clearAllInputs();
+
+  const fromBattle = !!(opts && opts.fromBattle);
+  const acts = getEndingActs();
+  const curChar = CHARACTERS.find(c => c.id === save.selectedChar) || CHARACTERS[0];
+  const wepId = (opts && opts.weaponId) || (save.equip && save.equip.weapon) || 'w_pistol';
+  const wep = ITEMS[wepId] || ITEMS.w_pistol;
+  const clearedCount = Array.isArray(save.completedLvls) ? Math.min(LEVELS.length, new Set(save.completedLvls).size) : 3;
+  const totalItems = Object.keys(ITEMS).length;
+  const ownedItems = Array.isArray(save.inv) ? new Set(save.inv).size : 1;
+  const runSec = Math.max(0, Math.floor((opts && opts.runTime) || save.bestTime || 0));
+  const runTimeStr = `${Math.floor(runSec/60)}:${String(runSec%60).padStart(2,'0')}`;
+  const runKills = (opts && opts.runKills) || 0;
+
+  // Заполняем локализованные тексты и карточку «КОНЕЦ ИГРЫ»
+  const brandEl = document.getElementById('ending-brand-txt');
+  if(brandEl) brandEl.textContent = '★ SURVIVORS · ' + T('FINALE','ФИНАЛ');
+  const skipBtn = document.getElementById('btn-ending-skip');
+  if(skipBtn){
+    skipBtn.textContent = T('SKIP ⏭','ПРОПУСТИТЬ ⏭');
+    skipBtn.onclick = (e) => { if(e && e.stopPropagation) e.stopPropagation(); setEndingAct(acts.length); };
+  }
+  const tapHint = document.getElementById('ending-tap-hint');
+  if(tapHint) tapHint.textContent = T('TAP TO CONTINUE ▸','НАЖМИТЕ ДАЛЕЕ ▸');
+
+  const crownEl = document.getElementById('ending-crown-badge');
+  if(crownEl) crownEl.textContent = '🏆 ' + T('GAME COMPLETE · ALL 3 CHAPTERS CLEARED','ИГРА ПРОЙДЕНА · ВСЕ 3 ГЛАВЫ ЗАЧИЩЕНЫ');
+  const finTitle = document.getElementById('ending-finale-title');
+  if(finTitle) finTitle.textContent = T('THE END','КОНЕЦ ИГРЫ');
+  const finSub = document.getElementById('ending-finale-sub');
+  if(finSub) finSub.textContent = T('SECRET BUNKER LIBERATED · VICTORY','СЕКРЕТНЫЙ БУНКЕР ОСВОБОЖДЁН · ПОБЕДА');
+
+  const heroStrip = document.getElementById('ending-hero-strip');
+  if(heroStrip){
+    const stars = '★'.repeat(Math.max(1, Math.min(5, wep?.r || 1)));
+    heroStrip.innerHTML = `
+      <div class="ending-hero-ava"><img src="${curChar.portrait || 'img/heroes/hero_portrait.webp?v=2'}" alt=""></div>
+      <div class="ending-hero-meta">
+        <div class="ending-hero-name">${trText(curChar.name)} · ${trText(curChar.title)}</div>
+        <div class="ending-hero-wep">${stars} ${trText(wep?.n || '')}</div>
+      </div>`;
+  }
+
+  const statsGrid = document.getElementById('ending-stats-grid');
+  if(statsGrid){
+    statsGrid.innerHTML = `
+      <div class="ending-stat-tile"><b>${clearedCount} / ${LEVELS.length}</b><span>${T('Chapters','Главы')}</span></div>
+      <div class="ending-stat-tile"><b>${runTimeStr}${runKills ? ' · ' + runKills : ''}</b><span>${fromBattle ? T('Final Run','Финальный бой') : T('Best Time','Лучшее время')}</span></div>
+      <div class="ending-stat-tile"><b>${(save.totalKills || 0).toLocaleString('en-US')}</b><span>${T('Total Slain','Всего врагов')}</span></div>
+      <div class="ending-stat-tile"><b>${T('LV.','УР.')}${save.accLv || 1} · ${ownedItems}/${totalItems}</b><span>${T('Account & Gear','Уровень и Луты')}</span></div>`;
+  }
+
+  const thanksEl = document.getElementById('ending-thanks');
+  if(thanksEl){
+    thanksEl.textContent = T(
+      'Thank you for playing SURVIVORS! You have reached the true ending of the game. Return to the outpost anytime to complete your collection or replay any chapter.',
+      'Спасибо за прохождение SURVIVORS! Вы дошли до финала и полностью прошли игру. Вы можете вернуться на базу, чтобы дособирать коллекцию или переиграть любую главу.'
+    );
+  }
+
+  const btnMenu = document.getElementById('btn-ending-menu');
+  if(btnMenu){
+    btnMenu.textContent = fromBattle ? T('RETURN TO MAIN MENU','В ГЛАВНОЕ МЕНЮ') : T('BACK TO BASE','ВЕРНУТЬСЯ НА БАЗУ');
+    btnMenu.onclick = (e) => {
+      if(e && e.stopPropagation) e.stopPropagation();
+      closeEndingCutscene();
+      if(fromBattle && typeof quitToMenu === 'function') quitToMenu();
+    };
+  }
+  const btnStats = document.getElementById('btn-ending-stats');
+  if(btnStats){
+    btnStats.style.display = fromBattle ? '' : 'none';
+    btnStats.textContent = T('VIEW BATTLE STATS','ИТОГИ БОЯ');
+    btnStats.onclick = (e) => {
+      if(e && e.stopPropagation) e.stopPropagation();
+      closeEndingCutscene();
+    };
+  }
+
+  // Нажатие на фон / сюжетную плашку листает акты
+  const storyBox = document.getElementById('ending-story-box');
+  if(storyBox) storyBox.onclick = (e) => { if(e && e.stopPropagation) e.stopPropagation(); advanceEndingAct(); };
+  modal.onclick = (e) => {
+    if(_endingState && _endingState.act < _endingState.acts.length) advanceEndingAct();
+  };
+
+  const heroImg = (typeof Image === 'function') ? new Image() : null;
+  if(heroImg && curChar.portrait) heroImg.src = curChar.portrait;
+  const particles = Array.from({ length: 34 }, (_, i) => ({
+    x: (Math.sin(i * 12.9898) * 43758.5453) % 1,
+    y: (Math.sin(i * 78.233) * 19341.123) % 1,
+    vx: ((i % 5) - 2) * 0.25,
+    vy: 0.45 + (i % 7) * 0.14,
+    r: 1.4 + (i % 4) * 0.75,
+    a: 0.35 + (i % 5) * 0.12,
+    seed: i * 1.37
+  }));
+
+  _endingState = {
+    acts, act: 0, actT: 0, totalT: 0, fromBattle,
+    lastTs: (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now(),
+    rafId: 0, heroImg, particles
+  };
+
+  modal.classList.add('open');
+  setEndingAct(0);
+  if(typeof Sfx !== 'undefined' && Sfx.play) Sfx.play('finale');
+
+  // Запускаем лёгкий цикл отрисовки канваса (останавливается сразу при закрытии)
+  const canvas = document.getElementById('ending-canvas');
+  const ctx2d = (canvas && typeof canvas.getContext === 'function') ? canvas.getContext('2d') : null;
+  const stepFrame = (now) => {
+    if(!_endingState) return;
+    const dt = Math.min(0.1, Math.max(0, (now - _endingState.lastTs) / 1000));
+    _endingState.lastTs = now;
+    _endingState.actT += dt;
+    _endingState.totalT += dt;
+
+    if(_endingState.act < _endingState.acts.length){
+      const dur = _endingState.acts[_endingState.act].dur || 5.5;
+      const pct = Math.min(100, (_endingState.actT / dur) * 100);
+      const progEl = document.getElementById('ending-progress-fill');
+      if(progEl) progEl.style.width = pct.toFixed(1) + '%';
+      if(_endingState.actT >= dur) setEndingAct(_endingState.act + 1);
+    }
+
+    if(ctx2d && canvas){
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const cw = Math.max(320, Math.round((canvas.clientWidth || W || 390) * dpr));
+      const ch = Math.max(480, Math.round((canvas.clientHeight || H || 720) * dpr));
+      if(canvas.width !== cw || canvas.height !== ch){ canvas.width = cw; canvas.height = ch; }
+      ctx2d.save();
+      ctx2d.scale(dpr, dpr);
+      drawEndingScene(ctx2d, cw / dpr, ch / dpr, _endingState);
+      ctx2d.restore();
+    }
+    if(typeof requestAnimationFrame === 'function'){
+      _endingState.rafId = requestAnimationFrame(stepFrame);
+    }
+  };
+  if(typeof requestAnimationFrame === 'function'){
+    _endingState.rafId = requestAnimationFrame(stepFrame);
+  }
 }
 
 function scaledBossHp(g,baseHp){
