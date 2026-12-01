@@ -19237,23 +19237,78 @@ function advanceEndingAct(){
     setEndingAct(_endingState.act + 1);
   }
 }
-function drawEndingHeroAndPet(ctx, x, y, heroH, t, st, opts){
+function drawEndingCoverImg(ctx, img, w, h, zoom, panX, panY){
+  if(!img || !img.complete || !img.naturalWidth || !img.naturalHeight) return false;
+  const z = zoom || 1;
+  const iw = img.naturalWidth, ih = img.naturalHeight;
+  const scale = Math.max(w / iw, h / ih) * z;
+  const dw = iw * scale, dh = ih * scale;
+  const dx = (w - dw) * 0.5 + (panX || 0);
+  const dy = (h - dh) * 0.5 + (panY || 0);
+  ctx.save();
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(img, dx, dy, dw, dh);
+  ctx.restore();
+  return true;
+}
+function drawEndingHeroSprite(ctx, charId, charImg, armsImg, wepId, x, y, heroH, t, opts){
   const walk = !!(opts && opts.walk);
   const flip = !!(opts && opts.flip);
   const rimCol = (opts && opts.rimCol) || null;
-  const charId = st.charId || 'john';
-  const charImg = st.heroSheetImg;
+  const alpha = (opts && opts.alpha !== undefined) ? opts.alpha : 1;
   const align = (typeof getHeroAlign === 'function') ? getHeroAlign(charId) : { scale: 1, dx: 0, dy: 0 };
+
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.fillStyle = 'rgba(0,0,0,0.52)';
+  ctx.beginPath(); ctx.ellipse(x, y + 2, heroH * 0.23, 5.5, 0, 0, 6.283); ctx.fill();
+
+  if(charImg && charImg.complete && charImg.naturalWidth > 0){
+    const hw = (heroH * 168 / 229) * align.scale;
+    const hh = heroH * align.scale * (walk ? 1 : (1 + Math.sin(t * 2.7 + x * 0.02) * 0.011));
+    const bob = walk ? Math.abs(Math.sin(t * 8.5)) * 4.2 : Math.sin(t * 2.7 + x * 0.02) * 1.5;
+    const shiftX = align.dx * (hw / 280), shiftY = align.dy * (hh / 380);
+    const frameIdx = walk ? (Math.floor(t * 9) % 8) : 8;
+    const recoilX = (opts && opts.recoilX) || 0;
+
+    ctx.save();
+    ctx.translate(x + shiftX + recoilX, y - hh * 0.46 - bob + shiftY);
+    if(flip) ctx.scale(-1, 1);
+    ctx.imageSmoothingEnabled = false;
+    if(rimCol){
+      ctx.shadowColor = rimCol;
+      ctx.shadowBlur = 12;
+    }
+    ctx.drawImage(charImg, frameIdx * 280, 0, 280, 380, -hw / 2, -hh / 2, hw, hh);
+    ctx.shadowBlur = 0;
+
+    if(armsImg && armsImg.complete && armsImg.naturalWidth > 0 && typeof drawHeroArmsAndWeapon === 'function'){
+      const sh = (typeof getHeroShoulder === 'function') ? getHeroShoulder(charId) : { sx: 4, sy: -6 };
+      const sx = sh.sx * (hw / 60), sy = sh.sy * (hh / 82);
+      ctx.save();
+      ctx.translate(sx, sy);
+      const aimAng = (opts && opts.aimAngle !== undefined) ? opts.aimAngle : (walk ? (0.16 + Math.sin(t * 8.5) * 0.05) : (0.16 + Math.sin(t * 2.3) * 0.018));
+      ctx.rotate(aimAng);
+      drawHeroArmsAndWeapon(ctx, armsImg, wepId, hw / 280, hh / 380, hw / 60, charId);
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+  ctx.restore();
+}
+function drawEndingHeroAndPet(ctx, x, y, heroH, t, st, opts){
+  const walk = !!(opts && opts.walk);
+  const flip = !!(opts && opts.flip);
 
   // Питомец рядом с героем (если надет)
   if(st.petDef && st.petImg && st.petImg.complete && st.petImg.naturalWidth > 0){
     const petSide = flip ? 1 : -1;
-    const petX = x + petSide * heroH * 0.44;
-    const petBob = Math.abs(Math.sin(t * (walk ? 7.5 : 3.2))) * (walk ? 6 : 3);
+    const petX = x + petSide * heroH * 0.42;
+    const petBob = Math.abs(Math.sin(t * (walk ? 7.8 : 3.2))) * (walk ? 5.5 : 2.8);
     const petY = y + heroH * 0.02 - petBob;
-    const pw = heroH * 0.42, ph = heroH * 0.42;
-    ctx.fillStyle = 'rgba(0,0,0,0.42)';
-    ctx.beginPath(); ctx.ellipse(petX, y + heroH * 0.04, pw * 0.34, 4.5, 0, 0, 6.283); ctx.fill();
+    const pw = heroH * 0.40, ph = heroH * 0.40;
+    ctx.fillStyle = 'rgba(0,0,0,0.45)';
+    ctx.beginPath(); ctx.ellipse(petX, y + heroH * 0.03, pw * 0.34, 4.2, 0, 0, 6.283); ctx.fill();
     ctx.save();
     ctx.translate(petX, petY);
     if(flip) ctx.scale(-1, 1);
@@ -19268,240 +19323,211 @@ function drawEndingHeroAndPet(ctx, x, y, heroH, t, st, opts){
     ctx.restore();
   }
 
-  // Тень под героем
-  ctx.fillStyle = 'rgba(0,0,0,0.48)';
-  ctx.beginPath(); ctx.ellipse(x, y + 2, heroH * 0.24, 6.5, 0, 0, 6.283); ctx.fill();
-
-  if(charImg && charImg.complete && charImg.naturalWidth > 0){
-    const hw = (heroH * 168 / 229) * align.scale;
-    const hh = heroH * align.scale * (walk ? 1 : (1 + Math.sin(t * 2.8) * 0.012));
-    const bob = walk ? Math.abs(Math.sin(t * 8.5)) * 4.5 : Math.sin(t * 2.8) * 1.8;
-    const shiftX = align.dx * (hw / 280), shiftY = align.dy * (hh / 380);
-    const frameIdx = walk ? (Math.floor(t * 9) % 8) : 8;
-
-    ctx.save();
-    ctx.translate(x + shiftX, y - hh * 0.46 - bob + shiftY);
-    if(flip) ctx.scale(-1, 1);
-    ctx.imageSmoothingEnabled = false;
-    if(rimCol){
-      ctx.shadowColor = rimCol;
-      ctx.shadowBlur = 14;
-    }
-    ctx.drawImage(charImg, frameIdx * 280, 0, 280, 380, -hw / 2, -hh / 2, hw, hh);
-    ctx.shadowBlur = 0;
-
-    if(st.heroArmsImg && st.heroArmsImg.complete && st.heroArmsImg.naturalWidth > 0 && typeof drawHeroArmsAndWeapon === 'function'){
-      const sh = (typeof getHeroShoulder === 'function') ? getHeroShoulder(charId) : { sx: 4, sy: -6 };
-      const sx = sh.sx * (hw / 60), sy = sh.sy * (hh / 82);
-      ctx.save();
-      ctx.translate(sx, sy);
-      const idleAng = (opts && opts.aimAngle !== undefined) ? opts.aimAngle : (walk ? (0.14 + Math.sin(t * 8.5) * 0.05) : (0.12 + Math.sin(t * 2.4) * 0.02));
-      ctx.rotate(idleAng);
-      drawHeroArmsAndWeapon(ctx, st.heroArmsImg, st.weaponId, hw / 280, hh / 380, hw / 60, charId);
-      ctx.restore();
-    }
-    ctx.restore();
-  }
+  drawEndingHeroSprite(ctx, st.charId || 'john', st.heroSheetImg, st.heroArmsImg, st.weaponId, x, y, heroH, t, opts);
 }
 function drawEndingScene(ctx, w, h, st){
   const act = st.act, t = st.actT, total = st.totalT;
   ctx.clearRect(0, 0, w, h);
 
   if(act === 0){
-    // ===== АКТ I: КРАХ НУЛЕВОГО ПАЦИЕНТА И ОХЛАЖДЕНИЕ БИОРЕАКТОРА =====
-    const boomT = 1.85;
+    // ===== АКТ I: РЕАЛЬНЫЙ КОРИДОР БУНКЕРА · ФИНАЛЬНЫЙ ЗАЛП И КРАХ НУЛЕВОГО ПАЦИЕНТА =====
+    const fireStartT = 0.60;
+    const boomT = 1.95;
     const calm = Math.max(0, Math.min(1, (t - boomT) / 2.2));
-    const preShake = (t < boomT) ? (1.2 + (t / boomT) * 4.2) : Math.max(0, (1 - (t - boomT) / 0.85) * 7.5);
-    const sxOff = preShake > 0.1 ? (Math.sin(total * 62) * preShake) : 0;
-    const syOff = preShake > 0.1 ? (Math.cos(total * 53) * preShake * 0.7) : 0;
+    const firing = t >= fireStartT && t < boomT;
+    const preShake = firing ? (1.2 + ((t - fireStartT) / (boomT - fireStartT)) * 3.8) : (t >= boomT ? Math.max(0, (1 - (t - boomT) / 0.85) * 8.5) : 0);
+    const sxOff = preShake > 0.1 ? (Math.sin(total * 64) * preShake) : 0;
+    const syOff = preShake > 0.1 ? (Math.cos(total * 55) * preShake * 0.7) : 0;
 
     ctx.save();
     ctx.translate(sxOff, syOff);
 
-    // Фон подземного зала биореактора (красная тревога -> спокойный циан)
-    const bg = ctx.createLinearGradient(0, 0, 0, h);
-    bg.addColorStop(0, '#050811');
-    bg.addColorStop(0.45, calm > 0.35 ? '#0a1c30' : '#260b14');
-    bg.addColorStop(0.75, calm > 0.35 ? '#071322' : '#16080f');
-    bg.addColorStop(1, '#04060c');
-    ctx.fillStyle = bg;
-    ctx.fillRect(-12, -12, w + 24, h + 24);
-
-    // Перспективный пол реакторного зала
-    const floorY = h * 0.56;
-    ctx.fillStyle = calm > 0.4 ? '#081220' : '#120912';
-    ctx.fillRect(0, floorY, w, h - floorY);
-    ctx.strokeStyle = calm > 0.4 ? 'rgba(56,189,248,0.13)' : 'rgba(248,113,113,0.14)';
-    ctx.lineWidth = 1;
-    for(let row = 0; row < 9; row++){
-      const yy = floorY + Math.pow(row / 8, 1.55) * (h * 0.44);
-      ctx.beginPath(); ctx.moveTo(0, yy); ctx.lineTo(w, yy); ctx.stroke();
-    }
-    for(let col = -4; col <= 4; col++){
-      ctx.beginPath();
-      ctx.moveTo(w * 0.5 + col * (w * 0.08), floorY);
-      ctx.lineTo(w * 0.5 + col * (w * 0.28), h);
-      ctx.stroke();
+    // 1. Детализированный пиксель-арт фон Секретного Бункера (bg_lvl3.webp) с плавным зумом
+    const zoom1 = 1.04 + Math.min(1, t / 7.0) * 0.08;
+    const drewBg = drawEndingCoverImg(ctx, st.bgBunkerImg, w, h, zoom1, 0, -h * 0.03);
+    if(!drewBg){
+      const bg = ctx.createLinearGradient(0, 0, 0, h);
+      bg.addColorStop(0, '#050811'); bg.addColorStop(0.5, '#131d2b'); bg.addColorStop(1, '#04060c');
+      ctx.fillStyle = bg; ctx.fillRect(-12, -12, w + 24, h + 24);
     }
 
-    // Бронированные колонны бункера по краям с жёлто-чёрной маркировкой
-    const pilW = Math.max(24, w * 0.08);
-    ctx.fillStyle = '#0c1220';
-    ctx.fillRect(0, 0, pilW, floorY + 26);
-    ctx.fillRect(w - pilW, 0, pilW, floorY + 26);
-    ctx.fillStyle = calm > 0.5 ? 'rgba(56,189,248,0.35)' : 'rgba(239,68,68,0.45)';
-    ctx.fillRect(pilW - 3, 0, 3, floorY + 26);
-    ctx.fillRect(w - pilW, 0, 3, floorY + 26);
-
-    // Аварийные прожекторы сверху (гаснут после взрыва ядра)
-    if(calm < 0.7){
-      const alarmA = (1 - calm / 0.7) * (0.14 + 0.12 * Math.sin(total * 9));
-      const cone = ctx.createRadialGradient(w * 0.5, 42, 4, w * 0.5, h * 0.35, h * 0.46);
-      cone.addColorStop(0, `rgba(239,68,68,${(alarmA * 1.4).toFixed(3)})`);
-      cone.addColorStop(1, 'rgba(239,68,68,0)');
-      ctx.fillStyle = cone;
-      ctx.fillRect(0, 0, w, h * 0.7);
+    // Цветокоррекция атмосферы бункера: багровая тревога -> спокойное циановое охлаждение
+    if(calm < 0.75){
+      const redPulse = (1 - calm / 0.75) * (0.28 + 0.14 * Math.sin(total * 8.5));
+      const alarmGrad = ctx.createRadialGradient(w * 0.5, h * 0.28, 12, w * 0.5, h * 0.42, h * 0.65);
+      alarmGrad.addColorStop(0, `rgba(239,68,68,${(redPulse * 1.15).toFixed(3)})`);
+      alarmGrad.addColorStop(0.65, `rgba(127,29,29,${(redPulse * 0.75).toFixed(3)})`);
+      alarmGrad.addColorStop(1, 'rgba(7,10,18,0.65)');
+      ctx.fillStyle = alarmGrad;
+      ctx.fillRect(-12, -12, w + 24, h + 24);
     }
-
-    // Центральная колонна Биореактора
-    const cx0 = w * 0.52, cy0 = h * 0.34;
-    const coreW = Math.min(w * 0.24, 92);
-    const tubeGrad = ctx.createLinearGradient(cx0 - coreW / 2, 0, cx0 + coreW / 2, 0);
-    if(calm < 0.3){
-      tubeGrad.addColorStop(0, 'rgba(127,29,29,0.25)');
-      tubeGrad.addColorStop(0.5, 'rgba(239,68,68,0.52)');
-      tubeGrad.addColorStop(1, 'rgba(127,29,29,0.25)');
-    } else {
-      tubeGrad.addColorStop(0, 'rgba(12,74,110,0.22)');
-      tubeGrad.addColorStop(0.5, 'rgba(56,189,248,0.48)');
-      tubeGrad.addColorStop(1, 'rgba(12,74,110,0.22)');
+    if(calm > 0.05){
+      const coolGrad = ctx.createRadialGradient(w * 0.5, h * 0.36, 12, w * 0.5, h * 0.45, h * 0.65);
+      coolGrad.addColorStop(0, `rgba(56,189,248,${(0.28 * calm).toFixed(3)})`);
+      coolGrad.addColorStop(0.6, `rgba(14,116,144,${(0.18 * calm).toFixed(3)})`);
+      coolGrad.addColorStop(1, 'rgba(4,9,18,0.58)');
+      ctx.fillStyle = coolGrad;
+      ctx.fillRect(-12, -12, w + 24, h + 24);
     }
-    ctx.fillStyle = tubeGrad;
-    ctx.fillRect(cx0 - coreW / 2, 0, coreW, floorY);
-    ctx.strokeStyle = calm > 0.35 ? 'rgba(125,211,252,0.45)' : 'rgba(252,165,165,0.45)';
-    ctx.lineWidth = 1.5;
-    ctx.strokeRect(cx0 - coreW / 2, -2, coreW, floorY + 2);
+    // Нижнее затемнение под текстовую плашку для идеального контраста
+    const botFade1 = ctx.createLinearGradient(0, h * 0.66, 0, h);
+    botFade1.addColorStop(0, 'rgba(4,7,14,0)');
+    botFade1.addColorStop(0.55, 'rgba(4,7,14,0.72)');
+    botFade1.addColorStop(1, 'rgba(4,7,14,0.96)');
+    ctx.fillStyle = botFade1;
+    ctx.fillRect(0, h * 0.66, w, h * 0.34);
 
-    // Свечение и вращающиеся кольца ядра
-    const coreR = Math.min(w, h) * 0.22;
-    const glow = ctx.createRadialGradient(cx0, cy0, 6, cx0, cy0, coreR * (1.3 + calm * 0.65));
-    if(calm < 0.3){
-      glow.addColorStop(0, 'rgba(254,226,226,0.95)');
-      glow.addColorStop(0.35, 'rgba(239,68,68,0.68)');
-      glow.addColorStop(1, 'rgba(239,68,68,0)');
-    } else {
-      glow.addColorStop(0, 'rgba(224,242,254,0.95)');
-      glow.addColorStop(0.38, 'rgba(56,189,248,0.48)');
-      glow.addColorStop(1, 'rgba(56,189,248,0)');
-    }
-    ctx.fillStyle = glow;
-    ctx.beginPath(); ctx.arc(cx0, cy0, coreR * 1.9, 0, 6.283); ctx.fill();
+    // 2. Координаты героев на решётке пола бункера
+    const floorY = h * 0.655;
+    const heroX = w * 0.27;
+    const heroH = Math.min(116, h * 0.158);
+    const pzX = w * 0.71, pzY = floorY + 4;
+    const pzH = Math.min(162, h * 0.22);
+    const pzCoreY = pzY - pzH * 0.52;
 
-    ctx.strokeStyle = calm > 0.35 ? 'rgba(56,189,248,0.52)' : 'rgba(248,113,113,0.6)';
-    ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.arc(cx0, cy0, coreR * 0.68, total * (1.2 - calm * 0.8), total * (1.2 - calm * 0.8) + 4.2); ctx.stroke();
-    ctx.beginPath(); ctx.arc(cx0, cy0, coreR * 0.94, -total * (0.9 - calm * 0.6), -total * (0.9 - calm * 0.6) + 3.6); ctx.stroke();
-
-    // ===== СПРАЙТ НУЛЕВОГО ПАЦИЕНТА: ТРЕСКАЕТСЯ И РАСПАДАЕТСЯ В ПЕПЕЛ =====
-    const pzX = w * 0.67, pzY = floorY + 14;
-    const pzH = Math.min(148, h * 0.21);
+    // 3. Спрайт Нулевого Пациента (держится под обстрелом -> дестабилизируется -> распадается)
     const pzDisintegrate = Math.max(0, Math.min(1, (t - boomT) / 1.15));
     if(pzDisintegrate < 1){
       const pzA = 1 - pzDisintegrate;
-      const jitterX = t < boomT ? (Math.sin(total * 80) * (1.5 + t * 2.6)) : 0;
-      const jitterY = t < boomT ? (Math.cos(total * 67) * (1.2 + t * 1.4)) : (-pzDisintegrate * 34);
+      const hitJitterX = firing ? (Math.sin(total * 86) * (2.2 + (t - fireStartT) * 2.8)) : (t < boomT ? Math.sin(total * 18) * 1.1 : 0);
+      const hitJitterY = firing ? (Math.cos(total * 72) * 1.8) : (-pzDisintegrate * 34);
+      // Тень под боссом
+      ctx.fillStyle = `rgba(0,0,0,${(0.58 * pzA).toFixed(2)})`;
+      ctx.beginPath(); ctx.ellipse(pzX, pzY + 2, pzH * 0.34, 8, 0, 0, 6.283); ctx.fill();
+
       ctx.save();
       ctx.globalAlpha = pzA;
-      ctx.translate(pzX + jitterX, pzY - pzH * 0.5 + jitterY);
-      ctx.scale(1 + pzDisintegrate * 0.16, 1 + pzDisintegrate * 0.22);
+      ctx.translate(pzX + hitJitterX, pzY - pzH * 0.5 + hitJitterY);
+      ctx.scale(1 + pzDisintegrate * 0.18, 1 + pzDisintegrate * 0.24);
       if(st.pzImg && st.pzImg.complete && st.pzImg.naturalWidth > 0){
         const ratio = st.pzImg.naturalWidth / st.pzImg.naturalHeight;
         const pw = pzH * ratio;
         ctx.imageSmoothingEnabled = false;
-        ctx.shadowColor = t > boomT * 0.6 ? 'rgba(125,211,252,0.85)' : 'rgba(239,68,68,0.85)';
-        ctx.shadowBlur = 14 + Math.min(1, t / boomT) * 18;
+        ctx.shadowColor = firing ? 'rgba(125,211,252,0.9)' : 'rgba(239,68,68,0.85)';
+        ctx.shadowBlur = firing ? 26 : 16;
         ctx.drawImage(st.pzImg, -pw / 2, -pzH / 2, pw, pzH);
         ctx.shadowBlur = 0;
       } else {
         ctx.fillStyle = '#dc2626';
         ctx.beginPath(); ctx.arc(0, 0, pzH * 0.32, 0, 6.283); ctx.fill();
       }
-      // Дестабилизирующееся ядро и тонкие электрические разряды вокруг Нулевого Пациента
-      const crackK = Math.min(1, t / boomT);
-      const coreGlow = ctx.createRadialGradient(0, -4, 2, 0, -4, pzH * (0.22 + crackK * 0.32));
-      coreGlow.addColorStop(0, `rgba(255,255,255,${(0.35 + crackK * 0.6).toFixed(2)})`);
-      coreGlow.addColorStop(0.45, `rgba(125,211,252,${(0.22 + crackK * 0.45).toFixed(2)})`);
-      coreGlow.addColorStop(1, 'rgba(56,189,248,0)');
-      ctx.fillStyle = coreGlow;
-      ctx.beginPath(); ctx.arc(0, -4, pzH * (0.22 + crackK * 0.32), 0, 6.283); ctx.fill();
+      // Дестабилизация ядра при финальном залпе
+      if(firing || pzDisintegrate > 0){
+        const crackK = firing ? Math.min(1, (t - fireStartT) / (boomT - fireStartT)) : 1;
+        const coreGlow = ctx.createRadialGradient(0, -4, 2, 0, -4, pzH * (0.20 + crackK * 0.34));
+        coreGlow.addColorStop(0, `rgba(255,255,255,${(0.42 + crackK * 0.56).toFixed(2)})`);
+        coreGlow.addColorStop(0.45, `rgba(125,211,252,${(0.28 + crackK * 0.45).toFixed(2)})`);
+        coreGlow.addColorStop(1, 'rgba(56,189,248,0)');
+        ctx.fillStyle = coreGlow;
+        ctx.beginPath(); ctx.arc(0, -4, pzH * (0.20 + crackK * 0.34), 0, 6.283); ctx.fill();
 
-      ctx.strokeStyle = crackK > 0.7 ? 'rgba(224,242,254,0.9)' : 'rgba(253,224,71,0.78)';
-      ctx.lineWidth = 1.2 + crackK * 0.9;
-      for(let r = 0; r < 5; r++){
-        const a = r * 1.256 + Math.sin(total * 14 + r) * 0.18;
-        const len = pzH * (0.16 + crackK * 0.34);
-        const mx1 = Math.cos(a) * len * 0.42 + Math.sin(total * 28 + r * 5) * 6;
-        const my1 = Math.sin(a) * len * 0.42 + Math.cos(total * 24 + r * 3) * 6;
-        const mx2 = Math.cos(a) * len * 0.76 - Math.sin(total * 31 + r * 7) * 5;
-        const my2 = Math.sin(a) * len * 0.76 + Math.cos(total * 26 + r * 4) * 5;
-        ctx.beginPath();
-        ctx.moveTo(0, -4);
-        ctx.lineTo(mx1, my1 - 4);
-        ctx.lineTo(mx2, my2 - 4);
-        ctx.lineTo(Math.cos(a) * len, Math.sin(a) * len - 4);
-        ctx.stroke();
+        ctx.strokeStyle = crackK > 0.65 ? 'rgba(224,242,254,0.92)' : 'rgba(253,224,71,0.82)';
+        ctx.lineWidth = 1.2 + crackK * 0.9;
+        for(let r = 0; r < 5; r++){
+          const a = r * 1.256 + Math.sin(total * 16 + r) * 0.2;
+          const len = pzH * (0.14 + crackK * 0.34);
+          const mx1 = Math.cos(a) * len * 0.45 + Math.sin(total * 30 + r * 5) * 6;
+          const my1 = Math.sin(a) * len * 0.45 + Math.cos(total * 24 + r * 3) * 6;
+          ctx.beginPath();
+          ctx.moveTo(0, -4);
+          ctx.lineTo(mx1, my1 - 4);
+          ctx.lineTo(Math.cos(a) * len, Math.sin(a) * len - 4);
+          ctx.stroke();
+        }
       }
       ctx.restore();
     }
 
-    // 3 концентрические ударные волны + вспышка распада Нулевого Пациента
+    // 4. Реальный герой с оружием и питомцем (+ лёгкая отдача во время финального выстрела!)
+    const recoilKick = firing ? (-2.2 - Math.abs(Math.sin(total * 42)) * 2.6) : 0;
+    drawEndingHeroAndPet(ctx, heroX, floorY + 6, heroH, total, st, {
+      walk: false,
+      recoilX: recoilKick,
+      aimAngle: firing ? -0.06 : (calm > 0.25 ? 0.24 : -0.02),
+      rimCol: firing ? 'rgba(254,240,138,0.85)' : (calm > 0.35 ? 'rgba(56,189,248,0.72)' : 'rgba(251,146,60,0.70)')
+    });
+
+    // 5. ФИНАЛЬНЫЙ ЗАЛП / ЛУЧ ГЕРОЯ ПРЯМО В ЯДРО НУЛЕВОГО ПАЦИЕНТА (0.60s .. 1.95s)
+    if(firing){
+      const fProg = (t - fireStartT) / (boomT - fireStartT);
+      const muzX = heroX + heroH * 0.43;
+      const muzY = floorY - heroH * 0.54;
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      // Энергетический поток/трассер от оружия героя до груди босса
+      const beamW = 5 + fProg * 9 + Math.sin(total * 55) * 2.5;
+      const beamG = ctx.createLinearGradient(muzX, muzY, pzX, pzCoreY);
+      beamG.addColorStop(0, 'rgba(254,240,138,0.95)');
+      beamG.addColorStop(0.5, 'rgba(56,189,248,0.88)');
+      beamG.addColorStop(1, 'rgba(255,255,255,0.98)');
+      ctx.strokeStyle = beamG;
+      ctx.lineWidth = beamW;
+      ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(muzX, muzY); ctx.lineTo(pzX - 6, pzCoreY); ctx.stroke();
+      // Яркое белое ядро луча
+      ctx.strokeStyle = 'rgba(255,255,255,0.95)';
+      ctx.lineWidth = Math.max(2, beamW * 0.35);
+      ctx.beginPath(); ctx.moveTo(muzX, muzY); ctx.lineTo(pzX - 6, pzCoreY); ctx.stroke();
+      // Вспышка у ствола/посоха
+      const muzGlow = ctx.createRadialGradient(muzX, muzY, 2, muzX, muzY, 26 + Math.sin(total * 48) * 6);
+      muzGlow.addColorStop(0, 'rgba(255,255,255,0.95)');
+      muzGlow.addColorStop(0.4, 'rgba(251,191,36,0.65)');
+      muzGlow.addColorStop(1, 'rgba(251,191,36,0)');
+      ctx.fillStyle = muzGlow;
+      ctx.beginPath(); ctx.arc(muzX, muzY, 32, 0, 6.283); ctx.fill();
+      // Искры попадания в грудь Нулевого Пациента
+      for(let sp = 0; sp < 8; sp++){
+        const sa = sp * 0.785 + total * 12;
+        const sr = 12 + ((total * 90 + sp * 17) % 34);
+        ctx.fillStyle = sp % 2 === 0 ? '#fef08a' : '#7dd3fc';
+        ctx.beginPath(); ctx.arc(pzX - 6 + Math.cos(sa) * sr, pzCoreY + Math.sin(sa) * sr, 2.2, 0, 6.283); ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // 6. Детонация + 3 очищающие ударные волны + 64 уголька распада Zero
     if(t >= boomT){
       const dtBoom = t - boomT;
       if(!st.burstPlayed && typeof Sfx !== 'undefined' && Sfx.play){
         st.burstPlayed = true;
         Sfx.play('explosion');
       }
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
       for(let wIdx = 0; wIdx < 3; wIdx++){
         const wt = dtBoom - wIdx * 0.16;
-        if(wt <= 0 || wt > 1.8) continue;
-        const wr = Math.min(w, h) * 0.85 * (wt / 1.8);
-        const wa = Math.max(0, 1 - wt / 1.8);
-        ctx.strokeStyle = wIdx === 0 ? `rgba(255,255,255,${(wa * 0.95).toFixed(2)})` : `rgba(125,211,252,${(wa * 0.78).toFixed(2)})`;
-        ctx.lineWidth = Math.max(1, 4.5 - wIdx * 1.2);
-        ctx.beginPath(); ctx.arc(pzX, pzY - pzH * 0.45, wr, 0, 6.283); ctx.stroke();
+        if(wt <= 0 || wt > 1.85) continue;
+        const wr = Math.min(w, h) * 0.92 * (wt / 1.85);
+        const wa = Math.max(0, 1 - wt / 1.85);
+        ctx.strokeStyle = wIdx === 0 ? `rgba(255,255,255,${(wa * 0.95).toFixed(2)})` : `rgba(125,211,252,${(wa * 0.80).toFixed(2)})`;
+        ctx.lineWidth = Math.max(1.2, 5 - wIdx * 1.2);
+        ctx.beginPath(); ctx.arc(pzX, pzCoreY, wr, 0, 6.283); ctx.stroke();
       }
-      // Пепел и искры распада, улетающие вверх и переходящие в чистый циан
+      ctx.restore();
       for(const em of st.embers){
         const et = dtBoom - em.delay;
         if(et <= 0) continue;
         const ex = pzX + em.ox + em.vx * et + Math.sin(et * 4 + em.seed) * 10;
-        const ey = (pzY - pzH * 0.45) + em.oy - em.vy * et;
+        const ey = pzCoreY + em.oy - em.vy * et;
         const ea = Math.max(0, 1 - et / em.life);
         if(ea <= 0.02) continue;
-        ctx.fillStyle = et < 0.75 ? `rgba(248,113,113,${ea.toFixed(2)})` : (et < 1.35 ? `rgba(253,224,71,${ea.toFixed(2)})` : `rgba(125,211,252,${ea.toFixed(2)})`);
+        ctx.fillStyle = et < 0.72 ? `rgba(248,113,113,${ea.toFixed(2)})` : (et < 1.3 ? `rgba(253,224,71,${ea.toFixed(2)})` : `rgba(125,211,252,${ea.toFixed(2)})`);
         ctx.beginPath(); ctx.arc(ex, ey, em.r, 0, 6.283); ctx.fill();
       }
     }
 
-    // Реальный спрайт героя с надетым оружием и питомцем на левой стороне зала
-    drawEndingHeroAndPet(ctx, w * 0.28, floorY + 24, Math.min(110, h * 0.155), total, st, {
-      walk: false,
-      aimAngle: calm > 0.3 ? 0.16 : -0.05,
-      rimCol: calm > 0.35 ? 'rgba(56,189,248,0.65)' : 'rgba(251,146,60,0.65)'
-    });
-
-    // Голографический статус комплекса после обезвреживания Zero
-    if(calm > 0.45){
-      const hudA = Math.min(1, (calm - 0.45) / 0.55);
+    // 7. Голографический статус комплекса после обезвреживания Zero
+    if(calm > 0.35){
+      const hudA = Math.min(1, (calm - 0.35) / 0.55);
       ctx.save();
       ctx.globalAlpha = hudA;
       ctx.font = '800 11px "Rajdhani", sans-serif';
       ctx.textAlign = 'center';
-      const statusTxt = '● ' + T('THREAT NEUTRALIZED · BIOREACTOR COOLING','УГРОЗА УСТРАНЕНА · РЕАКТОР ОСТЫВАЕТ');
+      const statusTxt = '● ' + T('THREAT NEUTRALIZED · BIOREACTOR COOLED','УГРОЗА УСТРАНЕНА · БИОРЕАКТОР ОХЛАЖДЁН');
       const tw = ctx.measureText(statusTxt).width + 24;
-      const bx = w * 0.5 - tw / 2, by = h * 0.125;
+      const bx = w * 0.5 - tw / 2, by = h * 0.115;
       ctx.fillStyle = 'rgba(5, 13, 26, 0.90)';
-      ctx.strokeStyle = 'rgba(56, 189, 248, 0.68)';
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.72)';
       ctx.lineWidth = 1.2;
       ctx.beginPath();
       if(typeof ctx.roundRect === 'function') ctx.roundRect(bx, by, tw, 24, 12);
@@ -19512,309 +19538,281 @@ function drawEndingScene(ctx, w, h, st){
       ctx.restore();
     }
 
-    // Плавающие частицы охлаждения
+    // Лёгкие частицы охлаждающего тумана
     for(const pt of st.particles){
       const px = ((pt.x * w + total * pt.vx * 18) % w + w) % w;
-      const py = ((pt.y * h - total * pt.vy * 30) % h + h) % h;
-      ctx.fillStyle = calm > 0.35 ? `rgba(125,211,252,${pt.a})` : `rgba(251,146,60,${pt.a})`;
+      const py = ((pt.y * h - total * pt.vy * 28) % h + h) % h;
+      ctx.fillStyle = calm > 0.3 ? `rgba(125,211,252,${(pt.a * 0.85).toFixed(2)})` : `rgba(251,146,60,${pt.a.toFixed(2)})`;
       ctx.beginPath(); ctx.arc(px, py, pt.r, 0, 6.283); ctx.fill();
     }
 
     ctx.restore();
 
-    // Яркая вспышка в момент уничтожения Нулевого Пациента
-    if(t >= boomT && t < boomT + 0.75){
-      const flashA = Math.max(0, 1 - (t - boomT) / 0.75) * 0.88;
+    // Вспышка очищения при гибели Нулевого Пациента
+    if(t >= boomT && t < boomT + 0.78){
+      const flashA = Math.max(0, 1 - (t - boomT) / 0.78) * 0.9;
       ctx.fillStyle = `rgba(224,242,254,${flashA.toFixed(3)})`;
       ctx.fillRect(0, 0, w, h);
     }
   } else if(act === 1){
-    // ===== АКТ II: ТЯЖЁЛЫЕ ГЕРМОВОРОТА БУНКЕРА ОТКРЫВАЮТСЯ К РАССВЕТУ =====
+    // ===== АКТ II: ГЕРМОВОРОТА РАЗДВИГАЮТСЯ НАД РЕАЛЬНЫМ ПИКСЕЛЬ-АРТ РАССВЕТОМ =====
     const openT = Math.max(0, t - 0.65);
-    const openK = 1 - Math.pow(1 - Math.min(1, openT / 2.7), 3);
-    const rumble = (openT > 0 && openT < 2.6) ? Math.sin(total * 46) * (1 - openT / 2.6) * 2.2 : 0;
+    const openK = 1 - Math.pow(1 - Math.min(1, openT / 2.65), 3);
+    const rumble = (openT > 0 && openT < 2.55) ? Math.sin(total * 48) * (1 - openT / 2.55) * 2.2 : 0;
 
     ctx.save();
     ctx.translate(rumble, rumble * 0.5);
 
-    // Небо рассвета за распахнутыми воротами
-    const sky = ctx.createLinearGradient(0, 0, 0, h * 0.72);
-    sky.addColorStop(0, '#0f172a');
-    sky.addColorStop(0.32, '#7c2d12');
-    sky.addColorStop(0.62, '#ea580c');
-    sky.addColorStop(0.86, '#fbbf24');
-    sky.addColorStop(1, '#fef9c3');
-    ctx.fillStyle = sky;
-    ctx.fillRect(-10, -10, w + 20, h + 20);
-
-    // Восходящее солнце
-    const sx = w * 0.5, sy = h * (0.48 - openK * 0.11);
-    const sunGlow = ctx.createRadialGradient(sx, sy, 6, sx, sy, Math.min(w, h) * 0.62);
-    sunGlow.addColorStop(0, 'rgba(255,253,240,1)');
-    sunGlow.addColorStop(0.24, 'rgba(254,240,138,0.78)');
-    sunGlow.addColorStop(0.55, 'rgba(245,158,11,0.34)');
-    sunGlow.addColorStop(1, 'rgba(245,158,11,0)');
-    ctx.fillStyle = sunGlow;
-    ctx.beginPath(); ctx.arc(sx, sy, Math.min(w, h) * 0.62, 0, 6.283); ctx.fill();
-
-    // Силуэт Заброшенного Города на рассветном горизонте
-    const horY = h * 0.54;
-    ctx.fillStyle = '#1c1224';
-    ctx.fillRect(0, horY, w, h - horY);
-    const towers = [
-      [0.05,0.07,0.13],[0.14,0.08,0.18],[0.24,0.07,0.11],[0.34,0.06,0.08],
-      [0.61,0.06,0.09],[0.69,0.08,0.16],[0.79,0.09,0.20],[0.90,0.07,0.12]
-    ];
-    for(const [tx, tw, th] of towers){
-      ctx.fillRect(w * tx, horY - h * th, w * tw, h * th + 2);
+    // 1. Новый детальный пиксель-арт фон рассвета за выходом из Бункера (ending_dawn.webp)
+    const zoom2 = 1.02 + Math.min(1, t / 7.0) * 0.08;
+    const drewDawn = drawEndingCoverImg(ctx, st.bgDawnImg, w, h, zoom2, 0, 0);
+    if(!drewDawn){
+      const sky = ctx.createLinearGradient(0, 0, 0, h);
+      sky.addColorStop(0, '#0f172a'); sky.addColorStop(0.5, '#ea580c'); sky.addColorStop(1, '#1c120d');
+      ctx.fillStyle = sky; ctx.fillRect(-10, -10, w + 20, h + 20);
     }
 
-    // Стая птиц, пролетающих на фоне солнца
-    if(openK > 0.25){
-      ctx.strokeStyle = 'rgba(30,15,24,0.65)';
-      ctx.lineWidth = 1.6;
-      for(let b = 0; b < 6; b++){
-        const bx = ((w * (0.18 + b * 0.11) + total * (14 + (b % 3) * 5)) % (w + 40)) - 20;
-        const by = h * (0.24 + (b % 3) * 0.05) + Math.sin(total * 3 + b) * 5;
-        const flap = Math.sin(total * 8 + b * 1.4) * 3.5;
-        ctx.beginPath();
-        ctx.moveTo(bx - 6, by + flap); ctx.quadraticCurveTo(bx - 2, by - 3, bx, by);
-        ctx.quadraticCurveTo(bx + 2, by - 3, bx + 6, by + flap);
-        ctx.stroke();
-      }
-    }
-
-    // Объёмные солнечные лучи (God-Rays), заливающие пол шлюза
+    // 2. Живые объёмные лучи рассвета поверх солнца (God-Rays) + пролетающие птицы
+    const sunX = w * 0.50, sunY = h * 0.34;
     if(openK > 0.05){
       ctx.save();
       ctx.globalCompositeOperation = 'lighter';
-      for(let r = -3; r <= 3; r++){
-        const raySpread = r * w * 0.11 * openK;
-        const rayA = (0.11 - Math.abs(r) * 0.018) * openK;
-        const rg = ctx.createLinearGradient(sx, sy, sx + raySpread * 2.2, h * 0.85);
+      const sunPulse = 0.85 + 0.15 * Math.sin(total * 2.2);
+      const sg = ctx.createRadialGradient(sunX, sunY, 8, sunX, sunY, Math.min(w, h) * 0.55);
+      sg.addColorStop(0, `rgba(255,251,235,${(0.42 * openK * sunPulse).toFixed(3)})`);
+      sg.addColorStop(0.45, `rgba(251,191,36,${(0.18 * openK * sunPulse).toFixed(3)})`);
+      sg.addColorStop(1, 'rgba(251,191,36,0)');
+      ctx.fillStyle = sg;
+      ctx.beginPath(); ctx.arc(sunX, sunY, Math.min(w, h) * 0.55, 0, 6.283); ctx.fill();
+
+      for(let r = -2; r <= 2; r++){
+        const raySpread = r * w * 0.13 * openK;
+        const rayA = (0.085 - Math.abs(r) * 0.015) * openK;
+        const rg = ctx.createLinearGradient(sunX, sunY, sunX + raySpread * 2.1, h * 0.84);
         rg.addColorStop(0, `rgba(254,240,138,${rayA.toFixed(3)})`);
         rg.addColorStop(1, 'rgba(254,240,138,0)');
         ctx.fillStyle = rg;
         ctx.beginPath();
-        ctx.moveTo(sx + r * 6 - 10, sy);
-        ctx.lineTo(sx + r * 6 + 10, sy);
-        ctx.lineTo(sx + raySpread * 2.6 + 44, h * 0.85);
-        ctx.lineTo(sx + raySpread * 2.6 - 44, h * 0.85);
+        ctx.moveTo(sunX + r * 7 - 12, sunY);
+        ctx.lineTo(sunX + r * 7 + 12, sunY);
+        ctx.lineTo(sunX + raySpread * 2.4 + 48, h * 0.84);
+        ctx.lineTo(sunX + raySpread * 2.4 - 48, h * 0.84);
         ctx.closePath();
         ctx.fill();
       }
       ctx.restore();
+
+      // Стая птиц в рассветном небе
+      ctx.strokeStyle = 'rgba(30,15,24,0.68)';
+      ctx.lineWidth = 1.5;
+      for(let b = 0; b < 6; b++){
+        const bx = ((w * (0.14 + b * 0.12) + total * (15 + (b % 3) * 5)) % (w + 40)) - 20;
+        const by = h * (0.21 + (b % 3) * 0.055) + Math.sin(total * 3.1 + b) * 4.5;
+        const flap = Math.sin(total * 8.5 + b * 1.4) * 3.2;
+        ctx.beginPath();
+        ctx.moveTo(bx - 5.5, by + flap); ctx.quadraticCurveTo(bx - 2, by - 2.6, bx, by);
+        ctx.quadraticCurveTo(bx + 2, by - 2.6, bx + 5.5, by + flap);
+        ctx.stroke();
+      }
     }
 
-    // Металлический мостик-выход из Бункера к солнцу
-    const walkFloorY = h * 0.56;
-    const catGrad = ctx.createLinearGradient(0, walkFloorY, 0, h);
-    catGrad.addColorStop(0, openK > 0.3 ? '#3b2416' : '#0b101b');
-    catGrad.addColorStop(0.5, '#111827');
-    catGrad.addColorStop(1, '#050810');
-    ctx.fillStyle = catGrad;
-    ctx.fillRect(0, walkFloorY, w, h - walkFloorY);
-    // Световая дорожка на полу от открытых ворот
-    if(openK > 0.08){
-      const beamW = w * 0.55 * openK;
-      const floorBeam = ctx.createLinearGradient(0, walkFloorY, 0, h * 0.88);
-      floorBeam.addColorStop(0, `rgba(254,240,138,${(0.45 * openK).toFixed(2)})`);
-      floorBeam.addColorStop(1, 'rgba(251,191,36,0)');
-      ctx.fillStyle = floorBeam;
-      ctx.beginPath();
-      ctx.moveTo(w * 0.5 - beamW * 0.45, walkFloorY);
-      ctx.lineTo(w * 0.5 + beamW * 0.45, walkFloorY);
-      ctx.lineTo(w * 0.5 + beamW * 1.1, h * 0.88);
-      ctx.lineTo(w * 0.5 - beamW * 1.1, h * 0.88);
-      ctx.closePath();
-      ctx.fill();
-    }
+    // Нижнее затемнение под плашку текста
+    const botFade2 = ctx.createLinearGradient(0, h * 0.75, 0, h);
+    botFade2.addColorStop(0, 'rgba(4,7,14,0)');
+    botFade2.addColorStop(0.55, 'rgba(4,7,14,0.70)');
+    botFade2.addColorStop(1, 'rgba(4,7,14,0.96)');
+    ctx.fillStyle = botFade2;
+    ctx.fillRect(0, h * 0.75, w, h * 0.25);
 
-    // Анимированный герой (+ питомец), выходящий по освещённой дорожке к выходу!
-    const walkProg = Math.min(1, Math.max(0, (t - 0.9) / 4.2));
-    const heroX = w * (0.24 + walkProg * 0.26);
-    const heroY = h * (0.67 - walkProg * 0.06);
-    const heroScaleH = Math.min(116, h * 0.16) * (1 - walkProg * 0.12);
+    // 3. Анимированный герой (+ питомец), выходящий по солнечной дороге/решётке наружу!
+    const walkProg = Math.min(1, Math.max(0, (t - 1.0) / 4.2));
+    const heroX = w * (0.34 + walkProg * 0.16);
+    const heroY = h * (0.698 - walkProg * 0.030);
+    const heroScaleH = Math.min(106, h * 0.144) * (1 - walkProg * 0.09);
     drawEndingHeroAndPet(ctx, heroX, heroY, heroScaleH, total, st, {
       walk: walkProg > 0 && walkProg < 0.96,
-      rimCol: openK > 0.2 ? 'rgba(254,240,138,0.85)' : null
+      aimAngle: 0.22,
+      rimCol: openK > 0.15 ? 'rgba(254,240,138,0.88)' : null
     });
 
-    // Две гигантские створки бронированных гермоворот Бункера
-    const doorW = (w * 0.51) * (1 - openK * 0.86);
+    // 4. Две тяжёлые бронированные створки гермоворот Бункера с рельефом, заклёпками и паром
+    const doorW = (w * 0.505) * (1 - openK * 0.92);
     if(doorW > 2){
-      const drawDoor = (x0, isLeft) => {
+      const drawArmoredDoor = (x0, isLeft) => {
         const dg = ctx.createLinearGradient(x0, 0, x0 + doorW, 0);
-        dg.addColorStop(0, isLeft ? '#0b111e' : '#1e293b');
-        dg.addColorStop(1, isLeft ? '#1e293b' : '#0b111e');
+        dg.addColorStop(0, isLeft ? '#090e1a' : '#1f2a3e');
+        dg.addColorStop(0.5, '#131c2e');
+        dg.addColorStop(1, isLeft ? '#1f2a3e' : '#090e1a');
         ctx.fillStyle = dg;
         ctx.fillRect(x0, 0, doorW, h);
-        // Поперечные рёбра жёсткости
+
+        // Углублённые бронеплиты и рёбра жёсткости
         ctx.strokeStyle = 'rgba(148,163,184,0.16)';
         ctx.lineWidth = 2;
-        for(let ry = 80; ry < h; ry += 96){
-          ctx.beginPath(); ctx.moveTo(x0, ry); ctx.lineTo(x0 + doorW, ry); ctx.stroke();
+        for(let py = 74; py < h - 80; py += 120){
+          ctx.fillStyle = 'rgba(5,9,17,0.38)';
+          ctx.fillRect(x0 + 10, py, Math.max(0, doorW - 26), 92);
+          ctx.strokeRect(x0 + 10, py, Math.max(0, doorW - 26), 92);
+          // Заклёпки
+          ctx.fillStyle = 'rgba(148,163,184,0.32)';
+          if(doorW > 32){
+            ctx.beginPath(); ctx.arc(x0 + 16, py + 7, 2, 0, 6.283); ctx.fill();
+            ctx.beginPath(); ctx.arc(x0 + 16, py + 85, 2, 0, 6.283); ctx.fill();
+          }
         }
-        // Жёлто-чёрная аварийная полоса на краю створки
-        const stripeX = isLeft ? (x0 + doorW - 10) : x0;
+        // Диагональная жёлто-чёрная аварийная полоса на краю створки
+        const stripeX = isLeft ? (x0 + doorW - 11) : x0;
         ctx.fillStyle = '#0f172a';
-        ctx.fillRect(stripeX, 0, 10, h);
+        ctx.fillRect(stripeX, 0, 11, h);
         ctx.fillStyle = '#f59e0b';
         for(let sy2 = -20; sy2 < h + 20; sy2 += 24){
           ctx.beginPath();
           ctx.moveTo(stripeX, sy2);
-          ctx.lineTo(stripeX + 10, sy2 + 8);
-          ctx.lineTo(stripeX + 10, sy2 + 19);
+          ctx.lineTo(stripeX + 11, sy2 + 8);
+          ctx.lineTo(stripeX + 11, sy2 + 19);
           ctx.lineTo(stripeX, sy2 + 11);
           ctx.closePath();
           ctx.fill();
         }
         // 3 зелёных индикатора разблокировки шлюза
-        for(let led = 0; led < 3; led++){
-          const lit = t >= 0.18 + led * 0.18;
-          const lx = isLeft ? (x0 + doorW - 22) : (x0 + 22);
-          const ly = h * 0.34 + led * 22;
-          ctx.fillStyle = lit ? '#22c55e' : '#7f1d1d';
-          ctx.beginPath(); ctx.arc(lx, ly, 4, 0, 6.283); ctx.fill();
-          if(lit){
-            ctx.fillStyle = 'rgba(34,197,94,0.35)';
-            ctx.beginPath(); ctx.arc(lx, ly, 9, 0, 6.283); ctx.fill();
+        if(doorW > 28){
+          for(let led = 0; led < 3; led++){
+            const lit = t >= 0.16 + led * 0.18;
+            const lx = isLeft ? (x0 + doorW - 24) : (x0 + 24);
+            const ly = h * 0.34 + led * 22;
+            ctx.fillStyle = lit ? '#22c55e' : '#7f1d1d';
+            ctx.beginPath(); ctx.arc(lx, ly, 4, 0, 6.283); ctx.fill();
+            if(lit){
+              ctx.fillStyle = 'rgba(34,197,94,0.38)';
+              ctx.beginPath(); ctx.arc(lx, ly, 9.5, 0, 6.283); ctx.fill();
+            }
           }
         }
       };
-      drawDoor(0, true);
-      drawDoor(w - doorW, false);
+      drawArmoredDoor(0, true);
+      drawArmoredDoor(w - doorW, false);
+
+      // Клубы белого пара из щели в момент разгерметизации (0.45s .. 2.1s)
+      if(t > 0.45 && t < 2.2){
+        const steamA = Math.sin(Math.min(1, (t - 0.45) / 1.75) * Math.PI) * 0.35;
+        for(let s = 0; s < 10; s++){
+          const side = s % 2 === 0 ? -1 : 1;
+          const sxS = w * 0.5 + side * (openK * w * 0.35 + ((t * 48 + s * 21) % 60));
+          const syS = h * (0.24 + (s / 10) * 0.46);
+          const sr = 18 + (s % 4) * 10;
+          const sg2 = ctx.createRadialGradient(sxS, syS, 2, sxS, syS, sr);
+          sg2.addColorStop(0, `rgba(226,232,240,${steamA.toFixed(3)})`);
+          sg2.addColorStop(1, 'rgba(226,232,240,0)');
+          ctx.fillStyle = sg2;
+          ctx.beginPath(); ctx.arc(sxS, syS, sr, 0, 6.283); ctx.fill();
+        }
+      }
     }
 
     // Золотые пылинки в солнечных лучах
     for(const pt of st.particles){
       const px = ((pt.x * w + Math.sin(total * 0.8 + pt.seed) * 20) % w + w) % w;
       const py = ((pt.y * h - total * pt.vy * 18) % h + h) % h;
-      ctx.fillStyle = `rgba(254,240,138,${(pt.a * (0.3 + openK * 0.7)).toFixed(2)})`;
+      ctx.fillStyle = `rgba(254,240,138,${(pt.a * (0.28 + openK * 0.72)).toFixed(2)})`;
       ctx.beginPath(); ctx.arc(px, py, pt.r * 1.05, 0, 6.283); ctx.fill();
     }
 
     ctx.restore();
   } else {
-    // ===== АКТ III (ЭПИЛОГ НА УТЁСЕ) И АКТ IV (ФОН КАРТОЧКИ «КОНЕЦ ИГРЫ») =====
+    // ===== АКТ III (УТЁС НАД ОСВОБОЖДЁННОЙ ПУСТОШЬЮ) И АКТ IV (ФОН КАРТОЧКИ «КОНЕЦ ИГРЫ») =====
     const isFinaleCard = act >= st.acts.length;
-    const sky = ctx.createLinearGradient(0, 0, 0, h);
-    sky.addColorStop(0, '#050b1a');
-    sky.addColorStop(0.32, '#13223d');
-    sky.addColorStop(0.62, '#7c2d12');
-    sky.addColorStop(0.82, '#d97706');
-    sky.addColorStop(1, '#1c120d');
-    ctx.fillStyle = sky;
-    ctx.fillRect(0, 0, w, h);
 
-    // Мерцающие звёзды в верхнем рассветном небе
-    for(let i = 0; i < 28; i++){
-      const sx2 = ((Math.sin(i * 45.12) * 0.5 + 0.5) * w);
-      const sy2 = ((Math.sin(i * 91.77) * 0.5 + 0.5) * h * 0.36);
-      const tw = 0.35 + 0.65 * Math.abs(Math.sin(total * 1.9 + i * 1.7));
-      ctx.fillStyle = `rgba(226,232,240,${(tw * 0.75).toFixed(2)})`;
-      ctx.fillRect(sx2, sy2, i % 3 === 0 ? 2 : 1.3, i % 3 === 0 ? 2 : 1.3);
+    // 1. Новый детальный пиксель-арт фон панорамы освобождённого города и скалистого уступа (ending_overlook.webp)
+    const zoom3 = isFinaleCard ? 1.04 : (1.02 + Math.min(1, t / 7.2) * 0.06);
+    const drewOverlook = drawEndingCoverImg(ctx, st.bgOverlookImg, w, h, zoom3, 0, 0);
+    if(!drewOverlook){
+      const sky = ctx.createLinearGradient(0, 0, 0, h);
+      sky.addColorStop(0, '#050b1a'); sky.addColorStop(0.55, '#7c2d12'); sky.addColorStop(1, '#1c120d');
+      ctx.fillStyle = sky; ctx.fillRect(0, 0, w, h);
     }
 
-    // Сияние рассвета над горизонтом
-    const sx = w * 0.5, sy = h * 0.60;
-    const horizonGlow = ctx.createRadialGradient(sx, sy, 8, sx, sy, Math.min(w, h) * 0.68);
-    horizonGlow.addColorStop(0, 'rgba(255,251,235,0.82)');
-    horizonGlow.addColorStop(0.32, 'rgba(251,191,36,0.38)');
-    horizonGlow.addColorStop(0.68, 'rgba(234,88,12,0.16)');
-    horizonGlow.addColorStop(1, 'rgba(234,88,12,0)');
-    ctx.fillStyle = horizonGlow;
-    ctx.beginPath(); ctx.arc(sx, sy, Math.min(w, h) * 0.68, 0, 6.283); ctx.fill();
-
-    // 3 небесных луча-маяка освобождённых секторов (Город, Кладбище, Бункер)
-    const beaconCols = ['rgba(56,189,248,', 'rgba(52,211,153,', 'rgba(251,191,36,'];
-    const beaconXs = [w * 0.18, w * 0.50, w * 0.82];
-    for(let b = 0; b < 3; b++){
-      const pulse = 0.65 + 0.35 * Math.sin(total * 2.2 + b * 2.1);
-      const bg2 = ctx.createLinearGradient(beaconXs[b], h * 0.64, beaconXs[b], h * 0.12);
-      bg2.addColorStop(0, beaconCols[b] + (0.28 * pulse).toFixed(3) + ')');
-      bg2.addColorStop(1, beaconCols[b] + '0)');
-      ctx.fillStyle = bg2;
-      ctx.fillRect(beaconXs[b] - 6, h * 0.12, 12, h * 0.52);
+    // Мягкое живое мерцание точно над кончиками 3 сигнальных ракет (с учётом масштаба cover-фона)
+    if(st.bgOverlookImg && st.bgOverlookImg.complete && st.bgOverlookImg.naturalWidth > 0){
+      const iw = st.bgOverlookImg.naturalWidth, ih = st.bgOverlookImg.naturalHeight;
+      const sc = Math.max(w / iw, h / ih) * zoom3;
+      const dw = iw * sc, dh = ih * sc;
+      const ox = (w - dw) * 0.5, oy = (h - dh) * 0.5;
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      const flarePts = [[0.160, 0.438], [0.353, 0.411], [0.896, 0.418]];
+      for(let f = 0; f < flarePts.length; f++){
+        const fx = ox + dw * flarePts[f][0], fy = oy + dh * flarePts[f][1];
+        const pulse = 0.7 + 0.3 * Math.sin(total * 3.4 + f * 2.1);
+        const fg = ctx.createRadialGradient(fx, fy, 1, fx, fy, 16 * pulse);
+        fg.addColorStop(0, `rgba(255,251,235,${(0.62 * pulse).toFixed(2)})`);
+        fg.addColorStop(0.5, `rgba(251,146,60,${(0.26 * pulse).toFixed(2)})`);
+        fg.addColorStop(1, 'rgba(251,146,60,0)');
+        ctx.fillStyle = fg;
+        ctx.beginPath(); ctx.arc(fx, fy, 16 * pulse, 0, 6.283); ctx.fill();
+      }
+      ctx.restore();
     }
 
-    // Далёкий горный хребет
-    ctx.fillStyle = '#141728';
-    ctx.beginPath();
-    ctx.moveTo(0, h);
-    ctx.lineTo(0, h * 0.64);
-    ctx.lineTo(w * 0.22, h * 0.55);
-    ctx.lineTo(w * 0.45, h * 0.62);
-    ctx.lineTo(w * 0.72, h * 0.53);
-    ctx.lineTo(w, h * 0.61);
-    ctx.lineTo(w, h);
-    ctx.closePath();
-    ctx.fill();
-
-    // Освобождённый силуэт города с зажигающимися тёплыми окнами (жизнь вернулась!)
-    const cityY = h * 0.67;
-    ctx.fillStyle = '#0a0f1c';
-    ctx.fillRect(0, cityY, w, h - cityY);
-    const bld = [
-      [0.04,0.09,0.13],[0.14,0.08,0.17],[0.24,0.07,0.11],[0.33,0.06,0.09],
-      [0.62,0.07,0.10],[0.71,0.09,0.16],[0.82,0.08,0.19],[0.91,0.07,0.12]
-    ];
-    for(let bi = 0; bi < bld.length; bi++){
-      const [bx, bw, bh] = bld[bi];
-      const rx = w * bx, rw = w * bw, rh = h * bh;
-      ctx.fillStyle = '#0a0f1c';
-      ctx.fillRect(rx, cityY - rh, rw, rh + 2);
-      // Тёплые светящиеся окна
-      const colsW = Math.max(2, Math.floor(rw / 8));
-      const rowsW = Math.max(3, Math.floor(rh / 11));
-      for(let r = 1; r < rowsW; r++){
-        for(let c = 0; c < colsW; c++){
-          const hashW = Math.sin((bi + 1) * 31 + r * 17 + c * 13);
-          if(hashW > 0.15){
-            const litA = Math.min(1, Math.max(0, (total * 0.7 - (bi * 0.12 + r * 0.05))));
-            ctx.fillStyle = `rgba(254,240,138,${(0.75 * (isFinaleCard ? 1 : litA)).toFixed(2)})`;
-            ctx.fillRect(rx + 3 + c * 7, cityY - rh + 5 + r * 9, 3.5, 4.5);
-          }
-        }
+    // Далёкие птицы на фоне тёплых рассветных облаков
+    if(!isFinaleCard){
+      ctx.strokeStyle = 'rgba(28,16,32,0.62)';
+      ctx.lineWidth = 1.4;
+      for(let b = 0; b < 5; b++){
+        const bx = ((w * (0.1 + b * 0.16) + total * (12 + (b % 3) * 4)) % (w + 36)) - 18;
+        const by = h * (0.28 + (b % 3) * 0.045) + Math.sin(total * 2.8 + b) * 4;
+        const flap = Math.sin(total * 7.8 + b * 1.5) * 2.8;
+        ctx.beginPath();
+        ctx.moveTo(bx - 5, by + flap); ctx.quadraticCurveTo(bx - 1.8, by - 2.2, bx, by);
+        ctx.quadraticCurveTo(bx + 1.8, by - 2.2, bx + 5, by + flap);
+        ctx.stroke();
       }
     }
 
-    // Скалистый утёс переднего плана
-    ctx.fillStyle = '#070a12';
-    ctx.beginPath();
-    ctx.moveTo(0, h);
-    ctx.lineTo(0, h * 0.69);
-    ctx.quadraticCurveTo(w * 0.28, h * 0.60, w * 0.56, h * 0.66);
-    ctx.quadraticCurveTo(w * 0.80, h * 0.71, w, h * 0.65);
-    ctx.lineTo(w, h);
-    ctx.closePath();
-    ctx.fill();
+    // Нижнее затемнение под текстовую плашку (или мягкая вуаль под карточкой финала)
+    if(isFinaleCard){
+      ctx.fillStyle = 'rgba(5, 9, 19, 0.42)';
+      ctx.fillRect(0, 0, w, h);
+    } else {
+      const botFade3 = ctx.createLinearGradient(0, h * 0.72, 0, h);
+      botFade3.addColorStop(0, 'rgba(4,7,14,0)');
+      botFade3.addColorStop(0.5, 'rgba(4,7,14,0.68)');
+      botFade3.addColorStop(1, 'rgba(4,7,14,0.95)');
+      ctx.fillStyle = botFade3;
+      ctx.fillRect(0, h * 0.72, w, h * 0.28);
+    }
 
-    // На Акте III: герой с питомцем стоят на вершине утёса, глядя на рассвет, рядом развевается маяк-флаг!
+    // 2. На Акте III: ваш герой с питомцем + открытые соратники из отряда на бетонном уступе перед городом!
     if(!isFinaleCard){
-      const cliffX = w * 0.38, cliffY = h * 0.635;
-      // Флаг освобождения с колышущимся полотнищем
-      ctx.strokeStyle = '#cbd5e1';
-      ctx.lineWidth = 2.2;
-      ctx.beginPath(); ctx.moveTo(cliffX + 44, cliffY + 4); ctx.lineTo(cliffX + 44, cliffY - 56); ctx.stroke();
-      const wave1 = Math.sin(total * 5.2) * 3.5;
-      const wave2 = Math.cos(total * 4.5) * 4.5;
-      ctx.fillStyle = '#f59e0b';
-      ctx.beginPath();
-      ctx.moveTo(cliffX + 45, cliffY - 55);
-      ctx.quadraticCurveTo(cliffX + 64, cliffY - 53 + wave1, cliffX + 80, cliffY - 48 + wave2);
-      ctx.lineTo(cliffX + 76, cliffY - 36 + wave2);
-      ctx.quadraticCurveTo(cliffX + 62, cliffY - 40 + wave1, cliffX + 45, cliffY - 38);
-      ctx.closePath();
-      ctx.fill();
+      const ledgeY = h * 0.722;
+      const mainH = Math.min(104, h * 0.142);
 
-      drawEndingHeroAndPet(ctx, cliffX, cliffY + 4, Math.min(106, h * 0.148), total, st, {
+      // До 2 открытых напарников (стоят спокойно без оружия в руках, глядя вместе на рассвет!)
+      if(st.allies && st.allies.length){
+        const allySlots = [
+          { x: w * 0.27, y: ledgeY - 5, flip: false },
+          { x: w * 0.72, y: ledgeY - 4, flip: true }
+        ];
+        for(let ai = 0; ai < Math.min(2, st.allies.length); ai++){
+          const al = st.allies[ai];
+          const slot = allySlots[ai];
+          drawEndingHeroSprite(ctx, al.id, al.sheetImg, al.armsImg, null, slot.x, slot.y, mainH * 0.85, total + ai * 1.1, {
+            walk: false,
+            flip: slot.flip,
+            aimAngle: 0.42,
+            alpha: 0.94,
+            rimCol: 'rgba(251,191,36,0.48)'
+          });
+        }
+      }
+
+      // Главный герой (в центре уступа, оружие спокойно опущено, рядом питомец — без лишнего флажка!)
+      drawEndingHeroAndPet(ctx, w * 0.48, ledgeY + 2, mainH, total, st, {
         walk: false,
-        aimAngle: 0.22,
-        rimCol: 'rgba(253,224,71,0.75)'
+        aimAngle: 0.30,
+        rimCol: 'rgba(254,240,138,0.82)'
       });
     } else {
-      // На Акте IV (за карточкой «КОНЕЦ ИГРЫ»): мягкие золотые праздничные салюты в небе!
+      // На Акте IV (над карточкой «КОНЕЦ ИГРЫ»): мягкие золотые праздничные салюты в небе!
       for(let f = 0; f < 3; f++){
         const cycle = (total * 0.55 + f * 0.37) % 1;
         const fx = w * (0.20 + f * 0.30);
@@ -19826,7 +19824,7 @@ function drawEndingScene(ctx, w, h, st){
           const ang = s * (6.283 / 12) + f * 0.4;
           const px = fx + Math.cos(ang) * rad;
           const py = fy + Math.sin(ang) * rad + cycle * cycle * 12;
-          ctx.fillStyle = `rgba(${col},${(fa * 0.72).toFixed(2)})`;
+          ctx.fillStyle = `rgba(${col},${(fa * 0.78).toFixed(2)})`;
           ctx.beginPath(); ctx.arc(px, py, 1.8, 0, 6.283); ctx.fill();
         }
       }
@@ -19838,7 +19836,7 @@ function drawEndingScene(ctx, w, h, st){
       const py = ((pt.y * h - total * pt.vy * 22) % h + h) % h;
       const twinkle = 0.55 + 0.45 * Math.sin(total * 2.5 + pt.seed);
       ctx.fillStyle = `rgba(254,240,138,${(pt.a * twinkle).toFixed(2)})`;
-      ctx.beginPath(); ctx.arc(px, py, pt.r * 1.2, 0, 6.283); ctx.fill();
+      ctx.beginPath(); ctx.arc(px, py, pt.r * 1.15, 0, 6.283); ctx.fill();
     }
   }
 }
@@ -19957,7 +19955,7 @@ function openEndingCutscene(opts){
     if(_endingState && _endingState.act < _endingState.acts.length) advanceEndingAct();
   };
 
-  // Предзагрузка реальных игровых спрайтов (Герой + Оружие + Питомец + Нулевой Пациент)
+  // Предзагрузка реальных игровых спрайтов (Герой + Оружие + Питомец + Напарники + Нулевой Пациент + Пиксель-арт фоны)
   const heroSheetImg = (typeof getHeroImage === 'function') ? getHeroImage(curChar.id) : null;
   const heroArmsImg = (typeof getHeroArmsImage === 'function') ? getHeroArmsImage(wepId, curChar.id) : null;
   const pzImg = (typeof bossPatientZeroImg !== 'undefined' && typeof loadImg === 'function') ? loadImg(bossPatientZeroImg) : null;
@@ -19967,6 +19965,23 @@ function openEndingCutscene(opts){
     if(petDef.sheet){ petImg.src = petDef.sheet; petIsSheet = true; }
     else if(petDef.img || petDef.sprite){ petImg.src = petDef.img || petDef.sprite; }
   }
+  const makeEndingBg = (src) => {
+    if(typeof Image !== 'function') return null;
+    const im = new Image();
+    im.src = src;
+    return im;
+  };
+  const bgBunkerImg = makeEndingBg('img/backgrounds/bg_lvl3.webp?' + ASSET_VER);
+  const bgDawnImg = makeEndingBg('img/backgrounds/ending_dawn.webp?' + ASSET_VER);
+  const bgOverlookImg = makeEndingBg('img/backgrounds/ending_overlook.webp?' + ASSET_VER);
+  const allyIds = (Array.isArray(save.unlockedChars) ? save.unlockedChars : [])
+    .filter(id => id !== curChar.id && CHARACTERS.some(c => c.id === id))
+    .slice(0, 2);
+  const allies = allyIds.map(id => ({
+    id,
+    sheetImg: (typeof getHeroImage === 'function') ? getHeroImage(id) : null,
+    armsImg: (typeof getHeroArmsImage === 'function') ? getHeroArmsImage(null, id) : null
+  }));
 
   const particles = Array.from({ length: 42 }, (_, i) => ({
     x: Math.abs((Math.sin(i * 12.9898) * 43758.5453) % 1),
@@ -19996,6 +20011,7 @@ function openEndingCutscene(opts){
     acts, act: 0, actT: 0, totalT: 0, fromBattle,
     charId: curChar.id, weaponId: wepId,
     heroSheetImg, heroArmsImg, pzImg, petDef, petImg, petIsSheet,
+    bgBunkerImg, bgDawnImg, bgOverlookImg, allies,
     typedLen: 0, burstPlayed: false,
     lastTs: (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now(),
     rafId: 0, particles, embers
