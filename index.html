@@ -3070,19 +3070,19 @@ button:disabled{opacity:.35;cursor:default;transform:none}
   inset: 0;
   width: 100%;
   pointer-events: none;
-  padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 0;
+  padding: calc(8px + env(safe-area-inset-top, 0px)) 10px 0;
   display: none !important;
   flex-direction: column;
   justify-content: flex-start !important;
-  gap: 6px;
+  gap: 5px;
   z-index: 25;
 }
 #screen-game::before {
   content: '';
   position: absolute;
   top: 0; left: 0; right: 0;
-  height: 118px;
-  background: linear-gradient(180deg, rgba(4, 7, 14, 0.88) 0%, rgba(6, 10, 19, 0.54) 62%, rgba(6, 10, 19, 0) 100%);
+  height: 96px;
+  background: linear-gradient(180deg, rgba(4, 7, 14, 0.86) 0%, rgba(6, 10, 19, 0.44) 64%, rgba(6, 10, 19, 0) 100%);
   pointer-events: none;
   z-index: -1;
 }
@@ -3090,85 +3090,95 @@ button:disabled{opacity:.35;cursor:default;transform:none}
   display: flex !important;
 }
 
-/* РЯД 1: ПОЛНОСТЬЮ ИНТЕГРИРОВАННАЯ ШКАЛА ОПЫТА С ГЕРБОМ */
+/* ЕДИНАЯ ТАКТИЧЕСКАЯ ВЕРХНЯЯ ПАНЕЛЬ (XP + ВОЛНА/ТАЙМЕР + РЕСУРСЫ + УБИЙСТВА + ПАУЗА) */
+.hud-top-deck {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  pointer-events: auto;
+  background: linear-gradient(180deg, rgba(14, 21, 36, 0.93) 0%, rgba(8, 12, 22, 0.95) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 13px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+/* ВЕРХНИЙ СЛОЙ: ГЕРБ УРОВНЯ + ШКАЛА ОПЫТА */
 .hud-xp-row {
   width: 100%;
   display: flex;
   align-items: center;
-  gap: 8px;
-  pointer-events: auto;
-  background: linear-gradient(180deg, rgba(15, 23, 38, 0.92) 0%, rgba(9, 14, 24, 0.94) 100%);
-  border: 1px solid rgba(148, 163, 184, 0.22);
-  border-radius: 12px;
-  padding: 4px 8px 4px 5px;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  gap: 7px;
+  padding: 5px 8px 5px 6px;
+  background: linear-gradient(180deg, rgba(5, 9, 17, 0.52) 0%, rgba(8, 13, 24, 0.25) 100%);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.13);
 }
 .hud-lvl-crest {
   flex: none;
-  width: 32px;
-  height: 32px;
+  width: 26px;
+  height: 26px;
   background: linear-gradient(180deg, #fef08a 0%, #f59e0b 48%, #9a3412 100%);
   clip-path: polygon(26% 0%, 74% 0%, 100% 26%, 100% 74%, 74% 100%, 26% 100%, 0% 74%, 0% 26%);
   display: flex;
   align-items: center;
   justify-content: center;
-  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.75));
+  filter: drop-shadow(0 1px 3px rgba(0,0,0,0.75));
 }
 .hud-lvl-crest.is-max {
   background: linear-gradient(180deg, #fef9c3 0%, #facc15 45%, #ea580c 100%);
-  filter: drop-shadow(0 0 7px rgba(250,204,21,0.75));
+  filter: drop-shadow(0 0 6px rgba(250,204,21,0.75));
 }
 .hud-lvl-crest-inner {
-  width: 28px;
-  height: 28px;
+  width: 22px;
+  height: 22px;
   background: linear-gradient(180deg, #1e293b 0%, #090d16 100%);
   clip-path: polygon(26% 0%, 74% 0%, 100% 26%, 100% 74%, 74% 100%, 26% 100%, 0% 74%, 0% 26%);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  line-height: 0.95;
-  gap: 1px;
+  line-height: 0.9;
+  gap: 0.5px;
 }
 .hud-lvl-lbl {
-  font: 800 6.5px/1 'Rajdhani', sans-serif;
+  font: 800 5.5px/1 'Rajdhani', sans-serif;
   color: #fde047;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.45px;
   margin-top: 1px;
 }
 .hud-lvl-crest.is-max .hud-lvl-lbl {
-  font-size: 6px;
+  font-size: 5px;
   color: #fb923c;
-  letter-spacing: 0.3px;
+  letter-spacing: 0.25px;
 }
 .hud-lvl-val {
-  font: 400 12.5px/1 'Russo One', sans-serif;
+  font: 400 11px/1 'Russo One', sans-serif;
   color: #ffffff;
   text-shadow: 0 1px 2px rgba(0,0,0,0.9);
 }
 .hud-lvl-crest.is-max .hud-lvl-val {
-  font-size: 11.5px;
+  font-size: 10px;
   color: #fef08a;
 }
 
 .hud-xp-track {
   flex: 1;
-  height: 13px;
+  height: 11px;
   background:
     repeating-linear-gradient(90deg, transparent 0, transparent calc(10% - 1px), rgba(148, 163, 184, 0.14) calc(10% - 1px), rgba(148, 163, 184, 0.14) 10%),
     linear-gradient(180deg, #050911 0%, #0b1322 100%);
-  border-radius: 7px;
+  border-radius: 6px;
   overflow: hidden;
-  border: 1px solid rgba(56, 189, 248, 0.32);
-  box-shadow: inset 0 2px 5px rgba(0,0,0,0.92), 0 1px 0 rgba(255,255,255,0.05);
+  border: 1px solid rgba(56, 189, 248, 0.34);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.92), 0 1px 0 rgba(255,255,255,0.05);
   position: relative;
 }
 .hud-xp-track::before {
   content: '';
   position: absolute;
-  left: 3px; right: 3px; top: 1px; height: 3px;
+  left: 3px; right: 3px; top: 1px; height: 2.5px;
   border-radius: 3px;
-  background: linear-gradient(90deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02));
+  background: linear-gradient(90deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
   pointer-events: none;
   z-index: 2;
 }
@@ -3176,9 +3186,9 @@ button:disabled{opacity:.35;cursor:default;transform:none}
   height: 100%;
   width: 0%;
   background: linear-gradient(180deg, #bae6fd 0%, #38bdf8 38%, #0284c7 85%, #0369a1 100%);
-  box-shadow: 0 0 12px rgba(56, 189, 248, 0.75);
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.72);
   position: relative;
-  border-radius: 6px;
+  border-radius: 5px;
   transition: width 0.15s ease;
 }
 .hud-xp-fill::after {
@@ -3189,80 +3199,131 @@ button:disabled{opacity:.35;cursor:default;transform:none}
   box-shadow: 0 0 6px #ffffff;
 }
 
-/* РЯД 2: БОЕВАЯ КОНСОЛЬ (ТАЙМЕР, ВОЛНА, РЕСУРСЫ, ПАУЗА) */
+/* НИЖНИЙ СЛОЙ: СИММЕТРИЧНАЯ 3-КОЛОНОЧНАЯ БОЕВАЯ ТЕЛЕМЕТРИЯ */
 .hud-sub-row {
   width: 100%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  position: relative;
-  min-height: 30px;
-  pointer-events: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: stretch;
+  min-height: 37px;
+  pointer-events: auto;
 }
 
-.hud-timer-badge {
-  pointer-events: auto;
+/* ЛЕВАЯ ЗОНА: ЭКОНОМИКА ЗАБЕГА (ЗОЛОТО + КРИСТАЛЛЫ) */
+.hud-res-group {
   display: flex;
   align-items: center;
+  justify-content: flex-start;
   gap: 5px;
-  height: 28px;
-  background: linear-gradient(180deg, rgba(17, 25, 40, 0.94) 0%, rgba(10, 15, 25, 0.96) 100%);
-  border: 1px solid rgba(148, 163, 184, 0.22);
-  border-radius: 9px;
-  padding: 0 10px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.07);
+  padding: 0 6px 0 8px;
+  min-width: 0;
 }
-.hud-timer-digits {
-  font: 400 13px 'Russo One', sans-serif;
-  color: #7dd3fc;
-  letter-spacing: 0.8px;
+.hud-stat-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  font: 400 12px/1 'Russo One', sans-serif;
+  letter-spacing: 0.3px;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
 }
-.hud-wave-badge {
+.hud-stat-divider {
+  width: 1px;
+  height: 14px;
+  flex: none;
+  background: rgba(148, 163, 184, 0.18);
+}
+.hud-stat-coins { color: #fde047; }
+.hud-stat-gems { color: #e9d5ff; }
+.hud-stat-kills { color: #e2e8f0; }
+
+/* ЦЕНТРАЛЬНЫЙ ВИЗОР: ВОЛНА + ТАЙМЕР */
+.hud-center-visor {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 3px 13px 4px;
+  min-width: 96px;
+  background: linear-gradient(180deg, rgba(251, 146, 60, 0.11) 0%, rgba(15, 23, 42, 0.42) 100%);
+  border-left: 1px solid rgba(251, 146, 60, 0.22);
+  border-right: 1px solid rgba(251, 146, 60, 0.22);
+  box-shadow: inset 0 1px 0 rgba(251, 146, 60, 0.18);
+}
+.hud-center-visor::before {
+  content: '';
   position: absolute;
+  top: 0;
   left: 50%;
   transform: translateX(-50%);
-  pointer-events: auto;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  height: 28px;
-  background: linear-gradient(180deg, rgba(24, 33, 52, 0.95) 0%, rgba(11, 16, 28, 0.97) 100%);
-  border: 1px solid rgba(251, 146, 60, 0.38);
-  border-radius: 9px;
-  padding: 0 12px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.08);
+  width: 34px;
+  height: 2px;
+  border-radius: 0 0 3px 3px;
+  background: linear-gradient(90deg, transparent, #fb923c, transparent);
+}
+.hud-wave-badge {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px;
   font-family: 'Russo One', sans-serif;
-  font-size: 11px;
-  color: #f1f5f9;
-  letter-spacing: .5px;
+  line-height: 1;
   white-space: nowrap;
 }
-.hud-wave-icon {
+#hud-wave-lbl {
+  font: 800 9.5px/1 'Rajdhani', sans-serif;
+  color: #cbd5e1;
+  letter-spacing: 0.75px;
+  text-transform: uppercase;
+}
+.hud-wave-badge b {
+  color: #fb923c;
+  font-size: 13px;
+  line-height: 1;
+  text-shadow: 0 0 8px rgba(251, 146, 60, 0.42);
+}
+.hud-wave-badge small {
+  color: #94a3b8;
+  font-size: 9.5px;
+  line-height: 1;
+}
+.hud-timer-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 0;
+  gap: 4px;
+  line-height: 1;
 }
-.hud-wave-icon::before {
-  content: '';
-  display: inline-block;
-  width: 13px;
-  height: 13px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2C7.58 2 4 5.58 4 10c0 2.5 1.15 4.73 2.95 6.22V19a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-2.78C18.85 14.73 20 12.5 20 10c0-4.42-3.58-8-8-8zm-3 10a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2zm6 0a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2z' fill='%23fb923c'/%3E%3Crect x='8' y='17' width='2' height='2.2' rx='.5' fill='%23090d16'/%3E%3Crect x='11' y='17' width='2' height='2.2' rx='.5' fill='%23090d16'/%3E%3Crect x='14' y='17' width='2' height='2.2' rx='.5' fill='%23090d16'/%3E%3C/svg%3E") center/contain no-repeat;
-  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.8));
+.hud-timer-digits {
+  font: 400 10.5px/1 'Russo One', sans-serif;
+  color: #7dd3fc;
+  letter-spacing: 0.7px;
+  font-variant-numeric: tabular-nums;
 }
-.hud-wave-badge b { color: #fb923c; font-size: 13px; margin: 0 1px; }
-.hud-wave-badge small { color: #94a3b8; font-size: 10px; margin-left: 1px; }
+
+/* ПРАВАЯ ЗОНА: УБИЙСТВА + КНОПКА ПАУЗЫ */
+.hud-right-group {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+  padding: 0 5px 0 6px;
+  min-width: 0;
+}
 
 .hud-pause-btn {
   pointer-events: auto;
-  width: 30px;
+  flex: none;
+  width: 28px;
   height: 28px;
   background: linear-gradient(180deg, #283548 0%, #151e2e 100%);
   border: 1px solid rgba(148, 163, 184, 0.28);
-  border-radius: 9px;
-  box-shadow: 0 2px 0 #090d16, 0 4px 10px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.1);
+  border-radius: 8px;
+  box-shadow: 0 2px 0 #090d16, inset 0 1px 0 rgba(255,255,255,0.12);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3272,6 +3333,18 @@ button:disabled{opacity:.35;cursor:default;transform:none}
 }
 .hud-pause-btn:hover { background: linear-gradient(180deg, #384963 0%, #1e293b 100%); }
 .hud-pause-btn:active { transform: translateY(1px); box-shadow: 0 1px 0 #090d16; }
+
+@media (max-width: 375px) {
+  #screen-game { padding-inline: 8px; }
+  .hud-res-group { gap: 4px; padding: 0 4px 0 6px; }
+  .hud-right-group { gap: 5px; padding: 0 4px 0 4px; }
+  .hud-stat-item { font-size: 11px; gap: 3px; }
+  .hud-center-visor { padding: 3px 9px 4px; min-width: 84px; }
+  #hud-wave-lbl { font-size: 9px; letter-spacing: 0.5px; }
+  .hud-wave-badge b { font-size: 12px; }
+  .hud-timer-digits { font-size: 10px; }
+  .hud-pause-btn { width: 26px; height: 26px; }
+}
 
 /* Кнопка быстрого скипа 5 волн */
 .test-skip-wave-btn{
@@ -3394,7 +3467,7 @@ button:disabled{opacity:.35;cursor:default;transform:none}
 .hud-banner-stack {
   position: absolute;
   left: 50%;
-  top: 148px;
+  top: 90px;
   transform: translateX(-50%);
   width: min(332px, calc(100% - 24px));
   display: flex;
@@ -3408,7 +3481,7 @@ button:disabled{opacity:.35;cursor:default;transform:none}
   top: calc(22% + 96px);
 }
 #screen-game.boss-hud-active:not(.boss-warning-active) .hud-banner-stack {
-  top: 152px;
+  top: 120px;
 }
 .hud-enrage-banner {
   display: none;
@@ -3565,77 +3638,6 @@ button:disabled{opacity:.35;cursor:default;transform:none}
   color: var(--drop-col, #facc15);
   letter-spacing: 1px;
 }
-
-/* Единая компактная горизонтальная панель ресурсов и фрагов (не перекрывает правый край арены) */
-.hud-side-stats {
-  display: inline-flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 2px;
-  pointer-events: auto;
-  align-self: flex-end;
-  margin-top: 0;
-  padding: 2px 4px;
-  background: linear-gradient(180deg, rgba(15, 22, 36, 0.92) 0%, rgba(9, 13, 22, 0.95) 100%);
-  border: 1px solid rgba(148, 163, 184, 0.2);
-  border-radius: 9px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.06);
-  transition: margin-top 0.22s ease, opacity 0.18s ease, transform 0.22s ease;
-}
-#screen-game.boss-warning-active .hud-side-stats {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transform: translateY(-6px);
-}
-#screen-game.boss-hud-active:not(.boss-warning-active) .hud-side-stats {
-  margin-top: 2px;
-}
-.hud-side-pill {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  min-width: 44px;
-  height: 22px;
-  padding: 0 7px;
-  border-radius: 6px;
-  font: 400 12px 'Russo One', sans-serif;
-  letter-spacing: 0.4px;
-  font-variant-numeric: tabular-nums;
-}
-.hud-side-pill + .hud-side-pill {
-  position: relative;
-}
-.hud-side-pill + .hud-side-pill::before {
-  content: '';
-  position: absolute;
-  left: -1px;
-  top: 4px;
-  bottom: 4px;
-  width: 1px;
-  background: rgba(148, 163, 184, 0.18);
-}
-.hud-side-pill.hud-side-coins {
-  background: transparent;
-  border: none;
-  color: #fde047;
-  box-shadow: none;
-}
-.hud-side-pill.hud-side-gems {
-  background: transparent;
-  border: none;
-  color: #e9d5ff;
-  box-shadow: none;
-}
-.hud-side-pill.hud-side-kills {
-  background: transparent;
-  border: none;
-  color: #cbd5e1;
-  box-shadow: none;
-}
-.hud-pause-btn:hover { background: linear-gradient(180deg, #384963 0%, #1e293b 100%); }
-.hud-pause-btn:active { transform: translateY(1px); box-shadow: 0 1px 0 #090d16; }
 
 /* ===== STORAGE & STATS: визуальный патч макета, подключённый к игровому инвентарю ===== */
 #modal-inventory .modal-header, #modal-stats .modal-header, #modal-characters .modal-header, #modal-craft .modal-header{position:relative;z-index:1;gap:8px;padding:10px 12px;background:repeating-linear-gradient(-45deg,#191d2b,#191d2b 8px,#151925 8px,#151925 16px);border-bottom:2px solid #252b3d}
@@ -4335,39 +4337,60 @@ button:disabled{opacity:.35;cursor:default;transform:none}
       </div>
     </div>
 
-    <!-- 3. ИГРОВОЙ ИНТЕРФЕЙС (HUD: SURVIVOR PRO SAFE AREA) -->
+    <!-- 3. ИГРОВОЙ ИНТЕРФЕЙС (HUD: ЕДИНАЯ ТАКТИЧЕСКАЯ ВЕРХНЯЯ ПАНЕЛЬ) -->
     <div id="screen-game" class="screen">
-      <!-- РЯД 1: ПОЛНОСТЬЮ ИНТЕГРИРОВАННЫЙ XP-БАР -->
-      <div class="hud-xp-row">
-        <div id="hud-lvl-crest" class="hud-lvl-crest">
-          <div class="hud-lvl-crest-inner">
-            <span id="hud-lvl-lbl" class="hud-lvl-lbl">LV</span>
-            <b id="hud-lvl" class="hud-lvl-val">1</b>
+      <div class="hud-top-deck">
+        <!-- ВЕРХНИЙ СЛОЙ: ГЕРБ УРОВНЯ + ШКАЛА ОПЫТА -->
+        <div class="hud-xp-row">
+          <div id="hud-lvl-crest" class="hud-lvl-crest">
+            <div class="hud-lvl-crest-inner">
+              <span id="hud-lvl-lbl" class="hud-lvl-lbl">LV</span>
+              <b id="hud-lvl" class="hud-lvl-val">1</b>
+            </div>
+          </div>
+          <div class="hud-xp-track">
+            <div id="hud-xp-fill" class="hud-xp-fill"></div>
           </div>
         </div>
-        <div class="hud-xp-track">
-          <div id="hud-xp-fill" class="hud-xp-fill"></div>
-        </div>
-      </div>
 
-      <!-- РЯД 2: БОЕВАЯ КОНСОЛЬ -->
-      <div class="hud-sub-row">
-        <!-- Таймер -->
-        <div class="hud-timer-badge">
-          <svg viewBox="0 0 24 24" width="12" height="12"><circle cx="12" cy="12" r="9" fill="none" stroke="#64748b" stroke-width="2"/><path d="M12 7v5l3 3" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/></svg>
-          <span id="hud-timer" class="hud-timer-digits">00:00</span>
-        </div>
+        <!-- НИЖНИЙ СЛОЙ: [ЗОЛОТО | КРИСТАЛЛЫ] — [ВОЛНА / ТАЙМЕР] — [УБИЙСТВА | ПАУЗА] -->
+        <div class="hud-sub-row">
+          <!-- Левая зона: ресурсы забега -->
+          <div class="hud-res-group">
+            <div class="hud-stat-item hud-stat-coins" id="hud-coins-badge" title="Монеты">
+              <img class="ui-coin-ico" src="img/ui/coin.svg" width="13" height="13" alt="" aria-hidden="true" style="display:inline-block;vertical-align:middle;flex-shrink:0;object-fit:contain;">
+              <span id="hud-coins">0</span>
+            </div>
+            <span class="hud-stat-divider" aria-hidden="true"></span>
+            <div class="hud-stat-item hud-stat-gems" title="Кристаллы">
+              <svg class="xp-gem-ico" viewBox="0 0 17 20" width="11" height="14" style="display:block;flex-shrink:0;"><polygon points="8.5,0.5 16.5,9.5 8.5,19.5 0.5,9.5" fill="#240738"/><polygon points="8.5,1.4 15.5,9.5 8.5,18.5 1.5,9.5" fill="#3b0764"/><polygon points="8.5,1.6 1.6,9.5 8.5,10" fill="#d8b4fe"/><polygon points="8.5,1.6 15.4,9.5 8.5,10" fill="#a855f7"/><polygon points="1.6,9.5 8.5,18.4 8.5,10" fill="#9333ea"/><polygon points="15.4,9.5 8.5,18.4 8.5,10" fill="#6b21a8"/><line x1="8.5" y1="1.6" x2="8.5" y2="18.4" stroke="rgba(255,255,255,0.7)" stroke-width="0.75"/><line x1="1.6" y1="9.5" x2="15.4" y2="9.5" stroke="rgba(255,255,255,0.5)" stroke-width="0.6"/><rect x="5.8" y="4.5" width="2.4" height="2.4" rx="0.5" fill="#ffffff"/><polyline points="1.6,9.5 8.5,1.6 15.4,9.5" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="0.8" stroke-linecap="round"/></svg>
+              <span id="hud-gems">0</span>
+            </div>
+          </div>
 
-        <!-- Текущая волна строго по центру -->
-        <div class="hud-wave-badge" id="hud-wave-badge">
-          <span class="hud-wave-icon">💀</span>
-          <span class="hud-wave-txt"><span id="hud-wave-lbl">WAVE</span> <b id="hud-wave-val">1</b><small id="hud-wave-max">/30</small></span>
-        </div>
+          <!-- Центр: тактический визор волны и таймера -->
+          <div class="hud-center-visor">
+            <div class="hud-wave-badge" id="hud-wave-badge">
+              <span id="hud-wave-lbl">WAVE</span>
+              <span><b id="hud-wave-val">1</b><small id="hud-wave-max">/30</small></span>
+            </div>
+            <div class="hud-timer-badge">
+              <svg viewBox="0 0 24 24" width="10" height="10" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#64748b" stroke-width="2.2"/><path d="M12 7v5l3.2 2.6" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round"/></svg>
+              <span id="hud-timer" class="hud-timer-digits">00:00</span>
+            </div>
+          </div>
 
-        <!-- Кнопка Паузы справа -->
-        <button id="btn-game-pause" class="hud-pause-btn" aria-label="Пауза">
-          <svg viewBox="0 0 24 24" width="15" height="15"><rect x="5.5" y="4.5" width="4.5" height="15" rx="1.2" fill="#fff"/><rect x="14" y="4.5" width="4.5" height="15" rx="1.2" fill="#fff"/></svg>
-        </button>
+          <!-- Правая зона: убийства + пауза -->
+          <div class="hud-right-group">
+            <div class="hud-stat-item hud-stat-kills" title="Убито">
+              <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M12 2C7.58 2 4 5.58 4 10c0 2.5 1.15 4.73 2.95 6.22V19a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-2.78C18.85 14.73 20 12.5 20 10c0-4.42-3.58-8-8-8zm-3 10a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm6 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" fill="#cbd5e1"/><rect x="8" y="17" width="2" height="2" rx="0.5" fill="#0f172a"/><rect x="11" y="17" width="2" height="2" rx="0.5" fill="#0f172a"/><rect x="14" y="17" width="2" height="2" rx="0.5" fill="#0f172a"/></svg>
+              <span id="hud-kills">0</span>
+            </div>
+            <button id="btn-game-pause" class="hud-pause-btn" aria-label="Пауза">
+              <svg viewBox="0 0 24 24" width="14" height="14"><rect x="5.5" y="4.5" width="4.5" height="15" rx="1.2" fill="#fff"/><rect x="14" y="4.5" width="4.5" height="15" rx="1.2" fill="#fff"/></svg>
+            </button>
+          </div>
+        </div>
       </div>
 
       <!-- РЯД БОССА: ЧИСТАЯ ШКАЛА ЗДОРОВЬЯ БОССА -->
@@ -4410,22 +4433,6 @@ button:disabled{opacity:.35;cursor:default;transform:none}
 
       <!-- ПОДСКАЗКА УПРАВЛЕНИЯ В ПЕРВОМ БОЮ (UX-001) -->
       <div id="hud-controls-hint" class="hud-controls-hint" style="display:none;position:fixed;left:50%;bottom:74px;transform:translateX(-50%);z-index:28;pointer-events:none;padding:8px 14px;border-radius:999px;background:rgba(9,13,24,0.86);border:1px solid rgba(56,189,248,0.45);color:#e2e8f0;font:700 12px/1.25 'Rajdhani',sans-serif;letter-spacing:.4px;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,0.48);transition:opacity .35s ease"></div>
-
-      <!-- ВЕРТИКАЛЬНАЯ СТОПКА СЧЁТЧИКОВ СПРАВА (ПОД КНОПКОЙ ПАУЗЫ) -->
-      <div class="hud-side-stats">
-        <div class="hud-side-pill hud-side-coins" id="hud-coins-badge" title="Монеты">
-          <img class="ui-coin-ico" src="img/ui/coin.svg" width="14" height="14" alt="" aria-hidden="true" style="display:inline-block;vertical-align:middle;flex-shrink:0;object-fit:contain;">
-          <span id="hud-coins">0</span>
-        </div>
-        <div class="hud-side-pill hud-side-gems" title="Кристаллы">
-          <svg class="xp-gem-ico" viewBox="0 0 17 20" width="13" height="16" style="display:block;flex-shrink:0;"><polygon points="8.5,0.5 16.5,9.5 8.5,19.5 0.5,9.5" fill="#240738"/><polygon points="8.5,1.4 15.5,9.5 8.5,18.5 1.5,9.5" fill="#3b0764"/><polygon points="8.5,1.6 1.6,9.5 8.5,10" fill="#d8b4fe"/><polygon points="8.5,1.6 15.4,9.5 8.5,10" fill="#a855f7"/><polygon points="1.6,9.5 8.5,18.4 8.5,10" fill="#9333ea"/><polygon points="15.4,9.5 8.5,18.4 8.5,10" fill="#6b21a8"/><line x1="8.5" y1="1.6" x2="8.5" y2="18.4" stroke="rgba(255,255,255,0.7)" stroke-width="0.75"/><line x1="1.6" y1="9.5" x2="15.4" y2="9.5" stroke="rgba(255,255,255,0.5)" stroke-width="0.6"/><rect x="5.8" y="4.5" width="2.4" height="2.4" rx="0.5" fill="#ffffff"/><polyline points="1.6,9.5 8.5,1.6 15.4,9.5" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="0.8" stroke-linecap="round"/></svg>
-          <span id="hud-gems">0</span>
-        </div>
-        <div class="hud-side-pill hud-side-kills" title="Убито">
-          <svg viewBox="0 0 24 24" width="13" height="13"><path d="M12 2C7.58 2 4 5.58 4 10c0 2.5 1.15 4.73 2.95 6.22V19a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-2.78C18.85 14.73 20 12.5 20 10c0-4.42-3.58-8-8-8zm-3 10a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm6 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" fill="#cbd5e1"/><rect x="8" y="17" width="2" height="2" rx="0.5" fill="#0f172a"/><rect x="11" y="17" width="2" height="2" rx="0.5" fill="#0f172a"/><rect x="14" y="17" width="2" height="2" rx="0.5" fill="#0f172a"/></svg>
-          <span id="hud-kills">0</span>
-        </div>
-      </div>
 
       <!-- Кнопка пропуска 5 волн (только ?dev=1) -->
       <button id="btn-test-skip-wave" class="test-skip-wave-btn" type="button" style="display:none">
@@ -30423,7 +30430,7 @@ function update(dt){
   if(hcDom.kills !== g.kills){
     hcDom.kills = g.kills;
     const el = hcDom.killsEl || (hcDom.killsEl = document.getElementById('hud-kills'));
-    if(el) el.textContent = g.kills;
+    if(el) el.textContent = g.kills >= 10000 ? (g.kills / 1000).toFixed(1) + 'K' : g.kills;
   }
   const waveVal = g.wave || 1;
   if(hcDom.waveVal !== waveVal){
@@ -30441,13 +30448,13 @@ function update(dt){
   if(hcDom.gemsVal !== gemsVal){
     hcDom.gemsVal = gemsVal;
     const hg = hcDom.gemsEl || (hcDom.gemsEl = document.getElementById('hud-gems'));
-    if(hg) hg.textContent = gemsVal;
+    if(hg) hg.textContent = gemsVal >= 10000 ? (gemsVal / 1000).toFixed(1) + 'K' : gemsVal;
   }
   const coinsVal = g.coinsCollected || 0;
   if(hcDom.coinsVal !== coinsVal){
     hcDom.coinsVal = coinsVal;
     const hc = hcDom.coinsEl || (hcDom.coinsEl = document.getElementById('hud-coins'));
-    if(hc) hc.textContent = coinsVal;
+    if(hc) hc.textContent = coinsVal >= 10000 ? (coinsVal / 1000).toFixed(1) + 'K' : coinsVal;
   }
 
   if(p.hp<=0){die(false);return;}
