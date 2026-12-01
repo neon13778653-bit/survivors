@@ -82,10 +82,10 @@ async function testAdaptiveDifficultyAndFixes(){
  const full4="{weapon:'w_nova',shield:'sh_titan',pet:'pet_ghoul',art1:'art_overdrive',art2:'art_skull',art3:'art_nanites'}";
  const full5="{weapon:'w_phantom',shield:'sh_aegis',pet:'pet_treant',art1:'art_crown',art2:'art_singularity',art3:'art_phoenix'}";
  assert.equal(e.run(`getGearDifficultyMods(${full1}).hpMult`),1.0);
- assert.ok(Math.abs(e.run(`getGearDifficultyMods(${full2}).hpMult`)-1.10)<1e-9);
- assert.ok(Math.abs(e.run(`getGearDifficultyMods(${full3}).hpMult`)-1.25)<1e-9);
- assert.ok(Math.abs(e.run(`getGearDifficultyMods(${full4}).hpMult`)-1.40)<1e-9);
- assert.ok(Math.abs(e.run(`getGearDifficultyMods(${full5}).hpMult`)-1.70)<1e-9);
+ assert.equal(e.run(`getGearDifficultyMods(${full2}).hpMult`),1.0);
+ assert.equal(e.run(`getGearDifficultyMods(${full3}).hpMult`),1.0);
+ assert.equal(e.run(`getGearDifficultyMods(${full4}).hpMult`),1.0);
+ assert.equal(e.run(`getGearDifficultyMods(${full5}).hpMult`),1.0);
  assert.equal(e.run(`getGearDifficultyMods(${full3}).dmgMult`),1);
  assert.equal(e.run(`getGearDifficultyMods(${full5}).dmgMult`),1);
  assert.ok(e.run("WEAPON_ABILITY_RULES.w_phantom.has('leadstorm')"),'w_phantom must allow leadstorm for 2nd offensive evo');
@@ -96,13 +96,13 @@ async function testAdaptiveDifficultyAndFixes(){
  e.run('G.p.shield=0;G.p.armor=0;G.p.hp=500;G.p.maxHp=500;G.p.inv=0;damagePlayer(40);');
  const dmg1=e.run('500-G.p.hp');
  e.run(`save.equip=${full3};startGame();G.enemies=[];G.waveSpawnedCount=0;spawn(CONFIG.enemies.zombie,0,100);`);
- assert.equal(e.run('G.enemies[0].hp'),mob1*1.25);
+ assert.equal(e.run('G.enemies[0].hp'),mob1,'Upgrading gear stars must not secretly penalize enemy HP');
  e.run('G.enemies=[];spawnGravediggerBoss(false);');
- assert.equal(e.run('G.enemies.find(x=>x.isBoss).maxHp'),Math.round(boss1*1.25));
+ assert.equal(e.run('G.enemies.find(x=>x.isBoss).maxHp'),boss1);
  e.run('G.p.shield=0;G.p.armor=0;G.p.hp=500;G.p.maxHp=500;G.p.inv=0;damagePlayer(40);');
- assert.equal(e.run('500-G.p.hp'),dmg1,'BAL-010: adaptive gear scaling must scale HP only, not incoming damage');
+ assert.equal(e.run('500-G.p.hp'),dmg1,'Gear stars must not increase incoming damage');
  e.run(`save.equip=${full5};startGame();G.enemies=[];G.waveSpawnedCount=0;spawn(CONFIG.enemies.zombie,0,100);`);
- assert.ok(Math.abs(e.run('G.enemies[0].hp')-mob1*1.70)<1e-6);
+ assert.equal(e.run('G.enemies[0].hp'),mob1);
  const laserDmg=e.run("(()=>{save.equip={weapon:'w_laser',shield:'sh_buckler'};startGame();G.pet=null;G.spawn=1e9;G.waveSpawnedCount=9999;G.p.critChance=0;G.p.cd=0;const en={x:0,y:-120,hp:1e6,maxHp:1e6,isDummy:true,c:{...CONFIG.enemies.zombie,speed:0,r:16},frame:0,animT:0,dead:false};G.enemies=[en];for(let i=0;i<6;i++)update(1/60);return Math.round((1e6-en.hp)*10)/10;})()");
  assert.ok(laserDmg>14,`Expected both w_laser beams to hit (>14 dmg), got ${laserDmg}`);
  e.run("save.itemUpgrades={w_phantom:{dmg:10,rate:10,range:10}};");
@@ -224,5 +224,159 @@ async function testPlaytestAuditFixes(){
  assert.ok(cornerRes.dist>=80,`GAME-006: player must escape corner pin (>=80px), got ${cornerRes.dist.toFixed(1)}`);
  assert.ok(cornerRes.maxStep<=18,`GAME-006: corner slip must stay smooth (<=18px/frame), got ${cornerRes.maxStep.toFixed(1)}`);
 }
-(async()=>{for(const test of [testFrameTransitions,testRevive,testDamageAndStats,testEconomyAndRarity,testSecondaryAndWaves,testGroundDamageAndHealing,testEvolutionSlots,testCadenceAndRefund,testAdaptiveDifficultyAndFixes,testPlaytestAuditFixes]){await test();console.log('PASS '+test.name);}})().catch(e=>{console.error(e);process.exitCode=1;});
+
+async function testTesterFeedbackFixes(){
+ const e=await fresh();
+ // 1. Level cap raised to 55 + late-wave HP curve softened past W30
+ assert.equal(e.run('MAX_RUN_LVL'),55);
+ assert.ok(e.run('getWaveHpScale(50)')<6.7,'W50 mob HP scale must be softened below 6.7');
+ assert.ok(e.run('getWaveHpScale(30)')>3.5,'W1-30 mob HP curve must remain intact');
+
+ // 2. Shield & Aegis rebalance + 1★-5★ progression ladder & clean loot tables
+ assert.ok(e.run('ITEMS.sh_aegis.m.shield')<=150 && e.run('ITEMS.sh_aegis.m.shield')>=120,'5* Aegis base shield must be balanced for Ch3');
+ assert.ok(e.run('LEVELS[2].multHp')>=10 && e.run('LEVELS[2].multDmg')>=3.5,'Ch3 Bunker must enforce 4*-5* gear wall');
+ assert.equal(e.run('CHAPTER_LOOT_CONFIG[2].waves[30].gearTier'),4,'Ch2 W30 must drop 4* gear for Bunker prep');
+ assert.equal(e.run('CHAPTER_LOOT_CONFIG[3].waves[30].gearTier'),5,'Ch3 W30 must drop 5* gear before final boss');
+ assert.equal(e.run('CHAPTER_LOOT_CONFIG[3].weapons.every(id=>ITEMS[id].r>=4)'),true,'Ch3 Bunker loot pool must only contain 4*-5* weapons');
+ const shRes=e.run(`(()=>{
+  save.unlockedLvls=[1,2,3];selectedLvlIdx=2;
+  save.inv=['w_laser','sh_aegis','pet_treant','art_battery','art_plate','art_nanites'];
+  save.equip={weapon:'w_laser',shield:'sh_aegis',pet:'pet_treant',art1:'art_battery',art2:'art_plate',art3:'art_nanites'};
+  save.itemUpgrades={sh_aegis:{shield:10,shieldRegen:10,armor:10},pet_treant:{dmg:10,hp:10,cd:10},art_battery:{shield:10,shieldRegen:10},art_plate:{hp:10,armor:10},art_nanites:{hp:10,regen:10}};
+  startGame();G.spawnT=0;drawGame=()=>{};drawLobby=()=>{};
+  const maxSh=G.p.maxShield, petHp=G.pet.maxHp;
+  G.p.inv=0;G.p.aegisLevel=5;G.p.aegisReady=true;G.p.aegisCd=0;
+  damagePlayer(20);
+  const aegisCdAfterBlock=G.p.aegisCd;
+  G.p.inv=0;G.p.aegisReady=false;
+  damagePlayer(10);
+  const hitCd=G.p.shieldCooldown;
+  G.p.inv=0;G.p.shield=5;
+  damagePlayer(40);
+  const breakCd=G.p.shieldCooldown;
+  const beforePetHp=G.pet.hp;
+  G.pet.invT=0;damagePet(G,G.pet,20,0,0,false);
+  const petDmgTaken=beforePetHp-G.pet.hp;
+  return {maxSh,petHp,aegisCdAfterBlock,hitCd,breakCd,petDmgTaken};
+ })()`);
+ assert.ok(shRes.aegisCdAfterBlock>=7.9,`Aegis Lv5 CD must be >=8.0s, got ${shRes.aegisCdAfterBlock}`);
+ assert.ok(shRes.hitCd>=3.9,`Shield hit regen delay must be >=4.0s, got ${shRes.hitCd}`);
+ assert.ok(shRes.breakCd>=6.4,`Shield broken regen delay must be >=6.5s, got ${shRes.breakCd}`);
+ assert.ok(shRes.petHp<=1400,`Ch3 5* Lv10 Treant maxHp must be <=1400, got ${shRes.petHp}`);
+ assert.ok(shRes.petDmgTaken>=20,`damagePet must scale with chapter multDmg (>=20 dmg from 20 base in Ch3), got ${shRes.petDmgTaken}`);
+
+ // 3. Regular bunker mobs do NOT knock player back
+ const mobKb=e.run(`(()=>{
+  save.unlockedLvls=[1,2,3];selectedLvlIdx=2;startGame();G.spawnT=0;G.pet=null;G.enemies=[];
+  G.p.x=300;G.p.y=300;G.p.hp=500;G.p.maxHp=500;G.p.shield=0;G.p.inv=0;
+  const brute={x:320,y:300,hp:500,maxHp:500,c:{r:22,damage:20},enemyType:'bunker_bio_brute',dead:false};
+  triggerBunkerBioSlam(G,brute,G.p,G.lvlConfig);
+  const afterSlamDist=Math.hypot(G.p.x-300,G.p.y-300);
+  return {afterSlamDist,hpLost:500-G.p.hp};
+ })()`);
+ assert.equal(mobKb.afterSlamDist,0,'Regular Bunker Bio-Brute slam must not displace player');
+ assert.ok(mobKb.hpLost>0,'Regular Bunker Bio-Brute slam must still deal damage');
+
+ // 4. Reactive Nano-Armor & Rejuvenation Aura use smooth velocity knockback + kineticWave FX (no 1-frame teleport)
+ const kbFx=e.run(`(()=>{
+  save.unlockedLvls=[1,2,3];selectedLvlIdx=0;startGame();G.spawnT=0;G.pet=null;G.enemies=[];G.fx=[];
+  G.p.x=200;G.p.y=200;G.p.hp=500;G.p.maxHp=500;G.p.shield=0;G.p.inv=0;G.p.reactiveArmor=3;G.p.reactiveCd=0;
+  const mob={x:240,y:200,hp:999,maxHp:999,c:{r:14,speed:80,damage:10},dead:false,kbVx:0,kbVy:0};
+  G.enemies.push(mob);
+  damagePlayer(10);
+  const teleportDelta=Math.hypot(mob.x-240,mob.y-200);
+  const kbSpeed=Math.hypot(mob.kbVx||0,mob.kbVy||0);
+  const hasWave=G.fx.some(f=>f.type==='kineticWave');
+  G.fx=[];mob.kbVx=0;mob.kbVy=0;
+  G.p.rejuvAura=3;G.p.nanitePulseCd=0;G.spawn=1e9;
+  update(1/60);
+  const rejuvWave=G.fx.some(f=>f.type==='kineticWave');
+  const rejuvKb=Math.hypot(mob.kbVx||0,mob.kbVy||0);
+  return {teleportDelta,kbSpeed,hasWave,rejuvWave,rejuvKb};
+ })()`);
+ assert.equal(kbFx.teleportDelta,0,'Reactive Nano-Armor must not teleport mob in 1 frame');
+ assert.ok(kbFx.kbSpeed>=250,'Reactive Nano-Armor must apply smooth kbVx/kbVy');
+ assert.equal(kbFx.hasWave,true,'Reactive Nano-Armor must emit kineticWave FX');
+ assert.equal(kbFx.rejuvWave,true,'Rejuvenation Aura must emit kineticWave FX');
+ assert.ok(kbFx.rejuvKb>=200,'Rejuvenation Aura must apply smooth kbVx/kbVy');
+
+ // 5. Neuro-Overmind beam_prep locks aim during final 0.36s so player can strafe out cleanly
+ const beamRes=e.run(`(()=>{
+  save.unlockedLvls=[1,2,3];selectedLvlIdx=2;startGame();G.spawnT=0;G.pet=null;G.spawn=1e9;G.waveSpawnedCount=9999;G.nextAirdropT=1e9;G.enemies=[];
+  spawnNeuroOvermindBoss(false);
+  const b=G.enemies.find(x=>x.isBoss),a=G.bossArena;
+  b.spawnState='active';b.invulnerable=false;b.x=a.cx;b.y=a.cy-120;
+  G.p.x=a.cx;G.p.y=a.cy+60;G.p.speed=160;G.p.hp=500;G.p.maxHp=500;G.p.shield=0;G.p.armor=0;G.p.inv=0;
+  b.action='beam_prep';b.actionT=0.92;b.actionMaxT=0.92;b.beamAngle=Math.atan2(G.p.y-(b.y-12),G.p.x-b.x);
+  let lockedAngle=null,fireAngle=null;
+  keys['KeyD']=false;
+  for(let i=0;i<90;i++){
+    if(b.action==='beam_prep' && b.actionT<=0.34){
+      if(lockedAngle===null) lockedAngle=b.beamAngle;
+      keys['KeyD']=true;
+    }
+    const wasPrep=b.action==='beam_prep';
+    update(1/60);
+    if(wasPrep && b.action==='beam_fire'){ fireAngle=b.beamAngle; break; }
+  }
+  const hpAfterFirstFire=G.p.hp;
+  for(let i=0;i<20;i++) update(1/60);
+  keys['KeyD']=false;
+  return {angleDrift:Math.abs((fireAngle??0)-(lockedAngle??0)),hpLost:500-G.p.hp,hpAfterFirstFire};
+ })()`);
+ assert.ok(beamRes.angleDrift<0.02,`Neuro-Overmind beam_prep must lock aim in final 0.36s, drift=${beamRes.angleDrift}`);
+ assert.equal(beamRes.hpLost,0,`Player strafing during lock window must dodge Neuro-Overmind beam, lost=${beamRes.hpLost}`);
+
+ // 6. Patient Zero blood_eclipse_zone detonates with crimsonPillar + groundQuake + blood puddle + real damage
+ const pzRes=e.run(`(()=>{
+  save.unlockedLvls=[1,2,3];selectedLvlIdx=2;startGame();G.spawnT=0;G.pet=null;G.spawn=1e9;G.waveSpawnedCount=9999;G.nextAirdropT=1e9;G.enemies=[];G.fx=[];
+  G.p.x=300;G.p.y=300;G.p.hp=500;G.p.maxHp=500;G.p.shield=0;G.p.armor=0;G.p.inv=0;
+  G.bossShockwaves=[{x:300,y:300,vx:0,vy:0,l:0.01,maxL:1.15,rad:76,hitR:76,dmg:50,type:'blood_eclipse_zone',col:'#dc2626'}];
+  update(1/60);
+  return {
+    hpLost:500-G.p.hp,
+    hasPillar:G.fx.some(f=>f.type==='crimsonPillar'),
+    hasQuake:G.fx.some(f=>f.type==='groundQuake'),
+    hasPuddle:G.bossShockwaves.some(s=>s.type==='puddle')
+  };
+ })()`);
+ assert.ok(pzRes.hpLost>=50,`blood_eclipse_zone must hit hard (>=50 dmg), got ${pzRes.hpLost}`);
+ assert.equal(pzRes.hasPillar,true,'blood_eclipse_zone detonation must spawn crimsonPillar FX');
+ assert.equal(pzRes.hasQuake,true,'blood_eclipse_zone detonation must spawn groundQuake FX');
+ assert.equal(pzRes.hasPuddle,true,'blood_eclipse_zone detonation must leave a burning blood puddle');
+
+ // 7. Post-campaign refinements: 4★ weapon parity, Ch3 W10 5★ access, bossLootPity cap, hero progression, Ch2 smoothing
+ assert.ok(e.run('ITEMS.w_nova.dmg')>=95 && e.run('ITEMS.w_nova.speed')>=900,'w_nova must have competitive Ch3 speed & damage');
+ assert.ok(e.run('ITEMS.w_aa12.spread')<=0.18 && parseInt(e.run('ITEMS.w_aa12.range'),10)>=280,'w_aa12 must have tighter spread & mid-range reach');
+ assert.ok(e.run('ITEMS.m_void.radius')>=230 && parseInt(e.run('ITEMS.m_void.range'),10)>=280,'m_void must have viable Bunker range & pulse radius');
+ assert.ok(e.run('ITEMS.m_astral.dmg')<=200,'m_astral base damage must stay balanced against w_laser/w_phantom');
+ assert.ok(e.run('Array.isArray(CHAPTER_LOOT_CONFIG[3].waves[10].highWeaponPool) && CHAPTER_LOOT_CONFIG[3].waves[10].highWeaponPool.length===3'),'Ch3 W10 must allow 5* weapon highPool once 4* weapon is owned');
+ assert.ok(e.run('LEVELS[1].multHp')<=1.85 && e.run('LEVELS[1].multDmg')<=1.35,'Ch2 transition must be smoother than 1.95/1.40');
+ const heroCurve=e.run(`(()=>{
+  const byId=id=>CHARACTERS.find(c=>c.id===id);
+  const leon=byId('leon'), viktor=byId('viktor'), rex=byId('rex'), kael=byId('kael');
+  return {
+    kaelFasterThanLeon: kael.coolMod < leon.coolMod,
+    kaelStrongerThanLeon: kael.dmgMod > leon.dmgMod,
+    viktorCost: viktor.cost, rexCost: rex.cost, kaelCost: kael.cost,
+    rexNoSlow: rex.spdMod >= 1.0
+  };
+ })()`);
+ assert.equal(heroCurve.kaelFasterThanLeon,true,'Endgame Kael must have faster fire rate than mid-tier Leon');
+ assert.equal(heroCurve.kaelStrongerThanLeon,true,'Endgame Kael must deal higher base damage than Leon');
+ assert.equal(heroCurve.rexNoSlow,true,'Rex must not suffer move speed penalty');
+ const pityCap=e.run(`(()=>{
+  save.unlockedLvls=[1,2,3];selectedLvlIdx=2;
+  save.inv=Object.keys(ITEMS);
+  save.firstBossGearCleared={'3_10':true,'3_20':true,'3_30':true,'3_40':true,'3_50':true};
+  save.bossLootPity=3;
+  startGame();G.wave=10;G.gems=[];G.lootDrops=[];
+  const beforeCry=G.gems.filter(g=>g.type==='purple').length;
+  awardBossKillRewards({bossId:'cyber_cerberus',x:100,y:100});
+  return {pityAfter:save.bossLootPity, crystalsSpawned:G.gems.filter(g=>g.type==='purple').length-beforeCry};
+ })()`);
+ assert.equal(pityCap.pityAfter,0,'bossLootPity must reset to 0 when tier pool is exhausted (no unbounded growth)');
+ assert.ok(pityCap.crystalsSpawned>12,'exhausted bossLootPity must pay out bonus crystals');
+}
+(async()=>{for(const test of [testFrameTransitions,testRevive,testDamageAndStats,testEconomyAndRarity,testSecondaryAndWaves,testGroundDamageAndHealing,testEvolutionSlots,testCadenceAndRefund,testAdaptiveDifficultyAndFixes,testPlaytestAuditFixes,testTesterFeedbackFixes]){await test();console.log('PASS '+test.name);}})().catch(e=>{console.error(e);process.exitCode=1;});
 

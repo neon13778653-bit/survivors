@@ -898,7 +898,7 @@ button:disabled{opacity:.35;cursor:default;transform:none}
 @keyframes uiPop{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
 @keyframes uiCard{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
 @keyframes playPulse{0%,100%{box-shadow:0 5px 0 #9a3412,0 8px 18px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,255,255,.45)}50%{box-shadow:0 5px 0 #9a3412,0 12px 26px rgba(0,0,0,.75),inset 0 2px 0 rgba(255,255,255,.45)}}
-.modal-overlay.open .modal-window{animation:uiPop .16s cubic-bezier(.2,.8,.2,1)}
+.modal-overlay.open .modal-window{animation:none}
 .modal-window{background:linear-gradient(180deg,rgba(26,34,54,.98),rgba(10,15,27,.99));box-shadow:0 25px 60px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,0.08)}
 .modal-header{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,0))}
 .modal-title{letter-spacing:1.5px;text-shadow:0 2px 8px rgba(0,0,0,.6)}
@@ -1067,11 +1067,10 @@ button:disabled{opacity:.35;cursor:default;transform:none}
   outline:none;
   position:relative;
   overflow:hidden;
-  animation:luCardIn .18s ease-out both;
-  transition:transform .13s ease,border-color .13s ease,box-shadow .13s ease,filter .13s ease!important;
+  animation:none;
+  transition:border-color .1s ease!important;
 }
-.ability-card:nth-child(2){animation-delay:40ms}
-.ability-card:nth-child(3){animation-delay:80ms}
+.ability-card:nth-child(2),.ability-card:nth-child(3){animation-delay:0ms}
 .ability-card::before{
   content:'';
   position:absolute;
@@ -6643,10 +6642,10 @@ const LEVELS=[
     id:2,badge:'★ ГЛАВА 2 ★',badgeEn:'★ CHAPTER 2 ★',name:'КЛАДБИЩЕ МУТАНТОВ',nameEn:'MUTANT GRAVEYARD',sub:'Скелеты, Паучата и Летучие мыши • 40 волн',
     diffText:'НОРМАЛЬНО',diffTextEn:'NORMAL',diffColor:'#fb923c',
     bgColor:'#100a18',gridColor:'#2e1938',pedColor:'#a855f7',
-    multHp:1.65,multSpeed:1.15,multGold:1.25,multXp:1.45,multCrystals:1.2,multDmg:1.35,
+    multHp:1.75,multSpeed:1.13,multGold:1.25,multXp:1.45,multCrystals:1.25,multDmg:1.30,
     maxWaves:40,
     bonusText:'Золото ×1.25',bonusTextEn:'Gold ×1.25',
-    bonusCrystalsText:'Кристаллы ×1.2',bonusCrystalsTextEn:'Crystals ×1.2',
+    bonusCrystalsText:'Кристаллы ×1.25',bonusCrystalsTextEn:'Crystals ×1.25',
     reqLv:5,cost:600,
     recText:'Рек.: полный сет 2★+ (бесплатно после Гл.1)',recTextEn:'Rec.: full 2★+ set (free after Ch.1)',
     emberCols:['rgba(168,85,247,0.7)','rgba(192,132,252,0.55)','rgba(74,222,128,0.55)']
@@ -6655,12 +6654,12 @@ const LEVELS=[
     id:3,badge:'★ ГЛАВА 3 ★',badgeEn:'★ CHAPTER 3 ★',name:'СЕКРЕТНЫЙ БУНКЕР',nameEn:'SECRET BUNKER',sub:'Кибер-мутанты и био-оружие • 50 волн',subEn:'Cyber-Mutants & Bio-Weapons • 50 Waves',
     diffText:'СЛОЖНО',diffTextEn:'HARD',diffColor:'#ef4444',
     bgColor:'#0d0f16',gridColor:'#1a2333',pedColor:'#f97316',
-    multHp:2.15,multSpeed:1.25,multGold:1.5,multXp:1.8,multCrystals:2.0,multDmg:1.75,
+    multHp:13.50,multSpeed:1.45,multGold:1.75,multXp:2.0,multCrystals:2.40,multDmg:4.30,
     maxWaves:50,
-    bonusText:'Золото ×1.5',bonusTextEn:'Gold ×1.5',
-    bonusCrystalsText:'Кристаллы ×2.0',bonusCrystalsTextEn:'Crystals ×2.0',
+    bonusText:'Золото ×1.75',bonusTextEn:'Gold ×1.75',
+    bonusCrystalsText:'Кристаллы ×2.4',bonusCrystalsTextEn:'Crystals ×2.4',
     reqLv:8,cost:2000,requireClearPrev:true,
-    recText:'Рек.: оружие 3★+ / после Кракена',recTextEn:'Rec.: 3★+ weapon / post-Kraken',
+    recText:'Рек.: сет 4★+ (фарм Гл.2 W30–40) · к W50 — 5★',recTextEn:'Rec.: 4★+ set (farm Ch.2 W30–40) · 5★ for W50',
     emberCols:['rgba(249,115,22,0.55)','rgba(251,191,36,0.45)','rgba(148,163,184,0.35)']
   }
 ];
@@ -6669,38 +6668,38 @@ const CHAPTER_LOOT_CONFIG={
   1:{
     weapons:['w_rebel','m_rune','m_bone','w_python','w_vector','m_frost','m_storm','w_marauder','w_vepr_auto'],
     waves:{
-      10:{chance:0.24,preferNewChance:0.55,gearChance:0.24,gearTier:2,pool:['w_rebel','m_rune','m_bone','w_python','w_vector','m_frost'],missCrystals:2,missCoins:14},
-      20:{chance:0.30,preferNewChance:0.60,gearChance:0.28,gearTier:2,pool:['w_rebel','m_rune','m_bone','w_python','w_vector','m_frost','m_storm','w_marauder'],missCrystals:8,missCoins:18},
-      30:{chance:0.38,preferNewChance:0.65,gearChance:0.34,gearTier:3,pool:['w_rebel','m_rune','m_bone','w_python','w_vector','m_frost','m_storm','w_marauder','w_vepr_auto'],missCrystals:9,missCoins:28}
+      10:{chance:0.26,preferNewChance:0.60,gearChance:0.26,gearTier:2,pool:['w_rebel','m_rune','m_bone','w_python','w_vector','m_frost'],missCrystals:3,missCoins:14},
+      20:{chance:0.32,preferNewChance:0.65,gearChance:0.30,gearTier:2,pool:['w_python','w_vector','m_frost','m_storm','w_marauder'],missCrystals:8,missCoins:18},
+      30:{chance:0.40,preferNewChance:0.70,gearChance:0.36,gearTier:3,pool:['w_python','w_vector','m_frost','m_storm','w_marauder','w_vepr_auto','w_jericho','m_hellfire','m_scepter'],missCrystals:10,missCoins:28}
     },
-    minibossChance:0.14,
-    minibossGearChance:0.16,
-    airdropGearChance:0.18
+    minibossChance:0.15,
+    minibossGearChance:0.17,
+    airdropGearChance:0.19
   },
   2:{
-    weapons:['w_python','m_storm','w_jericho','w_vepr_auto','m_hellfire','m_scepter','w_nova','w_aa12','m_heaven'],
+    weapons:['w_python','m_storm','w_jericho','w_vepr_auto','m_hellfire','m_scepter','w_nova','w_aa12','m_heaven','m_void'],
     waves:{
-      10:{chance:0.17,preferNewChance:0.50,gearChance:0.14,gearTier:2,pool:['w_python','m_storm','w_jericho','w_vepr_auto','m_hellfire','m_scepter'],missCrystals:4,missCoins:16},
-      20:{chance:0.21,preferNewChance:0.52,gearChance:0.17,gearTier:3,pool:['w_python','m_storm','w_jericho','w_vepr_auto','m_hellfire','m_scepter','w_nova'],missCrystals:6,missCoins:22},
-      30:{chance:0.25,preferNewChance:0.52,gearChance:0.20,gearTier:3,pool:['w_jericho','w_vepr_auto','m_hellfire','m_scepter','w_nova','w_aa12','m_heaven'],missCrystals:7,missCoins:26},
-      40:{chance:0.30,preferNewChance:0.55,gearChance:0.24,gearTier:4,pool:['w_python','m_storm','w_jericho','w_vepr_auto','m_hellfire','m_scepter','w_nova','w_aa12','m_heaven'],missCrystals:9,missCoins:36}
+      10:{chance:0.30,preferNewChance:0.62,gearChance:0.26,gearTier:3,pool:['w_jericho','w_vepr_auto','w_marauder','m_hellfire','m_scepter'],missCrystals:6,missCoins:18},
+      20:{chance:0.34,preferNewChance:0.65,gearChance:0.32,gearTier:3,gearHighTier:4,gearHighChance:0.22,pool:['w_jericho','w_vepr_auto','m_hellfire','m_scepter','w_nova','w_aa12'],missCrystals:8,missCoins:24},
+      30:{chance:0.40,preferNewChance:0.70,gearChance:0.38,gearTier:4,pool:['w_jericho','m_scepter','w_nova','w_aa12','m_heaven','m_void'],missCrystals:10,missCoins:30},
+      40:{chance:0.48,preferNewChance:0.75,gearChance:0.48,gearTier:4,pool:['w_nova','w_aa12','m_heaven','m_void'],missCrystals:12,missCoins:42}
     },
-    minibossChance:0.10,
-    minibossGearChance:0.12,
-    airdropGearChance:0.13
+    minibossChance:0.14,
+    minibossGearChance:0.17,
+    airdropGearChance:0.17
   },
   3:{
-    weapons:['w_jericho','m_scepter','w_nova','w_aa12','m_heaven','m_void','w_laser','w_phantom','m_astral'],
+    weapons:['w_nova','w_aa12','m_heaven','m_void','w_laser','w_phantom','m_astral'],
     waves:{
-      10:{chance:0.12,preferNewChance:0.45,gearChance:0.10,gearTier:3,pool:['w_jericho','m_scepter','w_nova','w_aa12','m_heaven'],missCrystals:6,missCoins:14},
-      20:{chance:0.15,preferNewChance:0.45,gearChance:0.12,gearTier:3,pool:['w_jericho','m_scepter','w_nova','w_aa12','m_heaven','m_void'],missCrystals:10,missCoins:26},
-      30:{chance:0.18,preferNewChance:0.45,gearChance:0.15,gearTier:4,pool:['w_jericho','m_scepter','w_nova','w_aa12','m_heaven','m_void','w_laser','m_astral'],missCrystals:14,missCoins:34},
-      40:{chance:0.22,preferNewChance:0.45,gearChance:0.18,gearTier:4,pool:['w_nova','w_aa12','m_heaven','m_void','w_laser','w_phantom','m_astral'],missCrystals:18,missCoins:44},
-      50:{chance:0.26,preferNewChance:0.45,gearChance:0.22,gearTier:5,pool:['w_jericho','m_scepter','w_nova','w_aa12','m_heaven','m_void','w_laser','w_phantom','m_astral'],missCrystals:22,missCoins:60}
+      10:{chance:0.36,preferNewChance:0.70,gearChance:0.36,gearTier:4,gearHighTier:5,gearHighChance:0.15,pool:['w_nova','w_aa12','m_heaven','m_void'],highWeaponPool:['w_laser','w_phantom','m_astral'],highWeaponChance:0.25,missCrystals:10,missCoins:22},
+      20:{chance:0.42,preferNewChance:0.72,gearChance:0.40,gearTier:4,gearHighTier:5,gearHighChance:0.45,pool:['w_nova','w_aa12','m_heaven','m_void','w_laser','w_phantom','m_astral'],missCrystals:14,missCoins:34},
+      30:{chance:0.46,preferNewChance:0.75,gearChance:0.44,gearTier:5,pool:['w_laser','w_phantom','m_astral'],missCrystals:18,missCoins:44},
+      40:{chance:0.52,preferNewChance:0.80,gearChance:0.50,gearTier:5,pool:['w_laser','w_phantom','m_astral'],missCrystals:22,missCoins:54},
+      50:{chance:0.60,preferNewChance:0.85,gearChance:0.60,gearTier:5,pool:['w_laser','w_phantom','m_astral'],missCrystals:28,missCoins:72}
     },
-    minibossChance:0.07,
-    minibossGearChance:0.09,
-    airdropGearChance:0.09
+    minibossChance:0.14,
+    minibossGearChance:0.18,
+    airdropGearChance:0.20
   }
 };
 
@@ -6735,38 +6734,38 @@ const CHARACTERS=[
   },
   {
     id:'leon',name:'ЛЕОН',title:'Призрак Разведчик',cost:9500,
-    desc:'Сверхбыстрый боец с ураганным темпом стрельбы.',
-    bonus:'95 HP (-5%), 183 Скорость (+22%), 12.4 Урон (+24%), +28% скорострельность',
-    trait:'Ураганная скорострельность (+28%) и манёвренность (+22%)',
-    traitEn:'Hurricane fire rate (+28%) and high mobility (+22%)',
-    hpMod:0.95,spdMod:1.22,dmgMod:1.24,projMod:1,coolMod:0.78,
+    desc:'Быстрый разведчик с высоким темпом огня и манёвренностью.',
+    bonus:'95 HP (-5%), 177 Скорость (+18%), 11.8 Урон (+18%), +19% скорострельность',
+    trait:'Высокая скорострельность (+19%) и манёвренность (+18%)',
+    traitEn:'High fire rate (+19%) and agility (+18%)',
+    hpMod:0.95,spdMod:1.18,dmgMod:1.18,projMod:1,coolMod:0.84,
     portrait:'img/heroes/hero_leon_portrait.webp?v=13',sheet:'img/heroes/hero_leon_sheet.webp?v=12'
   },
   {
-    id:'viktor',name:'ВИКТОР',title:'Чумной Доктор',cost:15000,
+    id:'viktor',name:'ВИКТОР',title:'Чумной Доктор',cost:14000,
     desc:'Алхимик в маске: сокрушительный урон, усиленные криты, AoE и регенерация.',
-    bonus:'100 HP, 153 Скорость (+2%), 16.5 Урон (+65%), +0.25x крит, +12% AoE, +1.2 HP/с',
-    trait:'Сокрушительный урон (+65%), усиленные криты, +12% AoE и регенерация',
-    traitEn:'Crushing damage (+65%), stronger crits, +12% AoE and HP regen',
-    hpMod:1.00,spdMod:1.02,dmgMod:1.65,projMod:1,coolMod:1.0,
+    bonus:'105 HP (+5%), 159 Скорость (+6%), 16.5 Урон (+65%), +4% темп, +0.30x крит, +15% AoE, +1.8 HP/с',
+    trait:'Сокрушительный урон (+65%), усиленные криты, +15% AoE и регенерация',
+    traitEn:'Crushing damage (+65%), stronger crits, +15% AoE and HP regen',
+    hpMod:1.05,spdMod:1.06,dmgMod:1.65,projMod:1,coolMod:0.96,
     portrait:'img/heroes/hero_viktor_portrait.webp?v=1',sheet:'img/heroes/hero_viktor_sheet.webp?v=1'
   },
   {
-    id:'rex',name:'РЕКС',title:'Киборг-Зомби',cost:22000,
+    id:'rex',name:'РЕКС',title:'Киборг-Зомби',cost:18500,
     desc:'Тяжёлый киборг с усиленной бронёй и ускоренной подачей огня.',
-    bonus:'165 HP (+65%), 141 Скорость (-6%), 14.0 Урон (+40%), +12% броня, +11% темп',
-    trait:'Высокая живучесть (+65% HP, +12% броня) и мощь (+40% урон)',
-    traitEn:'Heavy survivability (+65% HP, +12% armor) and power (+40% damage)',
-    hpMod:1.65,spdMod:0.94,dmgMod:1.40,projMod:1,coolMod:0.90,
+    bonus:'170 HP (+70%), 150 Скорость, 14.8 Урон (+48%), +14% броня, +14% темп',
+    trait:'Мощная живучесть (+70% HP, +14% броня) и огневая мощь (+48% урон)',
+    traitEn:'Heavy survivability (+70% HP, +14% armor) and firepower (+48% damage)',
+    hpMod:1.70,spdMod:1.00,dmgMod:1.48,projMod:1,coolMod:0.88,
     portrait:'img/heroes/hero_rex_portrait.webp?v=1',sheet:'img/heroes/hero_rex_sheet.webp?v=1'
   },
   {
-    id:'kael',name:'КАЭЛЬ',title:'Багровая Тень',cost:28000,
+    id:'kael',name:'КАЭЛЬ',title:'Багровая Тень',cost:24000,
     desc:'Легендарный киберниндзя: молниеносный и смертоносный.',
-    bonus:'90 HP (-10%), 192 Скорость (+28%), 14.2 Урон (+42%), +16% темп, +12% крит',
-    trait:'Наивысшая скорость (+28%), урон (+42%), +16% темп и +12% крит',
-    traitEn:'Highest move speed (+28%), damage (+42%), +16% fire rate and +12% crit',
-    hpMod:0.90,spdMod:1.28,dmgMod:1.42,projMod:1,coolMod:0.86,
+    bonus:'95 HP (-5%), 192 Скорость (+28%), 15.0 Урон (+50%), +25% темп, +15% крит',
+    trait:'Наивысшая скорость (+28%), урон (+50%), +25% темп и +15% крит',
+    traitEn:'Highest move speed (+28%), damage (+50%), +25% fire rate and +15% crit',
+    hpMod:0.95,spdMod:1.28,dmgMod:1.50,projMod:1,coolMod:0.80,
     portrait:'img/heroes/hero_kael_portrait.webp?v=2',sheet:'img/heroes/hero_kael_sheet.webp?v=2'
   }
 ];
@@ -6793,16 +6792,16 @@ const CONFIG={
     broodmother:{name:'Паучиха-праматерь',nameEn:'Spider Broodmother',hp:420,speed:58,damage:19,xp:16,r:22,color:'#d97706',weight:0,fromWave:999,sprite:'img/monsters/monster_broodmother.webp',sheet:'img/monsters/monster_broodmother_sheet.webp',frameW:300,frameH:260,frames:8,spriteW:76,spriteH:66,animRate:8},
     treant:{name:'Древень-мутант',nameEn:'Ancient Treant',hp:620,speed:38,damage:26,xp:24,r:26,color:'#854d0e',weight:2,fromWave:16,sprite:'img/monsters/monster_treant.webp',sheet:'img/monsters/monster_treant_sheet.webp',frameW:300,frameH:320,frames:8,spriteW:82,spriteH:88,animRate:6},
     kraken:{name:'Кракен Бездны',nameEn:'Abyssal Kraken',hp:14500,speed:86,damage:90,xp:650,r:48,color:'#3b0764',weight:1,fromWave:99,sprite:'img/monsters/boss_kraken.webp',sheet:'img/monsters/boss_kraken_sheet.webp',frameW:280,frameH:280,frames:8,spriteW:72,spriteH:72,animRate:7},
-    bunker_cyber_zombie:{name:'Кибер-Зомби',nameEn:'Cyber-Zombie',hp:105,speed:56,damage:13,xp:4,r:14,color:'#ef4444',weight:10,fromWave:999,sprite:'img/monsters/bunker_cyber_zombie.webp',sheet:'img/monsters/bunker_cyber_zombie_sheet.webp',frameW:162,frameH:198,frames:8,spriteW:48,spriteH:59,animRate:10},
-    bunker_spark_drone:{name:'Искровой Дрон',nameEn:'Spark Drone',hp:78,speed:94,damage:12,xp:4,r:13,color:'#38bdf8',weight:8,fromWave:999,flying:true,sprite:'img/monsters/bunker_spark_drone.webp',sheet:'img/monsters/bunker_spark_drone_sheet.webp',frameW:152,frameH:174,frames:8,spriteW:47,spriteH:54,animRate:16},
-    bunker_servo_hound:{name:'Серво-Гончая',nameEn:'Servo-Hound',hp:118,speed:92,damage:15,xp:5,r:15,color:'#f97316',weight:7,fromWave:999,sprite:'img/monsters/bunker_servo_hound.webp',sheet:'img/monsters/bunker_servo_hound_sheet.webp',frameW:194,frameH:142,frames:8,spriteW:68,spriteH:50,animRate:13},
-    bunker_acid_mite:{name:'Кислотный Клещ',nameEn:'Acid Mite',hp:84,speed:98,damage:14,xp:4,r:12,color:'#84cc16',weight:8,fromWave:999,sprite:'img/monsters/bunker_acid_mite.webp',sheet:'img/monsters/bunker_acid_mite_sheet.webp',frameW:196,frameH:174,frames:8,spriteW:53,spriteH:47,animRate:14},
-    bunker_bio_spitter:{name:'Био-Плеватель',nameEn:'Bio-Spitter',hp:170,speed:48,damage:16,xp:7,r:16,color:'#a855f7',weight:4,fromWave:999,ranged:true,sprite:'img/monsters/bunker_bio_spitter.webp',sheet:'img/monsters/bunker_bio_spitter_sheet.webp',frameW:184,frameH:210,frames:8,spriteW:52,spriteH:59,animRate:9},
-    bunker_hazmat_brute:{name:'Хим-Санитар',nameEn:'Hazmat Brute',hp:245,speed:46,damage:19,xp:9,r:17,color:'#eab308',weight:4,fromWave:999,ranged:true,sprite:'img/monsters/bunker_hazmat_brute.webp',sheet:'img/monsters/bunker_hazmat_brute_sheet.webp',frameW:202,frameH:216,frames:8,spriteW:61,spriteH:65,animRate:10},
-    bunker_brain_crawler:{name:'Мозгохват',nameEn:'Brain Crawler',hp:235,speed:85,damage:20,xp:10,r:17,color:'#ec4899',weight:6,fromWave:999,sprite:'img/monsters/bunker_brain_crawler.webp',sheet:'img/monsters/bunker_brain_crawler_sheet.webp',frameW:214,frameH:188,frames:8,spriteW:66,spriteH:58,animRate:12},
-    bunker_saw_bot:{name:'Пило-Бот',nameEn:'Saw-Bot',hp:320,speed:82,damage:23,xp:13,r:19,color:'#dc2626',weight:5,fromWave:999,flying:true,sprite:'img/monsters/bunker_saw_bot.webp',sheet:'img/monsters/bunker_saw_bot_sheet.webp',frameW:198,frameH:182,frames:8,spriteW:67,spriteH:62,animRate:16},
-    bunker_riot_enforcer:{name:'Броне-Штурмовик',nameEn:'Riot Enforcer',hp:520,speed:52,damage:25,xp:17,r:21,color:'#64748b',weight:4,fromWave:999,sprite:'img/monsters/bunker_riot_enforcer.webp',sheet:'img/monsters/bunker_riot_enforcer_sheet.webp',frameW:188,frameH:202,frames:8,spriteW:67,spriteH:72,animRate:10},
-    bunker_bio_brute:{name:'Мутант-Громила',nameEn:'Bio-Brute',hp:780,speed:42,damage:30,xp:26,r:25,color:'#22c55e',weight:3,fromWave:999,sprite:'img/monsters/bunker_bio_brute.webp',sheet:'img/monsters/bunker_bio_brute_sheet.webp',frameW:202,frameH:208,frames:8,spriteW:86,spriteH:89,animRate:9}
+    bunker_cyber_zombie:{name:'Кибер-Зомби',nameEn:'Cyber-Zombie',hp:265,speed:78,damage:20,xp:4,r:14,color:'#ef4444',weight:10,fromWave:999,sprite:'img/monsters/bunker_cyber_zombie.webp',sheet:'img/monsters/bunker_cyber_zombie_sheet.webp',frameW:162,frameH:198,frames:8,spriteW:48,spriteH:59,animRate:10},
+    bunker_spark_drone:{name:'Искровой Дрон',nameEn:'Spark Drone',hp:215,speed:134,damage:19,xp:4,r:13,color:'#38bdf8',weight:8,fromWave:999,flying:true,sprite:'img/monsters/bunker_spark_drone.webp',sheet:'img/monsters/bunker_spark_drone_sheet.webp',frameW:152,frameH:174,frames:8,spriteW:47,spriteH:54,animRate:16},
+    bunker_servo_hound:{name:'Серво-Гончая',nameEn:'Servo-Hound',hp:310,speed:142,damage:23,xp:5,r:15,color:'#f97316',weight:7,fromWave:999,sprite:'img/monsters/bunker_servo_hound.webp',sheet:'img/monsters/bunker_servo_hound_sheet.webp',frameW:194,frameH:142,frames:8,spriteW:68,spriteH:50,animRate:13},
+    bunker_acid_mite:{name:'Кислотный Клещ',nameEn:'Acid Mite',hp:230,speed:138,damage:21,xp:4,r:12,color:'#84cc16',weight:8,fromWave:999,sprite:'img/monsters/bunker_acid_mite.webp',sheet:'img/monsters/bunker_acid_mite_sheet.webp',frameW:196,frameH:174,frames:8,spriteW:53,spriteH:47,animRate:14},
+    bunker_bio_spitter:{name:'Био-Плеватель',nameEn:'Bio-Spitter',hp:360,speed:64,damage:23,xp:7,r:16,color:'#a855f7',weight:4,fromWave:999,ranged:true,sprite:'img/monsters/bunker_bio_spitter.webp',sheet:'img/monsters/bunker_bio_spitter_sheet.webp',frameW:184,frameH:210,frames:8,spriteW:52,spriteH:59,animRate:9},
+    bunker_hazmat_brute:{name:'Хим-Санитар',nameEn:'Hazmat Brute',hp:440,speed:56,damage:26,xp:9,r:17,color:'#eab308',weight:4,fromWave:999,ranged:true,sprite:'img/monsters/bunker_hazmat_brute.webp',sheet:'img/monsters/bunker_hazmat_brute_sheet.webp',frameW:202,frameH:216,frames:8,spriteW:61,spriteH:65,animRate:10},
+    bunker_brain_crawler:{name:'Мозгохват',nameEn:'Brain Crawler',hp:410,speed:104,damage:26,xp:10,r:17,color:'#ec4899',weight:6,fromWave:999,sprite:'img/monsters/bunker_brain_crawler.webp',sheet:'img/monsters/bunker_brain_crawler_sheet.webp',frameW:214,frameH:188,frames:8,spriteW:66,spriteH:58,animRate:12},
+    bunker_saw_bot:{name:'Пило-Бот',nameEn:'Saw-Bot',hp:520,speed:132,damage:29,xp:13,r:19,color:'#dc2626',weight:5,fromWave:999,flying:true,sprite:'img/monsters/bunker_saw_bot.webp',sheet:'img/monsters/bunker_saw_bot_sheet.webp',frameW:198,frameH:182,frames:8,spriteW:67,spriteH:62,animRate:16},
+    bunker_riot_enforcer:{name:'Броне-Штурмовик',nameEn:'Riot Enforcer',hp:740,speed:64,damage:31,xp:17,r:21,color:'#64748b',weight:4,fromWave:999,sprite:'img/monsters/bunker_riot_enforcer.webp',sheet:'img/monsters/bunker_riot_enforcer_sheet.webp',frameW:188,frameH:202,frames:8,spriteW:67,spriteH:72,animRate:10},
+    bunker_bio_brute:{name:'Мутант-Громила',nameEn:'Bio-Brute',hp:1020,speed:52,damage:36,xp:26,r:25,color:'#22c55e',weight:3,fromWave:999,sprite:'img/monsters/bunker_bio_brute.webp',sheet:'img/monsters/bunker_bio_brute_sheet.webp',frameW:202,frameH:208,frames:8,spriteW:86,spriteH:89,animRate:9}
   },
   waves:{interval:0.9,minInterval:0.25,decayPerMin:0.75,hpPerMin:0.35,maxEnemies:150,waveDuration:12,maxWaves:50},
   level:{base:10,growth:1.18},
@@ -6918,7 +6917,7 @@ const ABILITY_TR = {
     nameRu: "Нано-медпак",
     nameEn: 'Nanite Medkit',
     descEn: '+15 Max HP/lv and a periodic Nanite Pulse restoring HP & Shield.',
-    getDescEn: lv => '+' + (lv * 15) + ' Max HP; every ' + Math.max(5.5, 10.0 - lv * 0.85).toFixed(1) + 's restores +' + (10 + lv * 6) + ' HP & +' + (8 + lv * 3) + '% Shield.'
+    getDescEn: lv => '+' + (lv * 15) + ' Max HP; every ' + Math.max(7.5, 11.5 - lv * 0.80).toFixed(1) + 's restores +' + (10 + lv * 6) + ' HP & +' + Math.round((0.04 + lv * 0.015) * 100) + '% Shield.'
   },
   piercing_slugs: {
     nameRu: "Бронебойные сердечники",
@@ -6966,7 +6965,7 @@ const ABILITY_TR = {
     nameRu: "Протокол «Эгида»",
     nameEn: 'Aegis Protocol',
     descEn: 'Periodically charges a kinetic barrier that completely blocks 1 hit (+22 Max HP/lv).',
-    getDescEn: lv => '+' + (lv * 22) + ' Max HP; every ' + Math.max(4.5, 11.5 - lv * 1.3).toFixed(1) + 's charges Aegis to fully block 1 hit (0 dmg).'
+    getDescEn: lv => '+' + (lv * 22) + ' Max HP; every ' + Math.max(8.0, 15.0 - lv * 1.4).toFixed(1) + 's charges Aegis to fully block 1 hit (0 dmg).'
   },
 
   // === FIREARM EVOLUTIONS (FE) ===
@@ -7079,7 +7078,7 @@ const ABILITY_TR = {
     nameRu: "Аура омоложения",
     nameEn: 'Rejuvenation Aura',
     descEn: '+15 Max HP/lv and a periodic healing wave that restores HP/Shield and pushes mobs back.',
-    getDescEn: lv => '+' + (lv * 15) + ' Max HP; every ' + Math.max(5.5, 10.0 - lv * 0.85).toFixed(1) + 's heals +' + (10 + lv * 6) + ' HP, +' + (8 + lv * 3) + '% Shield & knocks back mobs.'
+    getDescEn: lv => '+' + (lv * 15) + ' Max HP; every ' + Math.max(7.5, 11.5 - lv * 0.80).toFixed(1) + 's heals +' + (10 + lv * 6) + ' HP, +' + Math.round((0.04 + lv * 0.015) * 100) + '% Shield & knocks back mobs.'
   },
   spell_pierce: {
     nameRu: "Эфирное пронзание",
@@ -7392,8 +7391,8 @@ const ABILITY_TR = {
   wep_astral_nova_blast: {
     nameRu: "Сверхновая звезда",
     nameEn: 'Supernova Blast',
-    descEn: '+7% blast radius, +5% blast damage and +7% staff damage per level.',
-    getDescEn: lv => 'Blast radius +' + (lv * 7) + '%, blast damage +' + (lv * 5) + '%, staff damage +' + (lv * 7) + '%.'
+    descEn: '+7% blast radius, +4% blast damage and +7% staff damage per level.',
+    getDescEn: lv => 'Blast radius +' + (lv * 7) + '%, blast damage +' + (lv * 4) + '%, staff damage +' + (lv * 7) + '%.'
   },
   wep_astral_twilight: {
     nameRu: "Астральное сияние",
@@ -7734,7 +7733,7 @@ const FIREARM_ABILITIES = [
     reqStars: 3,
     max: 5,
     desc: '+15 Max HP и периодический Нано-импульс, восстанавливающий HP и Щит.',
-    getDesc: lv => '+' + (lv * 15) + ' Max HP; каждые ' + Math.max(5.5, 10.0 - lv * 0.85).toFixed(1) + ' сек хил +' + (10 + lv * 6) + ' HP и +' + (8 + lv * 3) + '% щита.',
+    getDesc: lv => '+' + (lv * 15) + ' Max HP; каждые ' + Math.max(7.5, 11.5 - lv * 0.80).toFixed(1) + ' сек хил +' + (10 + lv * 6) + ' HP и +' + Math.round((0.04 + lv * 0.015) * 100) + '% щита.',
     apply: p => {
       const lv = (p.got['nanite_repair'] || 0) + 1;
       const hpDelta = abStepAdd(p, 'nanite_repair', k => k * 15);
@@ -7850,7 +7849,7 @@ const FIREARM_ABILITIES = [
     reqStars: 5,
     max: 5,
     desc: 'Заряжает защитное поле Эгиды, полностью блокирующее 1 удар (0 урона) + 22 Max HP/ур.',
-    getDesc: lv => '+' + (lv * 22) + ' Max HP; каждые ' + Math.max(4.5, 11.5 - lv * 1.3).toFixed(1) + ' сек Эгида полностью блокирует 1 удар (0 урона).',
+    getDesc: lv => '+' + (lv * 22) + ' Max HP; каждые ' + Math.max(8.0, 15.0 - lv * 1.4).toFixed(1) + ' сек Эгида полностью блокирует 1 удар (0 урона).',
     apply: p => {
       const lv = (p.got['aegis_protocol'] || 0) + 1;
       const hpDelta = abStepAdd(p, 'aegis_protocol', k => k * 22);
@@ -8147,7 +8146,7 @@ const MAGIC_ABILITIES = [
     max: 5,
     icon: '💚',
     desc: '+15 Max HP и периодическая волна исцеления, восстанавливающая HP/Щит и отталкивающая мобов.',
-    getDesc: lv => '+' + (lv * 15) + ' Max HP; каждые ' + Math.max(5.5, 10.0 - lv * 0.85).toFixed(1) + ' сек хил +' + (10 + lv * 6) + ' HP, +' + (8 + lv * 3) + '% щита и толчок.',
+    getDesc: lv => '+' + (lv * 15) + ' Max HP; каждые ' + Math.max(7.5, 11.5 - lv * 0.80).toFixed(1) + ' сек хил +' + (10 + lv * 6) + ' HP, +' + Math.round((0.04 + lv * 0.015) * 100) + '% щита и толчок.',
     apply: p => {
       const lv = (p.got['rejuvenation_aura'] || 0) + 1;
       const hpDelta = abStepAdd(p, 'rejuvenation_aura', k => k * 15);
@@ -9019,8 +9018,8 @@ const WEAPON_ABILITIES = {
       reqStars: 5,
       max: 5,
       icon: '🌌',
-      desc: 'Увеличивает радиус взрыва сингулярности (+7%), урон взрыва (+5%) и урон посоха (+7%) за уровень.',
-      getDesc: lv => 'Радиус взрыва сфер +' + (lv * 7) + '%, урон взрыва +' + (lv * 5) + '%, урон посоха +' + (lv * 7) + '%.',
+      desc: 'Увеличивает радиус взрыва сингулярности (+7%), урон взрыва (+4%) и урон посоха (+7%) за уровень.',
+      getDesc: lv => 'Радиус взрыва сфер +' + (lv * 7) + '%, урон взрыва +' + (lv * 4) + '%, урон посоха +' + (lv * 7) + '%.',
       apply: p => {
         p.dmg *= abStepDamage(p, 'wep_astral_nova_blast', lv => lv * 7);
         p.aoeMult = (p.aoeMult || 1) + 0.07;
@@ -10481,10 +10480,11 @@ Object.entries({
   'Искажает время: даёт ускорение темпа огня, бега, зарядки щита и шанса крита.':'Warps combat tempo, accelerating fire rate, movement, shield charge, and critical chance.',
   'Реликтовое ядро усиливает здоровье, броню, регенерацию и силу.':'Relic titan core empowering vitality, armor, passive health regeneration, and weapon damage.',
   '128 HP (+28%), 138 Скорость (-8%), 8.8 Урон, 2 снаряда':'128 HP (+28%), 138 Speed (-8%), 8.8 Damage, 2 Projectiles',
-  '95 HP (-5%), 183 Скорость (+22%), 12.4 Урон (+24%), +28% скорострельность':'95 HP (-5%), 183 Speed (+22%), 12.4 Damage (+24%), +28% fire rate',
-  '100 HP, 153 Скорость (+2%), 16.5 Урон (+65%), +0.25x крит, +12% AoE, +1.2 HP/с':'100 HP, 153 Speed (+2%), 16.5 Damage (+65%), +0.25x crit, +12% AoE, +1.2 HP/s',
-  '165 HP (+65%), 141 Скорость (-6%), 14.0 Урон (+40%), +12% броня, +11% темп':'165 HP (+65%), 141 Speed (-6%), 14.0 Damage (+40%), +12% armor, +11% fire rate',
-  '90 HP (-10%), 192 Скорость (+28%), 14.2 Урон (+42%), +16% темп, +12% крит':'90 HP (-10%), 192 Speed (+28%), 14.2 Damage (+42%), +16% fire rate, +12% crit',
+  '95 HP (-5%), 177 Скорость (+18%), 11.8 Урон (+18%), +19% скорострельность':'95 HP (-5%), 177 Speed (+18%), 11.8 Damage (+18%), +19% fire rate',
+  '105 HP (+5%), 159 Скорость (+6%), 16.5 Урон (+65%), +4% темп, +0.30x крит, +15% AoE, +1.8 HP/с':'105 HP (+5%), 159 Speed (+6%), 16.5 Damage (+65%), +4% fire rate, +0.30x crit, +15% AoE, +1.8 HP/s',
+  '170 HP (+70%), 150 Скорость, 14.8 Урон (+48%), +14% броня, +14% темп':'170 HP (+70%), 150 Speed, 14.8 Damage (+48%), +14% armor, +14% fire rate',
+  '95 HP (-5%), 192 Скорость (+28%), 15.0 Урон (+50%), +25% темп, +15% крит':'95 HP (-5%), 192 Speed (+28%), 15.0 Damage (+50%), +25% fire rate, +15% crit',
+  'Быстрый разведчик с высоким темпом огня и манёвренностью.':'Swift scout with high fire rate and battlefield agility.',
   'Микрореактор обеспечивает подпитку щита и дополнительную стойкость.':'Compact plasma micro-reactor sustaining shield capacity, recharge, and armor.',
   'Зловещий костяной талисман дарует ярость и восстановление сил.':'Sinister bone talisman channeling lethal precision, fury, and steady regeneration.',
   'Сверхпроводящий чип разгоняет автоматику оружия.':'Superconducting overclock chip pushing weapon fire rate, agility, and power.',
@@ -11403,12 +11403,12 @@ const ITEMS={
   w_python:{s:'weapon',r:2,n:'Револьвер .44 «Питон»',img:'img/weapons/weapon_python_revolver_icon.webp',ic:'🔫',d:'Тяжёлый урон и уверенное отбрасывание мутантов.',dmg:35,fireRate:'1.35 /сек',range:'280 м',speed:1020,knockback:68,combatStats:true,color:'#f59e0b',m:{dmg:.08,critChance:.04}},
   w_vector:{s:'weapon',r:2,n:'ПП «Вектор»',img:'img/weapons/weapon_vector_smg_icon.webp',ic:'⚡',d:'Бешеная скорострельность в упор: шквал пуль.',dmg:5.5,fireRate:'7.5 /сек',range:'205 м',speed:920,combatStats:true,color:'#fbbf24',m:{dmg:.06,cool:.96}},
   w_jericho:{s:'weapon',r:3,n:'Desert Eagle .50 AE «Иерихон»',img:'img/weapons/weapon_jericho_deagle_icon.webp',ic:'🎯',d:'Бронебойный пистолет прошивает две цели насквозь.',dmg:44,fireRate:'1.35 /сек',range:'300 м',speed:1250,pierce:1,combatStats:true,color:'#fde68a',m:{dmg:.14,critChance:.08}},
-  w_marauder:{s:'weapon',r:3,n:'АК-47 «Мародёр»',img:'img/weapons/weapon_marauder_ak47_icon.webp',ic:'🔫',d:'Надёжный автомат Пустошей с трёхпатронными очередями.',dmg:7.0,fireRate:'2.9 /сек',range:'290 м',projectiles:3,spread:.1,speed:1050,combatStats:true,color:'#fbbf24',m:{dmg:.12,cool:.94}},
-  w_vepr_auto:{s:'weapon',r:3,n:'Дробовик «Вепрь / Сайга»',img:'img/weapons/weapon_vepr_icon.webp',ic:'💥',d:'Полуавтоматический огонь широким залпом картечи.',dmg:8.2,fireRate:'1.35 /сек',range:'225 м',projectiles:6,spread:.34,speed:820,combatStats:true,color:'#fb923c',m:{dmg:.14,critChance:.08}},
-  w_nova:{s:'weapon',r:4,n:'Плазмоган «Нова»',img:'img/weapons/weapon_nova_plasma_icon.webp',ic:'🔮',d:'Тяжёлые плазменные сгустки взрываются микро-вспышками.',dmg:47,fireRate:'1.45 /сек',range:'290 м',speed:700,aoe:78,combatStats:true,color:'#38bdf8',kind:'plasma',m:{dmg:.12,cool:.95,critChance:.05}},
-  w_aa12:{s:'weapon',r:4,n:'Авто-дробовик AA-12 «Мясник»',img:'img/weapons/weapon_aa12_icon.webp',ic:'💥',d:'Барабанный дробовик создаёт пробивную стену картечи.',dmg:7.2,fireRate:'1.7 /сек',range:'255 м',projectiles:7,spread:.24,speed:880,pierce:1,combatStats:true,color:'#fb923c',m:{dmg:.12,cool:.95,critChance:.05}},
-  w_phantom:{s:'weapon',r:5,n:'Гаусс-пушка «Призрак»',img:'img/weapons/weapon_phantom_gauss_icon.webp',ic:'⚡',d:'Электромагнитный гиперзвуковой выстрел прошивает весь экран.',dmg:82,fireRate:'0.92 /сек',range:'340 м',speed:2600,pierce:99,combatStats:true,color:'#93c5fd',kind:'gauss',m:{dmg:.16,cool:.95,critChance:.07,pierce:1}},
-  w_laser:  {s:'weapon',r:5,n:'Лазерная пушка «Прометей»',img:'img/weapons/weapon_prometheus_laser_icon.webp',ic:'⚡',d:'Непрерывные сдвоенные лазерные лучи выжигают орду насквозь.',dmg:6.8,fireRate:'5.0 /сек',range:'320 м',projectiles:2,spread:.07,speed:1550,pierce:99,isLaser:true,combatStats:true,color:'#22d3ee',m:{dmg:.15,cool:.94,critChance:.06,pierce:1}},
+  w_marauder:{s:'weapon',r:3,n:'АК-47 «Мародёр»',img:'img/weapons/weapon_marauder_ak47_icon.webp',ic:'🔫',d:'Надёжный автомат Пустошей с трёхпатронными очередями.',dmg:6.2,fireRate:'2.9 /сек',range:'290 м',projectiles:3,spread:.1,speed:1050,combatStats:true,color:'#fbbf24',m:{dmg:.12,cool:.94}},
+  w_vepr_auto:{s:'weapon',r:3,n:'Дробовик «Вепрь / Сайга»',img:'img/weapons/weapon_vepr_icon.webp',ic:'💥',d:'Полуавтоматический огонь широким залпом картечи.',dmg:7.4,fireRate:'1.35 /сек',range:'225 м',projectiles:6,spread:.34,speed:820,combatStats:true,color:'#fb923c',m:{dmg:.14,critChance:.08}},
+  w_nova:{s:'weapon',r:4,n:'Плазмоган «Нова»',img:'img/weapons/weapon_nova_plasma_icon.webp',ic:'🔮',d:'Тяжёлые плазменные сгустки взрываются микро-вспышками.',dmg:98,fireRate:'1.65 /сек',range:'310 м',speed:960,aoe:94,combatStats:true,color:'#38bdf8',kind:'plasma',m:{dmg:.22,cool:.92,critChance:.08}},
+  w_aa12:{s:'weapon',r:4,n:'Авто-дробовик AA-12 «Мясник»',img:'img/weapons/weapon_aa12_icon.webp',ic:'💥',d:'Барабанный дробовик создаёт пробивную стену картечи.',dmg:13.6,fireRate:'1.85 /сек',range:'285 м',projectiles:7,spread:.15,speed:980,pierce:1,combatStats:true,color:'#fb923c',m:{dmg:.20,cool:.92,critChance:.08}},
+  w_phantom:{s:'weapon',r:5,n:'Гаусс-пушка «Призрак»',img:'img/weapons/weapon_phantom_gauss_icon.webp',ic:'⚡',d:'Электромагнитный гиперзвуковой выстрел прошивает весь экран.',dmg:250,fireRate:'1.05 /сек',range:'345 м',speed:2600,pierce:99,combatStats:true,color:'#93c5fd',kind:'gauss',m:{dmg:.28,cool:.90,critChance:.12,pierce:2}},
+  w_laser:  {s:'weapon',r:5,n:'Лазерная пушка «Прометей»',img:'img/weapons/weapon_prometheus_laser_icon.webp',ic:'⚡',d:'Непрерывные сдвоенные лазерные лучи выжигают орду насквозь.',dmg:21.5,fireRate:'5.2 /сек',range:'325 м',projectiles:2,spread:.07,speed:1550,pierce:99,isLaser:true,combatStats:true,color:'#22d3ee',m:{dmg:.28,cool:.90,critChance:.10,pierce:2}},
 
   // Магическое оружие (1★ - 5★)
   m_rune:{s:'weapon',r:1,n:'Посох ученика рун',img:'img/weapons/weapon_rune_staff_icon.webp',ic:'✨',d:'Выпускает базовые магические стрелы света.',dmg:18,fireRate:'1.75 /сек',range:'265 м',speed:720,combatStats:true,color:'#fde68a',kind:'magic',m:{}},
@@ -11416,60 +11416,60 @@ const ITEMS={
   m_frost:{s:'weapon',r:2,n:'Посох вечной мерзлоты',img:'img/weapons/weapon_permafrost_staff_icon.webp',ic:'❄️',d:'Ледяные иглы замедляют поражённых врагов на 40%.',dmg:25,fireRate:'1.75 /сек',range:'255 м',speed:780,slow:.4,slowDuration:1.8,combatStats:true,color:'#7dd3fc',kind:'magic',m:{dmg:.06,cool:.96}},
   m_storm:{s:'weapon',r:2,n:'Жезл бури',img:'img/weapons/weapon_storm_wand_icon.webp',ic:'🌩️',d:'Цепные электрические разряды поражают группу врагов.',dmg:25,fireRate:'1.4 /сек',range:'275 м',speed:780,chain:5,chainDamage:.85,combatStats:true,color:'#c4b5fd',kind:'magic',m:{dmg:.08,critChance:.04}},
   m_hellfire:{s:'weapon',r:3,n:'Посох адского пламени',img:'img/weapons/weapon_hellfire_staff_icon.webp',ic:'🔥',d:'Шары магмы взрываются и оставляют горящие лужи лавы.',dmg:36,fireRate:'1.30 /сек',range:'285 м',speed:560,aoe:85,lava:4.2,combatStats:true,color:'#f97316',kind:'magic',m:{dmg:.10,critChance:.05}},
-  m_scepter:{s:'weapon',r:3,n:'Чародейский скипетр',img:'img/weapons/weapon_prismatic_scepter_icon.webp',ic:'🌈',d:'Призматический луч непрерывно прорезает строй врагов.',dmg:16.5,fireRate:'3.5 /сек',range:'285 м',speed:1350,pierce:99,isLaser:true,combatStats:true,color:'#e879f9',kind:'magic',m:{dmg:.08,cool:.94}},
-  m_heaven:{s:'weapon',r:4,n:'Посох небесной кары',img:'img/weapons/weapon_heaven_staff_icon.webp',ic:'⚡',d:'Призывает столбы грома с оглушением элитных врагов.',dmg:48,fireRate:'1.2 /сек',range:'305 м',special:'heaven',stun:.70,radius:60,combatStats:true,color:'#fef08a',kind:'magic',m:{dmg:.12,cool:.95,critChance:.05}},
-  m_void:{s:'weapon',r:4,n:'Око Бездны (Сфера)',img:'img/weapons/weapon_void_eye_icon.webp',ic:'🔮',d:'Выпускает исполинское гравитационное кольцо Бездны, притягивающее и сокрушающее врагов в большом радиусе.',dmg:52,fireRate:'1.0 /сек',range:'235 м',radius:185,special:'void_pulse',combatStats:true,color:'#a78bfa',kind:'magic',m:{dmg:.13,cool:.95,critChance:.05}},
-  m_astral:{s:'weapon',r:5,n:'Астральный посох «Сверхновая»',img:'img/weapons/weapon_astral_staff_icon.webp',ic:'🌌',d:'Запускает сингулярности, детонирующие ослепительной сверхновой.',dmg:64,fireRate:'0.98 /сек',range:'330 м',speed:520,aoe:115,special:'supernova',combatStats:true,color:'#c084fc',kind:'magic',m:{dmg:.16,cool:.94,critChance:.07,pierce:1}},
+  m_scepter:{s:'weapon',r:3,n:'Чародейский скипетр',img:'img/weapons/weapon_prismatic_scepter_icon.webp',ic:'🌈',d:'Призматический луч непрерывно прорезает строй врагов.',dmg:13.5,fireRate:'3.1 /сек',range:'280 м',speed:1350,pierce:99,isLaser:true,combatStats:true,color:'#e879f9',kind:'magic',m:{dmg:.08,cool:.96}},
+  m_heaven:{s:'weapon',r:4,n:'Посох небесной кары',img:'img/weapons/weapon_heaven_staff_icon.webp',ic:'⚡',d:'Призывает столбы грома с оглушением элитных врагов.',dmg:94,fireRate:'1.35 /сек',range:'310 м',special:'heaven',stun:.70,radius:68,combatStats:true,color:'#fef08a',kind:'magic',m:{dmg:.20,cool:.92,critChance:.08}},
+  m_void:{s:'weapon',r:4,n:'Око Бездны (Сфера)',img:'img/weapons/weapon_void_eye_icon.webp',ic:'🔮',d:'Выпускает исполинское гравитационное кольцо Бездны, притягивающее и сокрушающее врагов в большом радиусе.',dmg:122,fireRate:'1.25 /сек',range:'285 м',radius:240,special:'void_pulse',combatStats:true,color:'#a78bfa',kind:'magic',m:{dmg:.22,cool:.92,critChance:.08}},
+  m_astral:{s:'weapon',r:5,n:'Астральный посох «Сверхновая»',img:'img/weapons/weapon_astral_staff_icon.webp',ic:'🌌',d:'Запускает сингулярности, детонирующие ослепительной сверхновой.',dmg:192,fireRate:'1.15 /сек',range:'335 м',speed:540,aoe:125,special:'supernova',combatStats:true,color:'#c084fc',kind:'magic',m:{dmg:.28,cool:.90,critChance:.12,pierce:1}},
 
-  // === ЩИТЫ (1★ - 5★) — ДОБАВЛЯЮТ ПОЛОСКУ ПРОЧНОСТИ ПОВЕРХ ЗДОРОВЬЯ ===
-  sh_buckler: {s:'shield',r:1,n:'Барьерный щит',img:'img/shields/shield_buckler_icon.webp',ic:'🛡️',d:'Тактический барьерный щит. Проецирует силовое поле на +35 к прочности щита (зарядка 2.3/сек вне боя). Без доп. бонусов.',shield:35,shieldRegen:2.3,m:{shield:35,shieldRegen:2.3}},
-  sh_riot:    {s:'shield',r:2,n:'Штурмовой щит',img:'img/shields/shield_riot_icon.webp',ic:'🛡️',d:'Усиленный баллистический щит. Добавляет +60 к прочности щита (зарядка 3.5/сек) и +4% к поглощению урона.',shield:60,shieldRegen:3.5,m:{shield:60,shieldRegen:3.5,armor:.04}},
-  sh_plasma:  {s:'shield',r:3,n:'Плазменный экран',img:'img/shields/shield_plasma_icon.webp',ic:'🛡️',d:'Генератор силового кинетического поля. Добавляет +90 к прочности щита (зарядка 4.2/сек), +7% к поглощению урона и +6% скорости бега.',shield:90,shieldRegen:4.2,m:{shield:90,shieldRegen:4.2,armor:.07,spd:.06}},
-  sh_titan:   {s:'shield',r:4,n:'Титановый бастион',img:'img/shields/shield_titan_icon.webp',ic:'🛡️',d:'Тяжёлый генератор купола. Добавляет +125 к прочности щита (зарядка 6.0/сек), +10% к поглощению урона, +10% к здоровью и +8% скорости бега.',shield:125,shieldRegen:6.0,m:{shield:125,shieldRegen:6.0,armor:.10,hp:.10,spd:.08}},
-  sh_aegis:   {s:'shield',r:5,n:'Эгида Предтеч',img:'img/shields/shield_aegis_icon.webp',ic:'🛡️',d:'Реликтовый гипер-щит. Добавляет +170 к прочности щита (зарядка 8.0/сек), +13% к поглощению урона, +16% к здоровью, +10% скорости бега и +12% к радиусу сбора.',shield:170,shieldRegen:8.0,m:{shield:170,shieldRegen:8.0,armor:.13,hp:.16,spd:.10,pick:.12}},
+  // === ЩИТЫ (1★ - 5★) — ТАКТИЧЕСКИЙ БУФЕР ПОВЕРХ ЗДОРОВЬЯ ===
+  sh_buckler: {s:'shield',r:1,n:'Барьерный щит',img:'img/shields/shield_buckler_icon.webp',ic:'🛡️',d:'Тактический барьерный щит. Проецирует силовое поле на +28 к прочности щита (зарядка 1.8/сек вне боя).',shield:28,shieldRegen:1.8,m:{shield:28,shieldRegen:1.8}},
+  sh_riot:    {s:'shield',r:2,n:'Штурмовой щит',img:'img/shields/shield_riot_icon.webp',ic:'🛡️',d:'Усиленный баллистический щит. Добавляет +45 к прочности щита (зарядка 2.5/сек) и +3% к поглощению урона.',shield:45,shieldRegen:2.5,m:{shield:45,shieldRegen:2.5,armor:.03}},
+  sh_plasma:  {s:'shield',r:3,n:'Плазменный экран',img:'img/shields/shield_plasma_icon.webp',ic:'🛡️',d:'Генератор силового кинетического поля. Добавляет +65 к прочности щита (зарядка 3.1/сек), +5% к поглощению урона и +6% скорости бега.',shield:65,shieldRegen:3.1,m:{shield:65,shieldRegen:3.1,armor:.05,spd:.06}},
+  sh_titan:   {s:'shield',r:4,n:'Титановый бастион',img:'img/shields/shield_titan_icon.webp',ic:'🛡️',d:'Тяжёлый генератор купола. Добавляет +100 к прочности щита (зарядка 4.2/сек), +8% к поглощению урона, +12% к здоровью и +8% скорости бега.',shield:100,shieldRegen:4.2,m:{shield:100,shieldRegen:4.2,armor:.08,hp:.12,spd:.08}},
+  sh_aegis:   {s:'shield',r:5,n:'Эгида Предтеч',img:'img/shields/shield_aegis_icon.webp',ic:'🛡️',d:'Реликтовый гипер-щит. Добавляет +140 к прочности щита (зарядка 5.2/сек), +11% к поглощению урона, +18% к здоровью, +10% скорости бега и +12% к радиусу сбора.',shield:140,shieldRegen:5.2,m:{shield:140,shieldRegen:5.2,armor:.11,hp:.18,spd:.10,pick:.12}},
 
 
   // === ПИТОМЦЫ (1★ - 5★) — БОЕВЫЕ СПУТНИКИ С HP, АГРО И ПЕРЕЗАРЯДКОЙ ВОЗРОЖДЕНИЯ ===
   pet_slime:   {s:'pet',r:1,n:'Слизень-малыш',img:'img/pets/pet_slime_icon.webp?v=3',sprite:'img/pets/pet_slime_icon.webp?v=3',sheet:'img/pets/pet_slime_sheet.webp?v=3',frameW:220,frameH:220,frames:8,animRate:8,spriteW:46,spriteH:46,ic:'🟢',active:'Кислотная коррозия (+15% урон) + Сбор',d:'Боевой слизень [1★ Поддержка]. Перехватывает пули, кидает разъедающие бомбы (+15% урона по целям, 2–3 осколка) и собирает опыт. Возрождение: 12.5с. Бонусы: +8% сбор, +6% HP.',petType:'slime',m:{pick:.08,hp:.06}},
   pet_bat:     {s:'pet',r:2,n:'Ручной нетопырь',img:'img/pets/pet_bat_icon.webp?v=3',sprite:'img/pets/pet_bat_icon.webp?v=3',sheet:'img/pets/pet_bat_sheet.webp?v=3',frameW:260,frameH:220,frames:8,animRate:10,flying:true,spriteW:56,spriteH:48,ic:'🦇',active:'Эхо-метка (+15% урон), Сбив каста и Мега-крик',d:'Боевой нетопырь [2★ Поддержка]. Эхо-цепь (+15% урона) сбивает замах стрелков; каждый 3-й каст — Мега-крик, стирающий вражеские пули. Возрождение: 11.8с. Бонусы: +12% скорость, +10% сбор, +6% урон.',petType:'bat',m:{spd:.12,pick:.10,dmg:.06}},
   pet_mimic:   {s:'pet',r:3,n:'Карманный мимик',img:'img/pets/pet_mimic_icon.webp?v=3',sprite:'img/pets/pet_mimic_icon.webp?v=3',sheet:'img/pets/pet_mimic_sheet.webp?v=3',frameW:220,frameH:220,frames:8,animRate:9,spriteW:48,spriteH:48,ic:'📦',active:'Джекпот-таран, Самохил и Магнит 🪙',d:'Зубастый сундучок [3★ Штурмовик]. Бросается в бой, выбивает золото; каждый 3-й удар — Джекпот-хлопок по площади, магнит лута и лечение мимика. Возрождение: 11.1с. Бонусы: +18% сбор, +10% скорость, +12% урон.',petType:'mimic',m:{pick:.18,spd:.10,dmg:.12}},
-  pet_gargoyle:{s:'pet',r:4,n:'Страж-гаргулья',img:'img/pets/pet_gargoyle_icon.webp?v=3',sprite:'img/pets/pet_gargoyle_icon.webp?v=3',sheet:'img/pets/pet_gargoyle_sheet.webp?v=3',frameW:240,frameH:240,frames:8,animRate:9,flying:true,spriteW:52,spriteH:52,ic:'🗿',active:'Провокация, Таран и Заряд щита',d:'Крылатый авангард [4★ Танк]. Встаёт перед героем, провоцирует мобов и перехватывает пули, окаменяет врагов и заряжает щит героя. Возрождение: 10.4с. Бонусы: +18% HP, +10% броня, +10% темп, +14% урон.',petType:'gargoyle',m:{hp:.18,armor:.10,cool:.90,dmg:.14}},
-  pet_treant:  {s:'pet',r:5,n:'Древень-хранитель',img:'img/pets/pet_treant_icon.webp?v=3',sprite:'img/pets/pet_treant_icon.webp?v=3',sheet:'img/pets/pet_treant_sheet.webp?v=3',frameW:260,frameH:260,frames:8,animRate:8,spriteW:56,spriteH:56,ic:'🌲',active:'Роща Исцеления, Корни и Очищение',d:'Лесной гигант [5★ Танк/Реликвия]. Прикрывает героя, призывает Рощу Исцеления на земле, опутывает до 5 врагов, восстанавливает HP/Щит и снимает яд. Возрождение: 9.7с. Бонусы: +28% HP, +14% броня, +18% сбор, +12% скорость, +20% урон.',petType:'treant',m:{hp:.28,armor:.14,pick:.18,spd:.12,dmg:.20}},
+  pet_gargoyle:{s:'pet',r:4,n:'Страж-гаргулья',img:'img/pets/pet_gargoyle_icon.webp?v=3',sprite:'img/pets/pet_gargoyle_icon.webp?v=3',sheet:'img/pets/pet_gargoyle_sheet.webp?v=3',frameW:240,frameH:240,frames:8,animRate:9,flying:true,spriteW:52,spriteH:52,ic:'🗿',active:'Провокация, Таран и Заряд щита',d:'Крылатый авангард [4★ Танк]. Встаёт перед героем, провоцирует мобов и перехватывает пули, окаменяет врагов и подпитывает щит вне боя. Возрождение: 10.4с. Бонусы: +22% HP, +8% броня, +12% темп, +20% урон.',petType:'gargoyle',m:{hp:.22,armor:.08,cool:.88,dmg:.20}},
+  pet_treant:  {s:'pet',r:5,n:'Древень-хранитель',img:'img/pets/pet_treant_icon.webp?v=3',sprite:'img/pets/pet_treant_icon.webp?v=3',sheet:'img/pets/pet_treant_sheet.webp?v=3',frameW:260,frameH:260,frames:8,animRate:8,spriteW:56,spriteH:56,ic:'🌲',active:'Роща Исцеления, Корни и Очищение',d:'Лесной гигант [5★ Танк/Реликвия]. Прикрывает героя, призывает Рощу Исцеления на земле, опутывает до 5 врагов, восстанавливает HP и снимает яд. Возрождение: 9.7с. Бонусы: +30% HP, +10% броня, +18% сбор, +12% скорость, +30% урон.',petType:'treant',m:{hp:.30,armor:.10,pick:.18,spd:.12,dmg:.30}},
   // Монстры-компаньоны (1★ - 5★):
   pet_mushroom: {s:'pet',r:1,n:'Грибной споровик',img:'img/pets/pet_mushroom_icon.webp?v=3',sprite:'img/pets/pet_mushroom_icon.webp?v=3',sheet:'img/pets/pet_mushroom_sheet.webp?v=3',frameW:220,frameH:220,frames:8,animRate:9,spriteW:46,spriteH:46,ic:'🍄',active:'Залп спор + Цепная детонация',d:'Споровик [1★ Поддержка]. Залп 3–4 споровых мортир создаёт токсичные облака; заражённые враги взрываются при гибели. Возрождение: 12.5с. Бонусы: +8% урон, +6% HP.',petType:'mushroom',m:{dmg:.08,hp:.06}},
   pet_spider:   {s:'pet',r:2,n:'Пещерный паучок',img:'img/pets/pet_spider_icon.webp?v=3',sprite:'img/pets/pet_spider_icon.webp?v=3',sheet:'img/pets/pet_spider_sheet.webp?v=3',frameW:220,frameH:220,frames:8,animRate:12,spriteW:50,spriteH:50,ic:'🕷️',active:'Ядовитый кокон и Веер кунаев',d:'Паучок-охотник [2★ Поддержка]. Связывает врагов в разрывной кокон (обездвиживает на 1.5с) и мечет 3 пробивных ядовитых куная. Возрождение: 11.8с. Бонусы: +10% скорость, +8% темп, +8% урон.',petType:'spider',m:{spd:.10,cool:.92,dmg:.08}},
-  pet_rat:      {s:'pet',r:3,n:'Пустошная крыса',img:'img/pets/pet_rat_icon.webp?v=3',sprite:'img/pets/pet_rat_icon.webp?v=3',sheet:'img/pets/pet_rat_sheet.webp?v=3',frameW:240,frameH:200,frames:8,animRate:11,spriteW:52,spriteH:44,ic:'🐀',active:'Чумной блиц (-20% урон врагов) 🪙',d:'Чумная крыса [3★ Штурмовик]. Молниеносный рывок по 3 целям ослабляет их урон (-20%), травит чумой и выбивает золото. Возрождение: 11.1с. Бонусы: +8% броня, +12% сбор, +12% урон.',petType:'rat',m:{armor:.08,pick:.12,dmg:.12}},
-  pet_ghoul:    {s:'pet',r:4,n:'Пустошный гуль',img:'img/pets/pet_ghoul_icon.webp?v=3',sprite:'img/pets/pet_ghoul_icon.webp?v=3',sheet:'img/pets/pet_ghoul_sheet.webp?v=3',frameW:240,frameH:220,frames:8,animRate:9,spriteW:54,spriteH:50,ic:'🧟',active:'X-разрыв, Казнь (+35%) и Вампиризм',d:'Свирепый гуль [4★ Штурмовик]. Бросается в толпу, казнит раненых (+35% урона), лечит и героя, и себя, откатывает КД за киллы. Возрождение: 10.4с. Бонусы: +10% броня, +18% HP, +16% урон, +10% темп.',petType:'ghoul',m:{armor:.10,hp:.18,dmg:.16,cool:.90}},
+  pet_rat:      {s:'pet',r:3,n:'Пустошная крыса',img:'img/pets/pet_rat_icon.webp?v=3',sprite:'img/pets/pet_rat_icon.webp?v=3',sheet:'img/pets/pet_rat_sheet.webp?v=3',frameW:240,frameH:200,frames:8,animRate:11,spriteW:52,spriteH:44,ic:'🐀',active:'Чумной блиц (-20% урон врагов) 🪙',d:'Чумная крыса [3★ Штурмовик]. Молниеносный рывок по 3 целям ослабляет их урон (-20%), травит чумой и выбивает золото. Возрождение: 11.1с. Бонусы: +6% броня, +12% сбор, +12% урон.',petType:'rat',m:{armor:.06,pick:.12,dmg:.12}},
+  pet_ghoul:    {s:'pet',r:4,n:'Пустошный гуль',img:'img/pets/pet_ghoul_icon.webp?v=3',sprite:'img/pets/pet_ghoul_icon.webp?v=3',sheet:'img/pets/pet_ghoul_sheet.webp?v=3',frameW:240,frameH:220,frames:8,animRate:9,spriteW:54,spriteH:50,ic:'🧟',active:'X-разрыв, Казнь (+35%) и Вампиризм',d:'Свирепый гуль [4★ Штурмовик]. Бросается в толпу, казнит раненых (+35% урона), лечит и героя, и себя, откатывает КД за киллы. Возрождение: 10.4с. Бонусы: +8% броня, +20% HP, +24% урон, +12% темп.',petType:'ghoul',m:{armor:.08,hp:.20,dmg:.24,cool:.88}},
 
   // === АРТЕФАКТЫ (1★ - 5★) ===
   art_compass:    {s:'artifact',r:1,n:'Компас выжившего',img:'img/artifacts/art_compass_icon.webp',ic:'🧭',d:'Облегчает навигацию: увеличивает скорость бега, радиус сбора и добычу золота.',m:{spd:.08,pick:.09,goldBonus:.04}},
   art_magnet:     {s:'artifact',r:2,n:'Неодимовое кольцо',img:'img/artifacts/art_magnet_icon.webp',ic:'🧲',d:'Мощный магнит притягивает лут издалека, ускоряет бег, усиливает урон и повышает добычу золота.',m:{pick:.18,spd:.07,goldBonus:.08,dmg:.06}},
   art_crystal:    {s:'artifact',r:3,n:'Кристалл ярости',img:'img/artifacts/art_crystal_icon.webp',ic:'💎',d:'Концентрирует боевую энергию, усиливая урон оружия.',m:{dmg:.13,critChance:.04}},
-  art_chronos:    {s:'artifact',r:4,n:'Хроно-песочные часы',img:'img/artifacts/art_chronos_icon.webp',ic:'⌛',d:'Искажает время: даёт ускорение темпа огня, бега, зарядки щита и шанса крита.',m:{cool:.89,spd:.11,shieldRegen:1.8,critChance:.06}},
-  art_heart:      {s:'artifact',r:5,n:'Сердце Титана',img:'img/artifacts/art_heart_icon.webp',ic:'❤️‍🔥',d:'Реликтовое ядро усиливает здоровье, броню, регенерацию и силу.',m:{hp:.28,dmg:.20,regen:1.2,armor:.06}},
+  art_chronos:    {s:'artifact',r:4,n:'Хроно-песочные часы',img:'img/artifacts/art_chronos_icon.webp',ic:'⌛',d:'Искажает время: даёт ускорение темпа огня, бега, зарядки щита и шанса крита.',m:{cool:.86,spd:.12,shieldRegen:1.3,critChance:.08,dmg:.10}},
+  art_heart:      {s:'artifact',r:5,n:'Сердце Титана',img:'img/artifacts/art_heart_icon.webp',ic:'❤️‍🔥',d:'Реликтовое ядро усиливает здоровье, броню, регенерацию и силу.',m:{hp:.30,dmg:.28,regen:1.0,armor:.06}},
 
   // 1★ (Обычные)
   art_boots:      {s:'artifact',r:1,n:'Армейские берцы',img:'img/artifacts/art_boots_icon.webp',ic:'🥾',d:'Облегченная тактическая обувь повышает маневренность и живучесть.',m:{spd:.07,hp:.07}},
   art_scope:      {s:'artifact',r:1,n:'Коллиматорный прицел',img:'img/artifacts/art_scope_icon.webp',ic:'🔭',d:'Тактическая оптика улучшает кучность и повышает темп прицельного огня.',m:{dmg:.07,cool:.96}},
-  art_bandage:    {s:'artifact',r:1,n:'Полевая аптечка',img:'img/artifacts/art_bandage_icon.webp',ic:'🩹',d:'Базовый санитарный набор с антисептиком ускоряет свертывание ран.',m:{hp:.11,regen:0.6}},
+  art_bandage:    {s:'artifact',r:1,n:'Полевая аптечка',img:'img/artifacts/art_bandage_icon.webp',ic:'🩹',d:'Базовый санитарный набор с антисептиком ускоряет свертывание ран.',m:{hp:.11,regen:0.5}},
 
   // 2★ (Необычные)
-  art_plate:      {s:'artifact',r:2,n:'Кевларовая пластина',img:'img/artifacts/art_plate_icon.webp',ic:'🛡️',d:'Бронеэлемент гасит кинетическую энергию осколков и пуль.',m:{armor:.06,hp:.09}},
-  art_battery:    {s:'artifact',r:2,n:'Ионный аккумулятор',img:'img/artifacts/art_battery_icon.webp',ic:'🔋',d:'Компактный накопитель питает генератор защитного энергополя.',m:{shield:22,shieldRegen:1.1}},
+  art_plate:      {s:'artifact',r:2,n:'Кевларовая пластина',img:'img/artifacts/art_plate_icon.webp',ic:'🛡️',d:'Бронеэлемент гасит кинетическую энергию осколков и пуль.',m:{armor:.05,hp:.09}},
+  art_battery:    {s:'artifact',r:2,n:'Ионный аккумулятор',img:'img/artifacts/art_battery_icon.webp',ic:'🔋',d:'Компактный накопитель питает генератор защитного энергополя.',m:{shield:14,shieldRegen:0.7}},
   art_gloves:     {s:'artifact',r:2,n:'Тактические перчатки',img:'img/artifacts/art_gloves_icon.webp',ic:'🧤',d:'Ухватистые эргономичные перчатки ускоряют перезарядку и наводку.',m:{cool:.92,critChance:.05}},
 
   // 3★ (Редкие)
   art_stim:       {s:'artifact',r:3,n:'Боевой стимулятор',img:'img/artifacts/art_stim_icon.webp',ic:'💉',d:'Инъекция адреналина ускоряет реакцию и силу бойца.',m:{spd:.14,dmg:.09,cool:.94}},
   art_ammo_box:   {s:'artifact',r:3,n:'Бронебойная обойма',img:'img/artifacts/art_ammo_box_icon.webp',ic:'📦',d:'Патроны с сердечником из вольфрама прошивают тела врагов насквозь.',m:{dmg:.11,pierce:1,critChance:.03}},
-  art_generator:  {s:'artifact',r:3,n:'Плазменный стабилизатор',img:'img/artifacts/art_generator_icon.webp',ic:'⚛️',d:'Микрореактор обеспечивает подпитку щита и дополнительную стойкость.',m:{shield:36,shieldRegen:1.4,armor:.04}},
+  art_generator:  {s:'artifact',r:3,n:'Плазменный стабилизатор',img:'img/artifacts/art_generator_icon.webp',ic:'⚛️',d:'Микрореактор обеспечивает подпитку щита и дополнительную стойкость.',m:{shield:22,shieldRegen:0.9,armor:.03}},
   // 4★ (Эпические)
-  art_skull:      {s:'artifact',r:4,n:'Амулет Жнеца',img:'img/artifacts/art_skull_icon.webp',ic:'💀',d:'Зловещий костяной талисман дарует ярость и восстановление сил.',m:{dmg:.16,regen:1.0,critChance:.06}},
-  art_overdrive:  {s:'artifact',r:4,n:'Модуль «Овердрайв»',img:'img/artifacts/art_overdrive_icon.webp',ic:'⚡',d:'Сверхпроводящий чип разгоняет автоматику оружия.',m:{cool:.90,spd:.15,dmg:.10}},
-  art_nanites:    {s:'artifact',r:4,n:'Наноматрица плоти',img:'img/artifacts/art_nanites_icon.webp',ic:'🧬',d:'Микроскопические боты латают ткани и укрепляют щит носителя.',m:{hp:.14,regen:0.8,shield:34,armor:.04}},
+  art_skull:      {s:'artifact',r:4,n:'Амулет Жнеца',img:'img/artifacts/art_skull_icon.webp',ic:'💀',d:'Зловещий костяной талисман дарует ярость и восстановление сил.',m:{dmg:.22,regen:0.8,critChance:.08}},
+  art_overdrive:  {s:'artifact',r:4,n:'Модуль «Овердрайв»',img:'img/artifacts/art_overdrive_icon.webp',ic:'⚡',d:'Сверхпроводящий чип разгоняет автоматику оружия.',m:{cool:.87,spd:.16,dmg:.16}},
+  art_nanites:    {s:'artifact',r:4,n:'Наноматрица плоти',img:'img/artifacts/art_nanites_icon.webp',ic:'🧬',d:'Микроскопические боты латают ткани и укрепляют щит носителя.',m:{hp:.18,regen:0.8,shield:26,armor:.04}},
   // 5★ (Легендарные)
-  art_singularity:{s:'artifact',r:5,n:'Ядро Сингулярности',img:'img/artifacts/art_singularity_icon.webp',ic:'🌌',d:'Гравитационный микро-разлом стягивает материю и пронзает полчища.',m:{dmg:.20,cool:.92,critChance:.07,pick:.18,pierce:1}},
-  art_phoenix:    {s:'artifact',r:5,n:'Перо Феникса',img:'img/artifacts/art_phoenix_icon.webp',ic:'🪶',d:'Огненная реликвия наделяет владельца высокой живучестью и регенерацией.',m:{hp:.26,regen:1.3,armor:.08,shield:30}},
-  art_crown:      {s:'artifact',r:5,n:'Корона Повелителя',img:'img/artifacts/art_crown_icon.webp',ic:'👑',d:'Древняя регалия власти, поднимающая ключевые боевые параметры.',m:{dmg:.12,cool:.93,spd:.14,shield:38,critChance:.05}},
+  art_singularity:{s:'artifact',r:5,n:'Ядро Сингулярности',img:'img/artifacts/art_singularity_icon.webp',ic:'🌌',d:'Гравитационный микро-разлом стягивает материю и пронзает полчища.',m:{dmg:.30,cool:.89,critChance:.10,pick:.18,pierce:1}},
+  art_phoenix:    {s:'artifact',r:5,n:'Перо Феникса',img:'img/artifacts/art_phoenix_icon.webp',ic:'🪶',d:'Огненная реликвия наделяет владельца высокой живучестью и регенерацией.',m:{hp:.28,regen:1.1,armor:.07,shield:26}},
+  art_crown:      {s:'artifact',r:5,n:'Корона Повелителя',img:'img/artifacts/art_crown_icon.webp',ic:'👑',d:'Древняя регалия власти, поднимающая ключевые боевые параметры.',m:{dmg:.22,cool:.90,spd:.15,shield:30,critChance:.08}},
 };
 // Миграции старых и дублирующих ID предметов в актуальные канонические ключи
 const LEGACY_ITEM_MIGRATIONS = {
@@ -11891,10 +11891,10 @@ const ARTIFACT_STAT_TABLE = {
   spd:         { name: 'Скорость',      nameEn: 'Speed',         ico: () => forgeStatIcon(STAT_ICONS.spd),                   steps: [0.004, 0.006, 0.008, 0.010, 0.013], fmt: (v) => '+' + (v * 100).toFixed(1) + '%' },
   pick:        { name: 'Магнетизм',     nameEn: 'Magnetism',     ico: () => forgeStatIcon(STAT_ICONS.pick),                  steps: [0.008, 0.012, 0.016, 0.020, 0.026], fmt: (v) => '+' + (v * 100).toFixed(1) + '%' },
   hp:          { name: 'Здоровье',      nameEn: 'Max HP',        ico: () => forgeStatIcon(STAT_ICONS.hp),                    steps: [0.009, 0.013, 0.017, 0.022, 0.028], fmt: (v) => '+' + (v * 100).toFixed(1) + '%' },
-  armor:       { name: 'Броня',         nameEn: 'Armor',         ico: () => forgeStatIcon('img/ui/upgrades/hd/vest.svg'),    steps: [0.003, 0.004, 0.005, 0.006, 0.008], fmt: (v) => '+' + (v * 100).toFixed(1) + '%' },
-  regen:       { name: 'Регенерация',   nameEn: 'Regeneration',  ico: () => forgeStatIcon(STAT_ICONS.hp),                    steps: [0.10,  0.16,  0.22,  0.30,  0.42],  fmt: (v) => '+' + v.toFixed(1) + '/s' },
-  shield:      { name: 'Прочность щита',nameEn: 'Shield',        ico: () => forgeStatIcon('img/ui/upgrades/hd/shield.svg'),  steps: [2,     3,     5,     7,     9],     fmt: (v) => '+' + Math.round(v) + T(' pts',' ед.') },
-  shieldRegen: { name: 'Заряд щита',    nameEn: 'Shield charge', ico: () => forgeStatIcon('img/ui/upgrades/hd/shield-charge.svg'), steps: [0.10, 0.16, 0.25, 0.36, 0.50], fmt: (v) => '+' + v.toFixed(1) + '/s' },
+  armor:       { name: 'Броня',         nameEn: 'Armor',         ico: () => forgeStatIcon('img/ui/upgrades/hd/vest.svg'),    steps: [0.002, 0.003, 0.004, 0.005, 0.006], fmt: (v) => '+' + (v * 100).toFixed(1) + '%' },
+  regen:       { name: 'Регенерация',   nameEn: 'Regeneration',  ico: () => forgeStatIcon(STAT_ICONS.hp),                    steps: [0.08,  0.12,  0.16,  0.22,  0.28],  fmt: (v) => '+' + v.toFixed(1) + '/s' },
+  shield:      { name: 'Прочность щита',nameEn: 'Shield',        ico: () => forgeStatIcon('img/ui/upgrades/hd/shield.svg'),  steps: [1.5,   2,     3,     4,     5.5],   fmt: (v) => '+' + Math.round(v) + T(' pts',' ед.') },
+  shieldRegen: { name: 'Заряд щита',    nameEn: 'Shield charge', ico: () => forgeStatIcon('img/ui/upgrades/hd/shield-charge.svg'), steps: [0.08, 0.12, 0.18, 0.24, 0.32], fmt: (v) => '+' + v.toFixed(1) + '/s' },
   goldBonus:   { name: 'Добыча золота', nameEn: 'Gold bonus',    ico: () => forgeStatIcon('img/ui/upgrades/hd/gold.svg'),    steps: [0.012, 0.018, 0.024, 0.032, 0.042], fmt: (v) => '+' + (v * 100).toFixed(1) + '%' }
 };
 const ARTIFACT_BRANCH_KEYS = {
@@ -11929,9 +11929,8 @@ function getWeaponForgeStep(r){
   const idx = Math.max(0, Math.min(4, (r || 1) - 1));
   return { dmg: WEAPON_FORGE_STEPS.dmg[idx], rate: WEAPON_FORGE_STEPS.rate[idx], range: WEAPON_FORGE_STEPS.range[idx] };
 }
-// Адаптивная сложность от редкости экипировки (6 равных слотов: weapon, shield, pet, art1, art2, art3)
-// BAL-010: масштабирует только HP врагов и боссов (1★=+0%, 2★=+10%, 3★=+25%, 4★=+40%, 5★=+70%), входящий урон врагов остаётся чистым по главе (dmgMult=1)
-const GEAR_DIFF_SLOT_BONUS = { 1: 0, 2: 0.10, 3: 0.25, 4: 0.40, 5: 0.70 };
+// Честная RPG-лестница: сложность задаётся главой и волной, без скрытого штрафа HP врагов за выбитый 4★/5★ шмот
+const GEAR_DIFF_SLOT_BONUS = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
 function getGearDifficultyMods(equip){
   const eq = equip || (typeof save !== 'undefined' && save && save.equip) || {};
   let sum = 0;
@@ -11957,14 +11956,15 @@ function getWaveHpScale(wave){
   if(w <= 5) return 1 + (w - 1) * 0.055;
   if(w <= 15) return 1.22 + (w - 5) * 0.115;
   if(w <= 30) return 2.37 + (w - 15) * 0.155;
-  return 4.695 + (w - 30) * 0.185;
+  // Смягчённый рост W31-W50 (~22% меньше «губок» в конце Бункера)
+  return 4.695 + (w - 30) * 0.095;
 }
 function getShieldUpgradeSteps(r){
   const idx = Math.max(0, Math.min(4, (r || 1) - 1));
   return {
-    shieldStepPct: [0.04, 0.05, 0.06, 0.075, 0.09][idx],
-    regenPerLv:    [0.25, 0.45, 0.70, 1.00, 1.40][idx],
-    armorStep:     [0.005, 0.007, 0.009, 0.011, 0.014][idx]
+    shieldStepPct: [0.035, 0.04, 0.048, 0.055, 0.065][idx],
+    regenPerLv:    [0.18, 0.28, 0.40, 0.55, 0.72][idx],
+    armorStep:     [0.004, 0.005, 0.006, 0.007, 0.009][idx]
   };
 }
 function equipMods(){
@@ -14705,10 +14705,15 @@ function getLootItemImage(itemId){
 
 function rollWeaponId(tier, preferNew = true, opts = null){
   const pool = (opts && Array.isArray(opts.pool) && opts.pool.length) ? opts.pool : (WEAPONS_BY_TIER[tier] || WEAPONS_BY_TIER[1]);
-  const newBias = (opts && typeof opts.preferNewChance === 'number') ? opts.preferNewChance : 0.40;
+  const newBias = (opts && typeof opts.preferNewChance === 'number') ? opts.preferNewChance : 0.45;
   if(preferNew && typeof save !== 'undefined' && save && save.inv && Math.random() < newBias){
     const unownedThisPool = pool.filter(id => !save.inv.includes(id));
     if(unownedThisPool.length > 0){
+      const maxR = Math.max(...unownedThisPool.map(id => (ITEMS[id] && ITEMS[id].r) || 1));
+      const topCands = unownedThisPool.filter(id => ((ITEMS[id] && ITEMS[id].r) || 1) === maxR);
+      if(topCands.length > 0 && Math.random() < 0.72){
+        return topCands[Math.floor(Math.random() * topCands.length)];
+      }
       return unownedThisPool[Math.floor(Math.random() * unownedThisPool.length)];
     }
   }
@@ -14745,16 +14750,13 @@ function pickMissingTierItem(minTier){
     const cands = wepPool.filter(id => !inv.includes(id));
     if(cands.length) return cands[Math.floor(Math.random() * cands.length)];
   }
-  if(!hasTier('shield', 1)){
-    const cands = gearPool.filter(id => ITEMS[id]?.s === 'shield' && !inv.includes(id));
-    if(cands.length) return cands[Math.floor(Math.random() * cands.length)];
-  }
-  if(!hasTier('pet', 1)){
-    const cands = gearPool.filter(id => ITEMS[id]?.s === 'pet' && !inv.includes(id));
-    if(cands.length) return cands[Math.floor(Math.random() * cands.length)];
-  }
-  if(!hasTier('artifact', 3)){
-    const cands = gearPool.filter(id => ITEMS[id]?.s === 'artifact' && !inv.includes(id));
+  const missingGear = [];
+  if(!hasTier('shield', 1)) missingGear.push('shield');
+  if(!hasTier('pet', 1)) missingGear.push('pet');
+  if(!hasTier('artifact', 3)) missingGear.push('artifact');
+  if(missingGear.length){
+    const chosenSlot = missingGear[Math.floor(Math.random() * missingGear.length)];
+    const cands = gearPool.filter(id => ITEMS[id]?.s === chosenSlot && !inv.includes(id));
     if(cands.length) return cands[Math.floor(Math.random() * cands.length)];
   }
   return null;
@@ -14762,16 +14764,16 @@ function pickMissingTierItem(minTier){
 
 function rollGearId(tier, preferNew = true, opts = null){
   const list = GEAR_BY_TIER[tier] || GEAR_BY_TIER[1];
-  const newBias = (opts && typeof opts.preferNewChance === 'number') ? opts.preferNewChance : 0.45;
+  const newBias = (opts && typeof opts.preferNewChance === 'number') ? opts.preferNewChance : 0.55;
   const inv = (typeof save !== 'undefined' && save && Array.isArray(save.inv)) ? save.inv : null;
-  if(inv && opts && opts.preferMissingSlot && Math.random() < 0.75){
+  if(inv && opts && opts.preferMissingSlot && Math.random() < 0.80){
     const countOwnedSlot = (slot) => inv.filter(id => ITEMS[id] && ITEMS[id].s === slot && (ITEMS[id].r || 1) >= tier).length;
     const missingSlots = [];
     if(countOwnedSlot('shield') < 1) missingSlots.push('shield');
     if(countOwnedSlot('pet') < 1) missingSlots.push('pet');
     if(countOwnedSlot('artifact') < 3) missingSlots.push('artifact');
     if(missingSlots.length){
-      const targetSlot = missingSlots[0];
+      const targetSlot = missingSlots[Math.floor(Math.random() * missingSlots.length)];
       const slotCands = list.filter(id => ITEMS[id]?.s === targetSlot && !inv.includes(id));
       if(slotCands.length) return slotCands[Math.floor(Math.random() * slotCands.length)];
     }
@@ -14788,30 +14790,20 @@ function rollGearId(tier, preferNew = true, opts = null){
 function rollAirdropTier(wave){
   const lvlId = (typeof G !== 'undefined' && G && G.lvlConfig && G.lvlConfig.id) || 1;
   const r = Math.random();
-  let tier = 1;
-  if(wave <= 8){
-    if(r < 0.72) tier = 1;
-    else if(r < 0.96) tier = 2;
-    else tier = 3;
-  } else if(wave <= 18){
-    if(r < 0.35) tier = 1;
-    else if(r < 0.82) tier = 2;
-    else if(r < 0.98) tier = 3;
-    else tier = 4;
-  } else if(wave <= 28){
-    if(r < 0.15) tier = 1;
-    else if(r < 0.55) tier = 2;
-    else if(r < 0.88) tier = 3;
-    else tier = 4;
-  } else {
-    if(r < 0.10) tier = 2;
-    else if(r < 0.55) tier = 3;
-    else if(r < 0.92) tier = 4;
-    else tier = 5;
+  if(lvlId === 1){
+    if(wave <= 10) return r < 0.55 ? 1 : 2;
+    if(wave <= 22) return r < 0.72 ? 2 : 3;
+    return r < 0.40 ? 2 : 3;
   }
-  if(lvlId === 1) return Math.min(3, Math.max(1, tier));
-  if(lvlId === 2) return Math.min(4, Math.max(2, tier));
-  return Math.min(5, Math.max(3, tier));
+  if(lvlId === 2){
+    if(wave <= 16) return r < 0.30 ? 2 : 3;
+    if(wave <= 28) return r < 0.55 ? 3 : 4;
+    return r < 0.25 ? 3 : 4;
+  }
+  // Глава 3 (Бункер): 4★ с первых волн + растущий шанс 5★ до самого финала
+  if(wave <= 15) return r < 0.85 ? 4 : 5;
+  if(wave <= 30) return r < 0.50 ? 4 : 5;
+  return r < 0.20 ? 4 : 5;
 }
 
 let _dropBannerQueue = [], _dropBannerTimer = null;
@@ -15074,21 +15066,23 @@ function dropCoins(x,y,count=1,val=1,mag=false){
   }
 }
 
+const MAX_RUN_LVL = 55;
+
 function getLevelXpRequirement(lvl){
   if(lvl <= 1) return 10;
   if(lvl <= 10){
-    // Фаза 1 (Уровни 1–10): Плавный быстрый вход для раннего сбора билда (10, 18, 28, 40, 54, 70, 88, 108, 130, 154)
+    // Фаза 1 (Уровни 1–10): Плавный быстрый вход для раннего сбора билда (10 -> 154)
     return Math.round(10 + (lvl - 1) * 8 + (lvl - 1) * (lvl - 2) * 1.0);
   } else if(lvl <= 25){
-    // Фаза 2 (Уровни 11–25): Стабильный мидгейм под плотность орд и прокачку способностей до 5★ (182 -> 952)
+    // Фаза 2 (Уровни 11–25): Стабильный мидгейм под плотность орд и прокачку способностей до 5★ (184 -> 1020)
     const base10 = 154;
     const k = lvl - 10;
-    return Math.round(base10 + k * 28 + k * (k - 1) * 1.8);
+    return Math.round(base10 + k * 30 + k * (k - 1) * 1.98);
   } else {
-    // Фаза 3 (Уровни 26+): Лейтгейм и эволюции. Повышенная планка предотвращает спам окон прокачки в поздних волнах (1032 -> 2660+)
-    const base25 = 952;
+    // Фаза 3 (Уровни 26–55): Плавная лейт-прогрессия до самой 50-й волны без раннего упирания в потолок
+    const base25 = 1020;
     const k = lvl - 25;
-    return Math.round(base25 + k * 80 + k * (k - 1) * 3.5);
+    return Math.round(base25 + k * 95 + k * (k - 1) * 4.2);
   }
 }
 
@@ -15258,10 +15252,10 @@ function damagePlayer(dmgVal,bypassInvulnerability=false,bypassShield=false,noSh
   if(window.Platform&&Platform.haptic)Platform.haptic(dmgVal > 18 ? "heavy" : "medium");
   const p = G.p;
 
-  // 5★ Протокол «Эгида»: полностью блокирует 1 входящее прямое попадание (тики яда не сжигают Эгиду)
+  // 5★ Протокол «Эгида»: блокирует 1 прямое попадание с честным КД 8.0-13.6с
   if(!bypassShield && !bypassInvulnerability && (p.aegisLevel || 0) > 0 && p.aegisReady){
     p.aegisReady = false;
-    p.aegisCd = Math.max(4.5, 11.5 - p.aegisLevel * 1.3);
+    p.aegisCd = Math.max(8.0, 15.0 - p.aegisLevel * 1.4);
     p.inv = Math.max(p.inv || 0, 0.48);
     p.shieldHitT = 0.55;
     Sfx.play('shield_hit');
@@ -15284,9 +15278,9 @@ function damagePlayer(dmgVal,bypassInvulnerability=false,bypassShield=false,noSh
 
   if(!bypassShield && p.shield > 0){
     shieldAbsorbed = true;
-    if(!noShieldCdReset) p.shieldCooldown = 2.6;
+    if(!noShieldCdReset) p.shieldCooldown = 4.0;
     p.shieldHitT = 0.55; // Запуск визуальной вспышки силового барьера при поглощении урона
-    // Силовой щит поглощает 100% входящего урона до полного истощения; в HP уходит только остаток пробития
+    // Силовой щит поглощает входящий удар (но при пробитии остаток уходит в HP, а зарядка ждёт 4.0с / 6.5с)
     const absorb = Math.min(p.shield, dmgVal);
     p.shield -= absorb;
     remainingDmg = Math.max(0, dmgVal - absorb);
@@ -15318,8 +15312,8 @@ function damagePlayer(dmgVal,bypassInvulnerability=false,bypassShield=false,noSh
     }
 
     if(p.shield <= 0){
-      // Щит истощен / сломан — задержка до перезагрузки разбитого щита 4.0 сек
-      p.shieldCooldown = 4.0;
+      // Щит истощен / сломан — задержка до перезагрузки разбитого щита 6.5 сек
+      p.shieldCooldown = 6.5;
       shieldBroke = true;
       Sfx.play('shield_break');
       if(G.fx.length < 180){
@@ -15333,7 +15327,7 @@ function damagePlayer(dmgVal,bypassInvulnerability=false,bypassShield=false,noSh
       }
     }
   } else if(!bypassShield && !noShieldCdReset){
-    p.shieldCooldown = 4.0;
+    p.shieldCooldown = 6.5;
   }
 
   if(remainingDmg > 0){
@@ -15368,15 +15362,21 @@ function damagePlayer(dmgVal,bypassInvulnerability=false,bypassShield=false,noSh
     p.inv = 0.42;
     if(dmgVal > 0) p.hurtFlash = 0.42;
 
-    // 4★ Реактивная нано-броня: кинетический взрыв с отбрасыванием и оглушением при получении удара
+    // 4★ Реактивная нано-броня: плавный кинетический импульс (kbVx/kbVy) + выразительная ударная волна
     if((p.reactiveArmor || 0) > 0 && (p.reactiveCd || 0) <= 0 && dmgVal > 0){
       const rLv = p.reactiveArmor;
       p.reactiveCd = Math.max(2.2, 5.5 - rLv * 0.65);
       const blastR = 125 + rLv * 18;
       const blastDmg = Math.max(1, Math.round(secondaryDamage(p) * (0.95 + rLv * 0.28)));
+      Sfx.play('dash');
+      G.shake = Math.max(G.shake || 0, 0.26);
       if(G.fx){
-        G.fx.push({ type: 'frostRing', x: p.x, y: p.y, r: 16, maxR: blastR, l: 0.38, maxL: 0.38, col: '#38bdf8' });
-        G.fx.push({ type: 'blast', x: p.x, y: p.y, r: blastR * 0.72, l: 0.30, maxL: 0.30, col: '#fb923c' });
+        G.fx.push({ type: 'kineticWave', x: p.x, y: p.y, r: 18, maxR: blastR, l: 0.42, maxL: 0.42, col: '#38bdf8', innerCol: '#e0f2fe' });
+        for(let sk = 0; sk < 10; sk++){
+          const sa = (sk / 10) * 6.283 + Math.random() * 0.25;
+          const sp = 140 + Math.random() * 120;
+          G.fx.push({ x: p.x + Math.cos(sa) * 16, y: p.y + Math.sin(sa) * 16, vx: Math.cos(sa) * sp, vy: Math.sin(sa) * sp, col: sk % 2 ? '#38bdf8' : '#fef08a', r: 2.5, l: 0.30 });
+        }
       }
       if(G.enemies){
         for(const en of G.enemies){
@@ -15386,8 +15386,9 @@ function damagePlayer(dmgVal,bypassInvulnerability=false,bypassShield=false,noSh
             hurt(en, blastDmg);
             if(!isBossOrMini(en)){
               const pushA = Math.atan2(en.y - p.y, en.x - p.x);
-              en.x += Math.cos(pushA) * 52;
-              en.y += Math.sin(pushA) * 52;
+              const kbForce = 460 + rLv * 45;
+              en.kbVx = (en.kbVx || 0) * 0.25 + Math.cos(pushA) * kbForce;
+              en.kbVy = (en.kbVy || 0) * 0.25 + Math.sin(pushA) * kbForce;
             }
             applyEnemySlowOrCC(en, 0.55, 0.85, 0.35);
           }
@@ -15497,11 +15498,11 @@ function startGame(){
     const pRole = (pType==='gargoyle'||pType==='treant'||pType==='medbot'||pType==='dragon') ? 'tank'
       : ((pType==='ghoul'||pType==='rat'||pType==='mimic'||pType==='voidray'||pType==='golem'||pType==='turret') ? 'striker' : 'support');
     const pRar = pit.r || 1;
-    const rarHpK = pRar === 5 ? 1.35 : (pRar === 4 ? 1.10 : (pRar === 3 ? 0.88 : (pRar === 2 ? 0.72 : 0.60)));
-    const roleHpK = pRole === 'tank' ? 1.38 : (pRole === 'striker' ? 1.15 : 1.0);
+    const rarHpK = pRar === 5 ? 0.92 : (pRar === 4 ? 0.74 : (pRar === 3 ? 0.56 : (pRar === 2 ? 0.48 : 0.42)));
+    const roleHpK = pRole === 'tank' ? 1.28 : (pRole === 'striker' ? 1.05 : 0.90);
     const upTot = typeof getItemTotalUpgradeLv === 'function' ? getItemTotalUpgradeLv(petId) : 0;
-    const chPetHpK = 1 + ((curLvl.id || 1) - 1) * 0.30;
-    const petMaxHp = Math.max(65, Math.round(maxHp * rarHpK * roleHpK * chPetHpK * (1 + upTot * 0.05)));
+    const chPetHpK = 1 + ((curLvl.id || 1) - 1) * 0.15;
+    const petMaxHp = Math.max(60, Math.round(maxHp * rarHpK * roleHpK * chPetHpK * (1 + upTot * 0.025)));
     const petRespawnMax = Number(Math.max(9.0, 12.5 - (pRar - 1) * 0.7).toFixed(1));
     petObj={
       id:petId,type:pType,role:pRole,name:pit.n,ic:pit.ic,rar:pRar,
@@ -15557,14 +15558,14 @@ function startGame(){
       x:0,y:0,r:15,maxHp:maxHp,hp:maxHp,speed:spd,pickup:pick,
       maxShield:EM.maxShield||0,shield:EM.maxShield||0,shieldRegen:EM.shieldRegen||0,shieldCooldown:0,shieldHitT:0,combatTimer:0,
       dmg:dmg,cool:cool,rateOverflowBonus:Math.max(0,(combat.rateOverflowDmgMult||1)-1),proj:proj,pierce:EM.pierce,orbs:0,orbA:0,chain:0,
-      ricochet:0,shrapnel:0,critChance:Math.min(0.90,(EM.critChance||0)+(curChar.id==='kael'?.12:0)),critMult:curChar.id==='viktor'?2.25:2.0,leadstorm:0,leadstormActive:0,leadstormCd:6,
+      ricochet:0,shrapnel:0,critChance:Math.min(0.90,(EM.critChance||0)+(curChar.id==='kael'?.15:0)),critMult:curChar.id==='viktor'?2.30:2.0,leadstorm:0,leadstormActive:0,leadstormCd:6,
       laser_sight:0,explosive_ammo:0,hyperbeam:0,hyperbeamCount:0,orbital_strike:0,orbitalCd:3.8,
       knockback:0,spreadMult:1,bulletSpdMult:1,shotSlow:0,poisonMult:1,poisonDurAdd:0,shotChain:0,shock_rounds:0,
-      aoeMult:curChar.id==='viktor'?1.12:1,lavaRadMult:1,heavenTargets:0,heavenRadMult:1,heavenStunAdd:0,voidRadMult:1,voidSingularity:false,
+      aoeMult:curChar.id==='viktor'?1.15:1,lavaRadMult:1,heavenTargets:0,heavenRadMult:1,heavenStunAdd:0,voidRadMult:1,voidSingularity:false,
       frost:0,frostCd:3.5,meteor:0,meteorCd:4.0,toxic:0,toxicTick:0.35,vortex:0,vortexCd:5.0,
       fireball:0,fireballCd:2.8,arcanebeam:0,arcaneCd:4.2,arcaneActive:0,arcaneAng:0,arcaneTick:0,
       thunder:0,thunderCd:2.6,supernova:0,supernovaCd:5.5,
-      regen:(EM.regen||0)+(curChar.id==='viktor'?1.2:0),armor:clampPlayerArmor(null,(EM.armor||0)+(curChar.id==='rex'?.12:0)),webStunT:0,
+      regen:(EM.regen||0)+(curChar.id==='viktor'?1.8:0),armor:clampPlayerArmor(null,(EM.armor||0)+(curChar.id==='rex'?.14:0)),webStunT:0,
       nanitePulse:0,rejuvAura:0,nanitePulseCd:0,reactiveArmor:0,reactiveCd:0,mirrorBarrier:0,mirrorCd:0,
       aegisLevel:0,aegisReady:false,aegisCd:0,phoenixLevel:0,phoenixCd:0,
       goldBonus:EM.goldBonus||0,
@@ -16179,17 +16180,20 @@ function spawn(overrideConfig, customAngle, customDist, customPoint){
       }
       if(curWave < 4){
         list = [
-          { c: CONFIG.enemies.bunker_cyber_zombie, weight: 9 },
-          { c: CONFIG.enemies.bunker_servo_hound, weight: 6 }
-        ];
-        if(activeDrones < 4) list.push({ c: CONFIG.enemies.bunker_spark_drone, weight: 5 });
-      } else if(curWave < 8){
-        list = [
           { c: CONFIG.enemies.bunker_cyber_zombie, weight: 8 },
-          { c: CONFIG.enemies.bunker_servo_hound, weight: 6 },
+          { c: CONFIG.enemies.bunker_servo_hound, weight: 7 }
+        ];
+        if(activeDrones < 5) list.push({ c: CONFIG.enemies.bunker_spark_drone, weight: 6 });
+      } else if(curWave < 8){
+        // Волны 4-7: первый жёсткий рубеж Бункера (клещи, стрелки-плеватели и пило-боты — проверка на 4★ сет!)
+        list = [
+          { c: CONFIG.enemies.bunker_cyber_zombie, weight: 7 },
+          { c: CONFIG.enemies.bunker_servo_hound, weight: 7 },
           { c: CONFIG.enemies.bunker_acid_mite, weight: 7 }
         ];
-        if(activeDrones < 4) list.push({ c: CONFIG.enemies.bunker_spark_drone, weight: 5 });
+        if(activeDrones < 5) list.push({ c: CONFIG.enemies.bunker_spark_drone, weight: 5 });
+        if(activeSpitters < 3) list.push({ c: CONFIG.enemies.bunker_bio_spitter, weight: 4 });
+        if(curWave >= 5 && activeSawBots < 3) list.push({ c: CONFIG.enemies.bunker_saw_bot, weight: 4 });
       } else if(curWave < 12){
         list = [
           { c: CONFIG.enemies.bunker_cyber_zombie, weight: 8 },
@@ -16502,8 +16506,12 @@ function awardBossKillRewards(e){
 
   const rule = getChapterBossLootRule(locId, curWave);
   const droppedWeapon = Math.random() < (rule?.chance ?? 0.30);
+  let droppedNewItem = false;
   if(droppedWeapon){
-    const wId = rollWeaponId(1, true, { pool: rule?.pool, preferNewChance: rule?.preferNewChance ?? 0.40 });
+    const hasFourStarWep = !!(save && Array.isArray(save.inv) && save.inv.some(id => ITEMS[id]?.s === 'weapon' && (ITEMS[id]?.r || 1) >= 4));
+    const useHighWepPool = !!(rule?.highWeaponPool && hasFourStarWep && Math.random() < (rule.highWeaponChance || 0));
+    const wId = rollWeaponId(1, true, { pool: useHighWepPool ? rule.highWeaponPool : rule?.pool, preferNewChance: rule?.preferNewChance ?? 0.60 });
+    if(wId && !(save.inv && save.inv.includes(wId))) droppedNewItem = true;
     spawnLootDrop(wId, e.x, e.y);
     if(G.fx){
       G.fx.push({
@@ -16534,21 +16542,53 @@ function awardBossKillRewards(e){
     }
   }
 
-  // Защита от невезения (BAL-004): на первом убийстве босса Гл.1 гарантированно закрываем первый недостающий 2★ слот (проверка по save.inv — без абуза!)
+  // Защита от невезения: на первом убийстве ключевых боссов закрываем недостающий слот актуального тира (проверка по save.inv — без абуза!)
   const firstKey = `${locId}_${curWave}`;
   if(!save.firstBossGearCleared) save.firstBossGearCleared = {};
+  let guaranteedTier = 0;
+  if(locId === 1 && (curWave === 10 || curWave === 20 || curWave === 30)) guaranteedTier = 2;
+  else if(locId === 2 && (curWave === 30 || curWave === 40)) guaranteedTier = 4;
+  else if(locId === 3 && curWave === 10) guaranteedTier = 4;
+  else if(locId === 3 && (curWave === 20 || curWave === 30 || curWave === 40 || curWave === 50)) guaranteedTier = 5;
+
   let guaranteedDropped = false;
-  if(locId === 1 && (curWave === 10 || curWave === 20 || curWave === 30) && !save.firstBossGearCleared[firstKey]){
+  if(guaranteedTier > 0 && !save.firstBossGearCleared[firstKey]){
     save.firstBossGearCleared[firstKey] = true;
     persist();
-    const missingId = pickMissingTierItem(2);
+    const missingId = pickMissingTierItem(guaranteedTier);
     if(missingId){
       spawnLootDrop(missingId, e.x + 18, e.y);
       guaranteedDropped = true;
+      droppedNewItem = true;
     }
   }
+
+  // Обычный шанс экипировки (щит / питомец / артефакт) с поддержкой шанса повышенного тира
+  const effectiveGearTier = (rule?.gearHighTier && Math.random() < (rule.gearHighChance || 0))
+    ? rule.gearHighTier
+    : (rule?.gearTier || 2);
   if(!guaranteedDropped && Math.random() < (rule?.gearChance ?? 0.25)){
-    spawnLootDrop(rollGearId(rule?.gearTier || 2, true, { preferNewChance: 0.55, preferMissingSlot: true }), e.x, e.y);
+    const gId = rollGearId(effectiveGearTier, true, { preferNewChance: 0.65, preferMissingSlot: true });
+    if(gId && !(save.inv && save.inv.includes(gId))) droppedNewItem = true;
+    spawnLootDrop(gId, e.x, e.y);
+  }
+
+  // Pity-защита: если 3 босса подряд не дали нового предмета — 4-й гарантированно сбрасывает недостающий предмет актуального тира (или бонус кристаллов, если тир уже собран)
+  if(droppedNewItem){
+    save.bossLootPity = 0;
+  } else {
+    save.bossLootPity = (save.bossLootPity || 0) + 1;
+    if(save.bossLootPity >= 4){
+      const pityTier = rule?.gearHighTier || rule?.gearTier || 2;
+      const pityId = pickMissingTierItem(pityTier);
+      if(pityId){
+        spawnLootDrop(pityId, e.x - 18, e.y);
+      } else {
+        const pityCrystals = Math.max(8, rule?.missCrystals || 8);
+        dropPurpleCrystals(e.x, e.y, pityCrystals, 1);
+      }
+      save.bossLootPity = 0;
+    }
   }
 
   const titleEn = isPlague ? (meta.plagueEn || meta.en) : meta.en;
@@ -16775,12 +16815,13 @@ function hurt(e,d,opts){
           }
         }
       }
-      if(G.p.soulDrain>0){
-        const sRestore=3+G.p.soulDrain*2;
-        if(G.p.maxShield>0&&G.p.shield<G.p.maxShield){
+      if(G.p.soulDrain>0 && (G.p._soulDrainCd||0)<=0){
+        G.p._soulDrainCd = 0.45;
+        const sRestore=Math.max(1,Math.round(1+G.p.soulDrain*0.7));
+        if(G.p.maxShield>0&&G.p.shield<G.p.maxShield&&G.p.shieldCooldown<=0){
           G.p.shield=Math.min(G.p.maxShield,(G.p.shield||0)+sRestore);
         }else if(G.p.hp<G.p.maxHp){
-          G.p.hp=Math.min(G.p.maxHp,G.p.hp+Math.max(1,Math.round(sRestore*0.25)));
+          G.p.hp=Math.min(G.p.maxHp,G.p.hp+Math.max(1,Math.round(sRestore*0.35)));
         }
         if(G.fx.length<260){
           G.fx.push({x:G.p.x,y:G.p.y,vx:(Math.random()-.5)*20,vy:-35,l:0.35,col:'#c084fc'});
@@ -16851,15 +16892,15 @@ function hurt(e,d,opts){
       const mbWepChance = mbCfg.minibossChance || 0.12;
       const mbGearChance = mbCfg.minibossGearChance || (locId === 1 ? 0.16 : (locId === 2 ? 0.12 : 0.09));
       if(mbRoll < mbWepChance && mbRule && Array.isArray(mbRule.pool)){
-        spawnLootDrop(rollWeaponId(1, true, { pool: mbRule.pool, preferNewChance: 0.40 }), e.x, e.y);
+        spawnLootDrop(rollWeaponId(1, true, { pool: mbRule.pool, preferNewChance: 0.60 }), e.x, e.y);
         showGameToast('⚡ '+T('MINI-BOSS DEFEATED! Weapon Dropped! +40 XP','МИНИ-БОСС ПОВЕРЖЕН! Выпало оружие! +40 XP'),'#fb923c',3.0);
       } else if(mbRoll < mbWepChance + mbGearChance){
         const mbTier = locId === 3
-          ? (curWave <= 18 ? 3 : (curWave <= 36 ? 4 : 5))
+          ? (curWave <= 15 ? (Math.random() < 0.15 ? 5 : 4) : (curWave <= 28 ? (Math.random() < 0.45 ? 5 : 4) : 5))
           : (locId === 2
-            ? (curWave <= 14 ? 2 : (curWave <= 28 ? 3 : 4))
-            : (curWave <= 8 ? 1 : (curWave <= 24 ? 2 : 3)));
-        spawnLootDrop(rollGearId(mbTier, true, { preferNewChance: 0.50, preferMissingSlot: true }), e.x, e.y);
+            ? (curWave <= 14 ? 3 : (curWave <= 24 ? (Math.random() < 0.40 ? 4 : 3) : 4))
+            : (curWave <= 8 ? 1 : (curWave <= 22 ? 2 : 3)));
+        spawnLootDrop(rollGearId(mbTier, true, { preferNewChance: 0.65, preferMissingSlot: true }), e.x, e.y);
         showGameToast('⚡ '+T('MINI-BOSS DEFEATED! Gear Dropped! +40 XP','МИНИ-БОСС ПОВЕРЖЕН! Выпало снаряжение! +40 XP'),'#fb923c',3.0);
       } else {
         showGameToast('⚡ '+T('MINI-BOSS DEFEATED! +40 XP','МИНИ-БОСС ПОВЕРЖЕН! +40 XP'),'#fb923c',3.0);
@@ -17108,7 +17149,9 @@ const ABILITY_ICON_FILES = {
   wep_grimoire_soul_drain: 'img/abilities/style2/wep_grimoire_soul_drain.webp',
   bonus_gold: 'img/abilities/style2/bonus_gold.webp',
   bonus_heal: 'img/abilities/style2/bonus_heal.webp',
-  bonus_stim: 'img/abilities/style2/bonus_stim.webp'
+  bonus_stim: 'img/abilities/style2/bonus_stim.webp',
+  bonus_rate: 'img/abilities/style2/leadstorm.webp',
+  bonus_crit: 'img/abilities/style2/sniper_crit.webp'
 };
 const ABILITY_VECTOR_SVGS = {
   tac_heal: `<svg viewBox="0 0 44 44" width="44" height="44" fill="none">
@@ -17959,21 +18002,54 @@ function triggerLevelUp(){
     return;
   }
 
-  // Если доступных карт меньше 3 (или часть слотов закрыта) — предлагаем боевые трофеи и исцеление
+  // Если доступных карт меньше 3 (или часть слотов закрыта) — предлагаем боевые трофеи, скейл урона и исцеление
   if(ch.length < 3){
     const bonusCards = [
       {
-        id: 'bonus_gold',
-        name: 'Золотой сундук',
-        nameEn: 'Gold Treasure',
-        cat: 'defense',
+        id: 'bonus_stim',
+        name: 'Адреналиновый укол',
+        nameEn: 'Adrenaline Shot',
+        cat: isMagicWep ? 'magic' : 'weapon',
         max: 99,
         isBonus: true,
-        desc: 'Пополняет добычу на +120 золотых монет.',
-        descEn: 'Adds +120 Gold to your battle earnings.',
+        desc: 'Увеличивает весь наносимый урон героя на +6%.',
+        descEn: 'Increases all hero damage by +6%.',
         apply: p => {
-          G.coinsCollected = (G.coinsCollected || 0) + 120;
-          showGameToast('💰 +120 ' + T('GOLD!','ЗОЛОТА!'), '#facc15', 2.0);
+          p.dmg *= 1.06;
+          showGameToast('⚡ +6% ' + T('DAMAGE!','УРОНА!'), '#38bdf8', 2.0);
+        }
+      },
+      {
+        id: 'bonus_rate',
+        name: 'Разгон затвора',
+        nameEn: 'Overclocked Loader',
+        cat: isMagicWep ? 'magic' : 'weapon',
+        max: 99,
+        isBonus: true,
+        desc: 'Повышает темп стрельбы/каста на +5% (при достижении лимита переходит в урон).',
+        descEn: 'Increases attack/cast speed by +5% (overflow converts into damage).',
+        apply: p => {
+          const targetCool = (p.cool || 0.4) / 1.05;
+          const wep = (typeof G !== 'undefined' && G && G.weaponDef) || null;
+          const clamped = clampPlayerCooldown(targetCool, wep, p);
+          p.cool = clamped;
+          applyRateOverflowDamage(p, targetCool, clamped);
+          showGameToast('🔥 +5% ' + T('FIRE RATE!','ТЕМПА ОГНЯ!'), '#fb923c', 2.0);
+        }
+      },
+      {
+        id: 'bonus_crit',
+        name: 'Прецизионная оптика',
+        nameEn: 'Precision Optics',
+        cat: isMagicWep ? 'magic' : 'weapon',
+        max: 99,
+        isBonus: true,
+        desc: 'Даёт +4% к шансу крита и +0.10x к множителю крит. урона.',
+        descEn: 'Grants +4% crit chance and +0.10x critical damage multiplier.',
+        apply: p => {
+          p.critChance = Math.min(0.90, (p.critChance || 0) + 0.04);
+          clampPlayerCritMult(p, 0.10);
+          showGameToast('🎯 +4% ' + T('CRIT!','КРИТ!'), '#facc15', 2.0);
         }
       },
       {
@@ -17983,26 +18059,26 @@ function triggerLevelUp(){
         cat: 'defense',
         max: 99,
         isBonus: true,
-        desc: 'Мгновенно исцеляет +50% от максимального HP.',
-        descEn: 'Instantly restores +50% of maximum health.',
+        desc: 'Мгновенно исцеляет +40% от максимального HP.',
+        descEn: 'Instantly restores +40% of maximum health.',
         apply: p => {
-          const heal = Math.round(p.maxHp * 0.5);
+          const heal = Math.round(p.maxHp * 0.40);
           p.hp = Math.min(p.maxHp, p.hp + heal);
           showGameToast('❤️ +' + heal + ' HP!', '#22c55e', 2.0);
         }
       },
       {
-        id: 'bonus_stim',
-        name: 'Адреналиновый укол',
-        nameEn: 'Adrenaline Shot',
-        cat: isMagicWep ? 'magic' : 'weapon',
+        id: 'bonus_gold',
+        name: 'Золотой сундук',
+        nameEn: 'Gold Treasure',
+        cat: 'defense',
         max: 99,
         isBonus: true,
-        desc: 'Увеличивает весь наносимый урон героя на +4%.',
-        descEn: 'Increases all hero damage by +4%.',
+        desc: 'Пополняет добычу на +150 золотых монет.',
+        descEn: 'Adds +150 Gold to your battle earnings.',
         apply: p => {
-          p.dmg *= 1.04;
-          showGameToast('⚡ +4% ' + T('DAMAGE!','УРОНА!'), '#38bdf8', 2.0);
+          G.coinsCollected = (G.coinsCollected || 0) + 150;
+          showGameToast('💰 +150 ' + T('GOLD!','ЗОЛОТА!'), '#facc15', 2.0);
         }
       }
     ];
@@ -19326,8 +19402,8 @@ function spawnCyberCerberusBoss(){
   prepareBossArena(g);
   const { bx, by } = computeBossSpawnCoords(p, g, 78);
 
-  // Плавная ступень входа в Бункер W10 (26 000 * 2.15 = 55 900 HP базы — не жирнее финала Гл.2 W40 при герое Lv.12)
-  const maxHp = scaledBossHp(g, 26000);
+  // Ступень входа в Бункер W10 под 4★ сет (14 800 * 13.5 = 199 800 HP)
+  const maxHp = scaledBossHp(g, 14800);
   const boss = {
     isBoss: true,
     bossId: 'cyber_cerberus',
@@ -19401,8 +19477,8 @@ function spawnBioButcherBoss(){
   prepareBossArena(g);
   const { bx, by } = computeBossSpawnCoords(p, g, 84);
 
-  // Плавная ступень Бункера W20 (44 000 * 2.15 = 94 600 HP базы — без инверсии с 1-й фазой Жнеца W30)
-  const maxHp = scaledBossHp(g, 44000);
+  // Ступень Бункера W20 под 4★ сет (28 000 * 8.8 = 246 400 HP)
+  const maxHp = scaledBossHp(g, 28000);
   const boss = {
     isBoss: true,
     bossId: 'bio_butcher',
@@ -19475,7 +19551,7 @@ function spawnChitinReaperBoss(){
   prepareBossArena(g);
   const { bx, by } = computeBossSpawnCoords(p, g, 86);
 
-  const maxHp = scaledBossHp(g, 44000);
+  const maxHp = scaledBossHp(g, 36000);
   const boss = {
     isBoss: true,
     bossId: 'chitin_reaper',
@@ -19489,7 +19565,7 @@ function spawnChitinReaperBoss(){
     spawnY: by,
     hp: maxHp,
     maxHp: maxHp,
-    p2MaxHp: scaledBossHp(g, 62000),
+    p2MaxHp: scaledBossHp(g, 50000),
     phase2Done: false,
     phase2Form: false,
     c: {
@@ -19553,7 +19629,7 @@ function spawnNeuroOvermindBoss(){
   prepareBossArena(g);
   const { bx, by } = computeBossSpawnCoords(p, g, 92);
 
-  const maxHp = scaledBossHp(g, 115000);
+  const maxHp = scaledBossHp(g, 124000);
   const boss = {
     isBoss: true,
     bossId: 'neuro_overmind',
@@ -19628,7 +19704,7 @@ function spawnPatientZeroBoss(){
   prepareBossArena(g);
   const { bx, by } = computeBossSpawnCoords(p, g, 90);
 
-  const maxHp = scaledBossHp(g, 145000);
+  const maxHp = scaledBossHp(g, 192000);
   const boss = {
     isBoss: true,
     bossId: 'patient_zero',
@@ -19767,10 +19843,7 @@ function triggerBunkerBioSlam(g, e, p, waveDmgMult){
   const pd = Math.hypot(p.x - e.x, p.y - e.y);
   if(pd <= slamR + (p.r || 12) * 0.35 && p.inv <= 0){
     damagePlayer(Math.max(1, Math.round(e.c.damage * 1.15)));
-    const pushA = Math.atan2(p.y - e.y, p.x - e.x);
-    p.x += Math.cos(pushA) * 24;
-    p.y += Math.sin(pushA) * 24;
-    if(g.bossArena && typeof keepInsideBossArena === 'function') keepInsideBossArena(p, g.bossArena);
+    p.slowT = Math.max(p.slowT || 0, 0.55);
   }
 }
 
@@ -19812,9 +19885,6 @@ function applyBunkerContactEffect(g, e, p){
       g.fx.push({ x: p.x, y: p.y, vx: (Math.random() - 0.5) * 110, vy: -20 - Math.random() * 45, col: k % 2 ? '#e0f2fe' : '#38bdf8', r: 2.3, l: 0.28 });
     }
     p.slowT = Math.max(p.slowT || 0, 0.65);
-    p.x += Math.cos(slashA) * 18;
-    p.y += Math.sin(slashA) * 18;
-    if(g.bossArena && typeof keepInsideBossArena === 'function') keepInsideBossArena(p, g.bossArena);
     Sfx.play('dash');
   } else if(e.c === en.bunker_bio_brute){
     e.slashAnimT = 0.28;
@@ -19861,7 +19931,7 @@ function updateBunkerSpecialBehavior(g, e, p, dx, dy, d, dt, waveDmgMult){
         const twin = (g.wave || 1) >= 15;
         const offs = twin ? [-0.11, 0.11] : [0];
         for(const off of offs){
-          pushBunkerProjectile(g, e, dAng + off, 'drone_bolt', { speed: 255, life: 1.05, dmg: Math.round(e.c.damage * (twin ? 0.82 : 1)), col: '#38bdf8', sparkCol: '#e0f2fe', hitR: 13 });
+          pushBunkerProjectile(g, e, dAng + off, 'drone_bolt', { speed: 315, life: 1.05, dmg: Math.round(e.c.damage * (twin ? 0.82 : 1)), col: '#38bdf8', sparkCol: '#e0f2fe', hitR: 13 });
         }
       }
     } else if(onScreen && d <= 205 && e.atkCd <= 0){
@@ -20146,12 +20216,14 @@ function handlePetDeathSynergies(e){
 
 function damagePet(g, pet, rawAmt, srcX, srcY, isProj){
   if(!pet || pet.dead || pet.invT > 0) return false;
-  const dmgScale = pet.role === 'tank' ? (isProj ? 0.38 : 0.50) : (isProj ? 0.52 : 0.66);
-  const dmg = Math.max(2, Math.round((rawAmt || 6) * dmgScale));
+  const chDmgMult = (g && g.lvlConfig && g.lvlConfig.multDmg) || 1;
+  const waveDmgScale = 1 + Math.max(0, ((g && g.wave) || 1) - 10) * 0.014;
+  const dmgScale = pet.role === 'tank' ? (isProj ? 0.65 : 0.78) : (isProj ? 0.78 : 0.92);
+  const dmg = Math.max(3, Math.round((rawAmt || 8) * chDmgMult * waveDmgScale * dmgScale));
   pet.hp = Math.max(0, (pet.hp || 0) - dmg);
-  pet.invT = isProj ? 0.30 : 0.45;
+  pet.invT = isProj ? 0.24 : 0.36;
   pet.fl = 0.14;
-  pet.regenDelay = 4.0;
+  pet.regenDelay = 5.0;
   if(g && g.fx && g.fx.length < 130){
     const rc = RAR[pet.rar] || RAR[1];
     g.fx.push({ x: pet.x, y: pet.y, vx: (Math.random() - .5) * 75, vy: -22 - Math.random() * 25, col: isProj ? '#38bdf8' : '#fca5a5', l: 0.24 });
@@ -20378,7 +20450,7 @@ function executePetAttack(g, pet, p, petAtkDmg, petCoolMult, petUp){
         }
       }
       if(pet.maxHp && pet.hp < pet.maxHp){
-        pet.hp = Math.min(pet.maxHp, pet.hp + Math.round(pet.maxHp * 0.16));
+        pet.hp = Math.min(pet.maxHp, pet.hp + Math.round(pet.maxHp * 0.07));
       }
       if(g.gems){
         for(const gm of g.gems){
@@ -20483,13 +20555,13 @@ function executePetAttack(g, pet, p, petAtkDmg, petCoolMult, petUp){
         kind: 'stoneShard', slow: 0.50, slowDuration: 1.4, color: '#94a3b8'
       });
     }
-    // Гаргулья активирует провокацию авангарда (3.2с) и подзаряжает щит/HP героя!
+    // Гаргулья активирует провокацию авангарда (3.2с) и подзаряжает щит (вне урона) или HP героя
     pet.tauntT = 3.2;
-    if(p.maxShield > 0 && p.shield < p.maxShield){
-      p.shield = Math.min(p.maxShield, (p.shield || 0) + Math.max(4, Math.round(p.maxShield * 0.08)));
+    if(p.maxShield > 0 && p.shield < p.maxShield && (p.shieldCooldown || 0) <= 0){
+      p.shield = Math.min(p.maxShield, (p.shield || 0) + Math.max(3, Math.round(p.maxShield * 0.04)));
       g.fx.push({ type: 'frostRing', x: p.x, y: p.y, r: 10, maxR: 38, l: 0.28, maxL: 0.28, col: '#38bdf8' });
     } else if(p.hp < p.maxHp){
-      healFromPet(p, Math.max(4, Math.round(p.maxHp * 0.03)));
+      healFromPet(p, Math.max(4, Math.round(p.maxHp * 0.025)));
     }
     pet.cd = 1.35 * petCoolMult;
   } else if(pet.type === 'ghoul' || pet.type === 'voidray'){
@@ -20521,7 +20593,7 @@ function executePetAttack(g, pet, p, petAtkDmg, petCoolMult, petUp){
       const healVal = Math.max(2, Math.round(p.maxHp * 0.03 * Math.min(hitCount, 3)));
       const healed = Math.round(healFromPet(p, healVal));
       if(pet.maxHp && pet.hp < pet.maxHp){
-        pet.hp = Math.min(pet.maxHp, pet.hp + Math.round(pet.maxHp * 0.18));
+        pet.hp = Math.min(pet.maxHp, pet.hp + Math.round(pet.maxHp * 0.08));
       }
       if(healed > 0 && opt('dmg')) g.fx.push({ type: 'dmg', x: p.x, y: p.y - 34, vx: 0, vy: -36, l: .6, txt: '+' + healed + ' HP 🩸', col: '#ef4444' });
       for(let k = 0; k < 5; k++) g.fx.push({ x: p.x + (Math.random() - .5) * 18, y: p.y + (Math.random() - .5) * 18, vx: (Math.random() - .5) * 40, vy: -28 - Math.random() * 22, col: '#ef4444', l: .38 });
@@ -20542,8 +20614,14 @@ function executePetAttack(g, pet, p, petAtkDmg, petCoolMult, petUp){
     const rootAng = setPetAttackMotion(pet, 'rootStomp', 0.45, hitTargets[0].e.x, hitTargets[0].e.y, 0, 0);
     Sfx.play('pet_root');
     pet.tauntT = 2.8;
-    // Древень призывает Рощу Исцеления вокруг героя (лечит героя и питомца, отталкивает ближайших мобов)
-    g.fx.push({ type: 'sanctuaryGrove', x: p.x, y: p.y, r: 95, l: 3.6, maxL: 3.6, tick: 0.65 });
+    // Древень призывает/переносит Рощу Исцеления (макс. 1 активная зона на карте)
+    const activeGrove = g.fx.find(fx => fx.type === 'sanctuaryGrove');
+    if(activeGrove){
+      activeGrove.x = p.x; activeGrove.y = p.y; activeGrove.r = 95;
+      activeGrove.l = 3.6; activeGrove.maxL = 3.6; activeGrove.tick = 0.65;
+    } else {
+      g.fx.push({ type: 'sanctuaryGrove', x: p.x, y: p.y, r: 95, l: 3.6, maxL: 3.6, tick: 0.65 });
+    }
     g.fx.push({ type: 'petAbilityCast', x: pet.x, y: pet.y, ang: rootAng, tx: hitTargets[0].e.x, ty: hitTargets[0].e.y, theme: 'roots', seed: Math.random() * 1000, l: 0.45, maxL: 0.45 });
     const dps = Math.max(12, Math.round(petAtkDmg * 1.25));
     const dmgPerTick = Math.max(8, Math.round(dps * 0.22));
@@ -20561,13 +20639,13 @@ function executePetAttack(g, pet, p, petAtkDmg, petCoolMult, petUp){
       hurt(pri, petAtkDmg * 0.75 * focusSlams);
       g.fx.push({ type: 'groundQuake', x: pri.x, y: pri.y, r: 85, col: '#22c55e', l: 0.42, maxL: 0.42 });
     }
-    const healVal = Math.max(4, Math.min(28, p.maxHp * 0.05));
+    const healVal = Math.max(4, Math.min(24, p.maxHp * 0.04));
     const healed = Math.round(healFromPet(p, healVal));
     if(pet.maxHp && pet.hp < pet.maxHp){
-      pet.hp = Math.min(pet.maxHp, pet.hp + Math.round(pet.maxHp * 0.14));
+      pet.hp = Math.min(pet.maxHp, pet.hp + Math.round(pet.maxHp * 0.06));
     }
-    if(p.maxShield > 0 && p.shield < p.maxShield){
-      p.shield = Math.min(p.maxShield, (p.shield || 0) + Math.max(4, Math.round(p.maxShield * 0.08)));
+    if(p.maxShield > 0 && p.shield < p.maxShield && (p.shieldCooldown || 0) <= 0){
+      p.shield = Math.min(p.maxShield, (p.shield || 0) + Math.max(3, Math.round(p.maxShield * 0.03)));
     }
     if(p.poisonT > 0) p.poisonT = Math.max(0, p.poisonT - 1.2);
     if(p.slowT > 0) p.slowT = Math.max(0, p.slowT - 1.2);
@@ -20640,6 +20718,7 @@ function update(dt){
   if(g.volleyExplosive&&g.volleyExplosive.size>200)g.volleyExplosive.clear();
   if(p.regen>0&&p.hp<p.maxHp)p.hp=Math.min(p.maxHp,p.hp+p.regen*dt);
   if(p.reactiveCd>0)p.reactiveCd=Math.max(0,p.reactiveCd-dt);
+  if(p._soulDrainCd>0)p._soulDrainCd=Math.max(0,p._soulDrainCd-dt);
   if(p.mirrorCd>0)p.mirrorCd=Math.max(0,p.mirrorCd-dt);
   if(p.phoenixCd>0)p.phoenixCd=Math.max(0,p.phoenixCd-dt);
   if((p.aegisLevel||0)>0 && !p.aegisReady){
@@ -20654,26 +20733,32 @@ function update(dt){
   if(pulseLv > 0){
     p.nanitePulseCd = (p.nanitePulseCd ?? 0) - dt;
     if(p.nanitePulseCd <= 0){
-      p.nanitePulseCd = Math.max(5.5, 10.0 - pulseLv * 0.85);
+      p.nanitePulseCd = Math.max(7.5, 11.5 - pulseLv * 0.80);
       const healAdd = 10 + pulseLv * 6;
       const actualHeal = Math.min(Math.max(0, p.maxHp - p.hp), healAdd);
       if(actualHeal > 0) p.hp += actualHeal;
       if(p.maxShield > 0 && p.shield < p.maxShield){
-        p.shield = Math.min(p.maxShield, p.shield + p.maxShield * (0.08 + pulseLv * 0.03));
+        const shPct = (0.04 + pulseLv * 0.015) * ((p.shieldCooldown || 0) > 0 ? 0.5 : 1);
+        p.shield = Math.min(p.maxShield, p.shield + p.maxShield * shPct);
       }
       if(p.rejuvAura > 0 && g.enemies){
         for(const en of g.enemies){
           if(isEnemyUntargetable(en) || isBossOrMini(en)) continue;
           const ed = Math.hypot(en.x - p.x, en.y - p.y);
-          if(ed < 95 && ed > 1){
+          if(ed < 110 && ed > 1){
             const pa = Math.atan2(en.y - p.y, en.x - p.x);
-            en.x += Math.cos(pa) * 38;
-            en.y += Math.sin(pa) * 38;
+            const kbSpd = 320 + (1 - ed / 110) * 180;
+            en.kbVx = (en.kbVx || 0) * 0.25 + Math.cos(pa) * kbSpd;
+            en.kbVy = (en.kbVy || 0) * 0.25 + Math.sin(pa) * kbSpd;
           }
         }
       }
       if(g.fx){
-        g.fx.push({ type: 'frostRing', x: p.x, y: p.y, r: 10, maxR: p.rejuvAura > 0 ? 88 : 54, l: 0.38, maxL: 0.38, col: '#4ade80' });
+        if(p.rejuvAura > 0){
+          g.fx.push({ type: 'kineticWave', x: p.x, y: p.y, r: 16, maxR: 112, l: 0.34, maxL: 0.34, col: '#4ade80' });
+        } else {
+          g.fx.push({ type: 'frostRing', x: p.x, y: p.y, r: 10, maxR: 54, l: 0.38, maxL: 0.38, col: '#4ade80' });
+        }
         if(actualHeal >= 1){
           g.fx.push({ type: 'dmg', x: p.x, y: p.y - 34, vx: 0, vy: -36, l: 0.7, col: '#4ade80', txt: '+' + Math.round(actualHeal) + ' HP' });
         }
@@ -20887,6 +20972,16 @@ function update(dt){
         const vangAng = flank + slot * 0.18 + (Math.random() - 0.5) * 0.08;
         const pt = getOffscreenSpawnPoint(vangAng, (vi % 2) * 32);
         spawn(null, vangAng, undefined, pt);
+      }
+      // Охранный периметр Бункера на W5: элитная застава-проверка на 4★ сет (+ реальный шанс 4★/5★ дропа мини-боссов!)
+      if(curLvlId === 3 && g.wave === 5){
+        const pt1 = getOffscreenSpawnPoint(frontA, 18);
+        const pt2 = getOffscreenSpawnPoint(frontA + 2.09, 18);
+        const pt3 = getOffscreenSpawnPoint(frontA + 4.19, 18);
+        spawnEliteEnemy(CONFIG.enemies.bunker_servo_hound, pt1.x, pt1.y, 'swift');
+        spawnEliteEnemy(CONFIG.enemies.bunker_saw_bot, pt2.x, pt2.y, 'swift');
+        spawnEliteEnemy(CONFIG.enemies.bunker_riot_enforcer, pt3.x, pt3.y, 'berserk');
+        showGameToast('🛡️ ' + T('BUNKER SECURITY PATROL DETECTED!', 'ОХРАННЫЙ ПАТРУЛЬ БУНКЕРА!'), '#f97316', 2.8);
       }
     }
 
@@ -24673,21 +24768,21 @@ function update(dt){
         triggerBossEnrage(e, '+WHIRLWIND / STEEL CAGE SAWS', '+ВИХРЬ МЯСОРУБКИ / СТАЛЬНОЙ КАПКАН', '#dc2626', { ico: '🪓' });
       }
 
-      e.hookCd = (e.hookCd !== undefined ? e.hookCd : 4.0) - dt;
-      e.cleaverCd = (e.cleaverCd !== undefined ? e.cleaverCd : 2.5) - dt;
-      e.toxicGasCd = (e.toxicGasCd !== undefined ? e.toxicGasCd : 5.0) - dt;
-      e.spinCd = (e.spinCd !== undefined ? e.spinCd : 6.5) - dt;
-      e.sawScatterCd = (e.sawScatterCd !== undefined ? e.sawScatterCd : 7.5) - dt;
-      e.rushCd = (e.rushCd !== undefined ? e.rushCd : 4.8) - dt;
-      e.bioVatCd = (e.bioVatCd !== undefined ? e.bioVatCd : 5.4) - dt;
-      e.cageCd = (e.cageCd !== undefined ? e.cageCd : 3.5) - dt;
+      e.hookCd = (e.hookCd !== undefined ? e.hookCd : 2.6) - dt;
+      e.cleaverCd = (e.cleaverCd !== undefined ? e.cleaverCd : 1.8) - dt;
+      e.toxicGasCd = (e.toxicGasCd !== undefined ? e.toxicGasCd : 3.8) - dt;
+      e.spinCd = (e.spinCd !== undefined ? e.spinCd : 4.0) - dt;
+      e.sawScatterCd = (e.sawScatterCd !== undefined ? e.sawScatterCd : 4.5) - dt;
+      e.rushCd = (e.rushCd !== undefined ? e.rushCd : 3.0) - dt;
+      e.bioVatCd = (e.bioVatCd !== undefined ? e.bioVatCd : 3.6) - dt;
+      e.cageCd = (e.cageCd !== undefined ? e.cageCd : 2.2) - dt;
 
       // НОВАЯ СПОСОБНОСТЬ: «ПРОЛИВ БИО-БАКОВ» (Corrosive Bio-Vat Barrage)
       if(e.action === 'idle' && e.bioVatCd <= 0){
         e.action = 'bio_vat_prep';
-        e.actionT = 0.62;
-        e.actionMaxT = 0.62;
-        e.bioVatCd = e.enraged ? 5.6 : 7.8;
+        e.actionT = 0.58;
+        e.actionMaxT = 0.58;
+        e.bioVatCd = e.enraged ? 4.0 : 5.5;
         Sfx.play('boss_roar');
         continue;
       }
@@ -24695,10 +24790,11 @@ function update(dt){
         e.actionT -= dt;
         if(e.actionT <= 0){
           e.action = 'bio_vat_spill';
-          e.actionT = 0.35;
-          e.actionMaxT = 0.35;
+          e.actionT = 0.32;
+          e.actionMaxT = 0.32;
           Sfx.play('explosion');
-          g.shake = Math.max(g.shake || 0, 0.55);
+          g.shake = Math.max(g.shake || 0, 0.58);
+          g.fx.push({ type: 'groundQuake', x: e.x, y: e.y, r: 112, col: '#84cc16', l: 0.38, maxL: 0.38 });
           const vats = e.enraged ? 5 : 4;
           for(let k = 0; k < vats; k++){
             const va = (k / vats) * 6.283 + Math.random() * 0.4;
@@ -24706,8 +24802,8 @@ function update(dt){
             keepInsideBossArena(vp, g.bossArena, 58);
             g.bossShockwaves.push({
               x: vp.x, y: vp.y, vx: 0, vy: 0,
-              l: 0.98 + k * 0.12, maxL: 0.98 + k * 0.12,
-              rad: 60, hitR: 60, dmg: e.enraged ? 36 : 28,
+              l: 0.96 + k * 0.12, maxL: 0.96 + k * 0.12,
+              rad: 60, hitR: 60, dmg: e.enraged ? 38 : 30,
               type: 'mutagen_bomb', col: '#dc2626'
             });
           }
@@ -24727,7 +24823,7 @@ function update(dt){
         e.actionMaxT = 0.90;
         e.cageTargetX = p.x;
         e.cageTargetY = p.y;
-        e.cageCd = 16.0;
+        e.cageCd = 11.0;
         Sfx.play('anvil');
         g.shake = Math.max(g.shake, 0.65);
         showGameToast('⛓️ ' + T('EXECUTION CAGE: CONVERGING RAZOR SAWS!', 'СТАЛЬНОЙ КАПКАН: СХОДЯЩИЕСЯ ДИСКОВЫЕ ПИЛЫ!'), '#dc2626', 3.8);
@@ -24752,13 +24848,13 @@ function update(dt){
             const sx = acx + Math.cos(ang) * (arad - 25);
             const sy = acy + Math.sin(ang) * (arad - 25);
             const targetAng = Math.atan2(ty - sy, tx - sx);
-            const sSpd = 350;
+            const sSpd = 355;
             g.bossShockwaves.push({
               x: sx, y: sy,
               vx: Math.cos(targetAng) * sSpd,
               vy: Math.sin(targetAng) * sSpd,
               l: 4.5, maxL: 4.5,
-              dmg: 28, bounces: 0,
+              dmg: 32, bounces: 0,
               type: 'execution_saw',
               col: '#ef4444'
             });
@@ -24772,32 +24868,40 @@ function update(dt){
       // 3. Атака: Казнящий разруб тесаком (Cleaver Slam & Ground Fissure) — приоритетно наказывает ближний бой!
       if(e.action === 'idle' && d < 125 && e.cleaverCd <= 0){
         e.action = 'cleaver_prep';
-        e.actionT = 0.52;
-        e.cleaverCd = e.enraged ? 2.4 : 3.4;
+        e.actionT = 0.50;
+        e.actionMaxT = 0.50;
+        e.cleaverCd = e.enraged ? 2.0 : 2.8;
         continue;
       }
       if(e.action === 'cleaver_prep'){
         e.actionT -= dt;
         if(e.actionT <= 0){
           e.action = 'cleaver_strike';
-          e.actionT = 0.35;
-          g.shake = Math.max(g.shake, 0.7);
+          e.actionT = 0.34;
+          g.shake = Math.max(g.shake, 0.72);
           Sfx.play('anvil');
+          const fAng = Math.atan2(p.y - e.y, p.x - e.x);
+          const impactX = e.x + Math.cos(fAng) * 44, impactY = e.y + Math.sin(fAng) * 44;
+          g.fx.push({ type: 'groundQuake', x: impactX, y: impactY, r: 122, col: '#dc2626', l: 0.42, maxL: 0.42 });
+          g.fx.push({ type: 'clawSlash', x: impactX, y: impactY, ang: fAng, col: '#ef4444', thick: 5.0, r: 98, l: 0.28, maxL: 0.28 });
+          for(let k = 0; k < 10; k++){
+            const sa = Math.random() * 6.283, spd = 60 + Math.random() * 115;
+            g.fx.push({ x: impactX, y: impactY, vx: Math.cos(sa) * spd, vy: Math.sin(sa) * spd - 20, col: k % 2 === 0 ? '#fef08a' : '#dc2626', r: 2.6, l: 0.34 });
+          }
           if(d <= 135 && p.inv <= 0){
-            damagePlayer(44);
+            damagePlayer(46);
             p.x += (dx / d) * 42;
             p.y += (dy / d) * 42;
             keepInsideBossArena(p, g.bossArena, (p.r || 16) + 6);
           }
-          const fAng = Math.atan2(p.y - e.y, p.x - e.x);
-          const fSpd = 370;
+          const fSpd = 385;
           g.bossShockwaves.push({
             x: e.x + (e.facing > 0 ? 30 : -30),
             y: e.y + 15,
             vx: Math.cos(fAng) * fSpd,
             vy: Math.sin(fAng) * fSpd,
             l: 0.65, maxL: 0.65,
-            dmg: 32,
+            dmg: 34,
             type: 'fissure',
             col: '#dc2626'
           });
@@ -24807,7 +24911,7 @@ function update(dt){
               y: e.y + 15,
               vx: 0, vy: 0,
               l: 5.0, maxL: 5.0,
-              dmg: 10,
+              dmg: 12,
               type: 'puddle',
               col: '#991b1b'
             });
@@ -24824,9 +24928,9 @@ function update(dt){
       // НОВАЯ СПОСОБНОСТЬ: «БЕШЕНЫЙ РЫВОК С БЕНЗОПИЛОЙ» (Chainsaw Rush)
       if(e.action === 'idle' && e.rushCd <= 0 && d > 95){
         e.action = 'rush_prep';
-        e.actionT = 0.62;
-        e.actionMaxT = 0.62;
-        e.rushCd = e.enraged ? 5.2 : 7.4;
+        e.actionT = 0.60;
+        e.actionMaxT = 0.60;
+        e.rushCd = e.enraged ? 3.5 : 5.0;
         e.rushAng = Math.atan2(dy, dx);
         continue;
       }
@@ -24835,33 +24939,43 @@ function update(dt){
         if(e.actionT > 0.28){
           e.rushAng = Math.atan2(p.y - e.y, p.x - e.x);
         }
-        if(Math.random() < 0.4 && g.fx.length < 130){
+        if(Math.random() < 0.45 && g.fx.length < 150){
           g.fx.push({
             x: e.x + (e.facing > 0 ? 30 : -30) + (Math.random() - 0.5) * 16,
             y: e.y + 10 + (Math.random() - 0.5) * 16,
             vx: (Math.random() - 0.5) * 80,
             vy: -20 - Math.random() * 30,
             col: '#fef08a',
-            r: 2, l: 0.25
+            r: 2.4, l: 0.28
           });
         }
         if(e.actionT <= 0){
           e.action = 'rush_dash';
           e.actionT = 0.52;
           Sfx.play('anvil');
-          g.shake = Math.max(g.shake, 0.4);
+          g.shake = Math.max(g.shake, 0.45);
         }
         continue;
       }
       if(e.action === 'rush_dash'){
         e.actionT -= dt;
-        const rSpd = 410;
+        const rSpd = 420;
         e.x += Math.cos(e.rushAng) * rSpd * dt;
         e.y += Math.sin(e.rushAng) * rSpd * dt;
         e.facing = Math.cos(e.rushAng) >= 0 ? 1 : -1;
         keepInsideBossArena(e, g.bossArena, (e.c?.r || 48) + 10);
+        if(Math.random() < 0.65 && g.fx.length < 180){
+          g.fx.push({
+            x: e.x - Math.cos(e.rushAng) * 20 + (Math.random() - 0.5) * 18,
+            y: e.y - Math.sin(e.rushAng) * 20 + (Math.random() - 0.5) * 14,
+            vx: -Math.cos(e.rushAng) * 90 + (Math.random() - 0.5) * 60,
+            vy: -Math.sin(e.rushAng) * 90 - 20,
+            col: Math.random() < 0.5 ? '#f97316' : '#fef08a',
+            r: 2.6, l: 0.30
+          });
+        }
         if(d <= BUTCHER_RUSH_HIT_R && p.inv <= 0){
-          damagePlayer(38);
+          damagePlayer(40);
           p.x += Math.cos(e.rushAng) * 32;
           p.y += Math.sin(e.rushAng) * 32;
           keepInsideBossArena(p, g.bossArena, (p.r || 16) + 6);
@@ -24872,8 +24986,8 @@ function update(dt){
           // В Фазе 2 сразу после рывка с бензопилой — комбо-разруб тесаком!
           if(e.enraged && Math.hypot(p.x - e.x, p.y - e.y) < 195){
             e.action = 'cleaver_prep';
-            e.actionT = 0.52;
-            e.actionMaxT = 0.52;
+            e.actionT = 0.50;
+            e.actionMaxT = 0.50;
             Sfx.play('anvil');
           } else {
             e.action = 'idle';
@@ -24883,11 +24997,11 @@ function update(dt){
       }
 
       // 1. Атака: Вихрь мясорубки (Whirlwind Cleaver Spin с кратким телеграфом)
-      if(e.action === 'idle' && d < 155 && e.spinCd <= 0){
+      if(e.action === 'idle' && d < 165 && e.spinCd <= 0){
         e.action = 'spin_prep';
         e.actionT = 0.40;
         e.actionMaxT = 0.40;
-        e.spinCd = e.enraged ? 5.2 : 7.5;
+        e.spinCd = e.enraged ? 3.6 : 5.2;
         Sfx.play('anvil');
         continue;
       }
@@ -24902,39 +25016,40 @@ function update(dt){
       }
       if(e.action === 'spin_cleaver'){
         e.actionT -= dt;
-        const spinSpd = (e.enraged ? 108 : 96) * g.lvlConfig.multSpeed;
+        const spinSpd = (e.enraged ? 114 : 100) * g.lvlConfig.multSpeed;
         e.x += (dx / d) * spinSpd * dt;
         e.y += (dy / d) * spinSpd * dt;
         e.facing = dx >= 0 ? 1 : -1;
         keepInsideBossArena(e, g.bossArena, (e.c?.r || 48) + 10);
-        if(Math.random() < 0.45 && g.fx.length < 130){
+        if(Math.random() < 0.55 && g.fx.length < 150){
           const sa = Math.random() * 6.283;
           g.fx.push({
-            x: e.x + Math.cos(sa) * 35,
-            y: e.y + Math.sin(sa) * 35,
-            vx: Math.cos(sa) * 80,
-            vy: Math.sin(sa) * 80,
-            col: Math.random() > 0.4 ? '#dc2626' : '#991b1b',
-            r: 2.2, l: 0.35
+            x: e.x + Math.cos(sa) * 38,
+            y: e.y + Math.sin(sa) * 38,
+            vx: Math.cos(sa) * 95,
+            vy: Math.sin(sa) * 95,
+            col: Math.random() > 0.35 ? '#ef4444' : '#fef08a',
+            r: 2.5, l: 0.35
           });
         }
         if(d <= BUTCHER_SPIN_RADIUS && p.inv <= 0){
-          damagePlayer(28);
-          p.slowT = 0.5;
-          g.shake = Math.max(g.shake, 0.35);
+          damagePlayer(32);
+          p.slowT = 0.45;
+          g.shake = Math.max(g.shake, 0.38);
         }
         if(e.actionT <= 0) e.action = 'idle';
         continue;
       }
 
       // 2. Атака: Пневматический гарпун «Потрошитель» (Chain Meat Hook)
-      if(e.action === 'idle' && e.hookCd <= 0 && d > 110 && d < 390){
+      if(e.action === 'idle' && e.hookCd <= 0 && d > 105 && d < 400){
         e.action = 'hook_prep';
-        e.actionT = 0.55;
+        e.actionT = 0.52;
+        e.actionMaxT = 0.52;
         e.hookTargetX = p.x;
         e.hookTargetY = p.y;
         e.hookAng = Math.atan2(dy, dx);
-        e.hookCd = e.enraged ? 4.0 : 5.8;
+        e.hookCd = e.enraged ? 2.8 : 4.0;
         continue;
       }
       if(e.action === 'hook_prep'){
@@ -24950,10 +25065,10 @@ function update(dt){
           const hookAng = e.hookAng !== undefined ? e.hookAng : Math.atan2(e.hookTargetY - e.y, e.hookTargetX - e.x);
           g.bossShockwaves.push({
             x: e.x, y: e.y - 6,
-            vx: Math.cos(hookAng) * 430,
-            vy: Math.sin(hookAng) * 430,
+            vx: Math.cos(hookAng) * 440,
+            vy: Math.sin(hookAng) * 440,
             l: 0.76, maxL: 0.76,
-            dmg: 26,
+            dmg: 30,
             type: 'butcher_hook',
             col: '#dc2626'
           });
@@ -24966,11 +25081,11 @@ function update(dt){
         continue;
       }
 
-      // 4. Бросок рикошетящих циркулярных пил в ярости
-      if(e.enraged && e.action === 'idle' && e.sawScatterCd <= 0){
+      // 4. Бросок рикошетящих циркулярных пил (в ярости — 3 пилы веером, и чаще!)
+      if(e.action === 'idle' && e.sawScatterCd <= 0){
         e.action = 'saw_scatter';
-        e.actionT = 0.45;
-        e.sawScatterCd = 7.0;
+        e.actionT = 0.42;
+        e.sawScatterCd = e.enraged ? 4.4 : 6.4;
         continue;
       }
       if(e.action === 'saw_scatter'){
@@ -24979,15 +25094,16 @@ function update(dt){
           e.action = 'idle';
           Sfx.play('anvil');
           const baseA = Math.atan2(dy, dx);
-          for(const off of [-0.4, 0.4]){
+          const offsets = e.enraged ? [-0.42, 0, 0.42] : [-0.36, 0.36];
+          for(const off of offsets){
             const sAng = baseA + off;
-            const sSpd = 335;
+            const sSpd = 345;
             g.bossShockwaves.push({
               x: e.x, y: e.y - 10,
               vx: Math.cos(sAng) * sSpd,
               vy: Math.sin(sAng) * sSpd,
               l: 4.5, maxL: 4.5,
-              dmg: 28,
+              dmg: 30,
               bounces: 0,
               type: 'bouncing_saw',
               col: '#e2e8f0'
@@ -24999,7 +25115,7 @@ function update(dt){
 
       // 5. Выброс ядовитого пара дезинфектора
       if(e.action === 'idle' && e.toxicGasCd <= 0){
-        e.toxicGasCd = e.enraged ? 4.2 : 6.5;
+        e.toxicGasCd = e.enraged ? 3.2 : 4.8;
         let curPuddles = countShockwavesByType(g, 'puddle');
         for(let k = 0; k < 6 && curPuddles < 14; k++){
           const ga = Math.random() * 6.283;
@@ -25273,19 +25389,24 @@ function update(dt){
       // 1. Атака: Орбитальный луч смерти «Око Судного Дня» (Psionic Death Beam)
       if(e.action === 'idle' && e.beamCd <= 0){
         e.action = 'beam_prep';
-        e.actionT = 0.75;
-        e.beamAngle = Math.atan2(dy, dx);
+        e.actionT = 0.92;
+        e.actionMaxT = 0.92;
+        e.beamAngle = Math.atan2(p.y - (e.y - 12), p.x - e.x);
         e.beamCd = e.enraged ? 5.5 : 8.0;
         continue;
       }
       if(e.action === 'beam_prep'){
         e.actionT -= dt;
-        e.beamAngle = Math.atan2(p.y - (e.y - 12), p.x - e.x);
+        // Фиксируем угол луча за последние 0.36с до залпа — даём игроку честное окно уворота!
+        if(e.actionT > 0.36){
+          e.beamAngle = Math.atan2(p.y - (e.y - 12), p.x - e.x);
+        }
         if(e.actionT <= 0){
           e.action = 'beam_fire';
-          e.actionT = 1.6;
+          e.actionT = 1.55;
+          e.actionMaxT = 1.55;
           Sfx.play('dash');
-          g.shake = Math.max(g.shake, 0.4);
+          g.shake = Math.max(g.shake, 0.42);
         }
         continue;
       }
@@ -25295,7 +25416,7 @@ function update(dt){
         let diffA = targetAng - e.beamAngle;
         while(diffA > Math.PI) diffA -= Math.PI * 2;
         while(diffA < -Math.PI) diffA += Math.PI * 2;
-        e.beamAngle += Math.max(-0.85 * dt, Math.min(0.85 * dt, diffA));
+        e.beamAngle += Math.max(-0.42 * dt, Math.min(0.42 * dt, diffA));
 
         const beamLen = 420;
         const bx1 = e.x, by1 = e.y - 12;
@@ -25307,9 +25428,18 @@ function update(dt){
         const nearX = bx1 + proj * lDx, nearY = by1 + proj * lDy;
         const distToBeam = Math.hypot(p.x - nearX, p.y - nearY);
 
+        if(g.fx.length < 180 && Math.random() < 0.45){
+          const frac = 0.25 + Math.random() * 0.72;
+          g.fx.push({
+            x: bx1 + lDx * frac + (Math.random() - 0.5) * 14,
+            y: by1 + lDy * frac + (Math.random() - 0.5) * 14,
+            vx: (Math.random() - 0.5) * 65, vy: (Math.random() - 0.5) * 65,
+            col: Math.random() < 0.5 ? '#e879f9' : '#fef08a', r: 2.5, l: 0.22
+          });
+        }
+
         if(distToBeam < p.r + 16 && p.inv <= 0){
-          damagePlayer(34);
-          p.slowT = 0.5;
+          damagePlayer(32);
           g.shake = Math.max(g.shake, 0.35);
         }
 
@@ -25481,13 +25611,13 @@ function update(dt){
       e.twinStingCd = (e.twinStingCd !== undefined ? e.twinStingCd : 3.4) - dt;
       e.scissorCd = (e.scissorCd !== undefined ? e.scissorCd : 4.2) - dt;
 
-      // НОВАЯ СПОСОБНОСТЬ: «НОЖНИЦЫ ХИТИНА» (X-Cross Scissor Slash — 4 перекрёстных луча клинков!)
+      // НОВАЯ СПОСОБНОСТЬ: «НОЖНИЦЫ ХИТИНА» (X-Cross Scissor Slash — в Фазе 2 6 перекрёстных лучей!)
       if(e.action === 'idle' && e.scissorCd <= 0){
         e.action = 'scissor_cross_prep';
-        e.actionT = e.phase2Form ? 0.58 : 0.68;
+        e.actionT = e.phase2Form ? 0.54 : 0.66;
         e.actionMaxT = e.actionT;
         e.scissorAng = Math.atan2(dy, dx);
-        e.scissorCd = e.phase2Form ? 4.4 : 6.2;
+        e.scissorCd = e.phase2Form ? 2.6 : 5.4;
         Sfx.play('anvil');
         continue;
       }
@@ -25495,26 +25625,29 @@ function update(dt){
         e.actionT -= dt;
         if(e.actionT <= 0){
           e.action = 'scissor_cross_strike';
-          e.actionT = 0.40;
-          e.actionMaxT = 0.40;
+          e.actionT = 0.36;
+          e.actionMaxT = 0.36;
           Sfx.play('dash');
-          g.shake = Math.max(g.shake || 0, 0.58);
+          g.shake = Math.max(g.shake || 0, 0.62);
           const baseA = e.scissorAng || 0;
-          const dirs = [baseA - 0.55, baseA + 0.55, baseA + Math.PI - 0.55, baseA + Math.PI + 0.55];
+          const dirs = e.phase2Form
+            ? [baseA - 0.55, baseA, baseA + 0.55, baseA + Math.PI - 0.55, baseA + Math.PI, baseA + Math.PI + 0.55]
+            : [baseA - 0.55, baseA + 0.55, baseA + Math.PI - 0.55, baseA + Math.PI + 0.55];
           const sCol = e.phase2Form ? '#f97316' : '#22c55e';
-          g.fx.push({ type: 'clawSlash', x: e.x + Math.cos(baseA) * 48, y: e.y + Math.sin(baseA) * 48, ang: baseA, col: sCol, thick: 4.5, r: 96, l: 0.28, maxL: 0.28 });
+          g.fx.push({ type: 'clawSlash', x: e.x + Math.cos(baseA) * 48, y: e.y + Math.sin(baseA) * 48, ang: baseA, col: sCol, thick: 4.8, r: 102, l: 0.30, maxL: 0.30 });
+          g.fx.push({ type: 'groundQuake', x: e.x, y: e.y, r: 118, col: sCol, l: 0.38, maxL: 0.38 });
           for(const sa of dirs){
             for(let w = 0; w < 2; w++){
-              const spd = 300 + w * 95;
+              const spd = 305 + w * 95;
               g.bossShockwaves.push({
                 x: e.x + Math.cos(sa) * 28, y: e.y + Math.sin(sa) * 28,
                 vx: Math.cos(sa) * spd, vy: Math.sin(sa) * spd,
-                angle: sa, l: 1.45, maxL: 1.45, dmg: e.phase2Form ? 26 : 22,
+                angle: sa, l: 1.45, maxL: 1.45, dmg: e.phase2Form ? 28 : 22,
                 type: 'chitin_spine', col: sCol
               });
             }
           }
-          if(d < 126 && p.inv <= 0) damagePlayer(e.phase2Form ? 42 : 34);
+          if(d < 126 && p.inv <= 0) damagePlayer(e.phase2Form ? 44 : 34);
         }
         continue;
       }
@@ -25524,11 +25657,11 @@ function update(dt){
         continue;
       }
 
-      // ОСОБАЯ АТАКА ФАЗЫ 2: «ДВОЙНОЕ ЖАЛО СКОРПИОНА» (Twin-Tail Dual Sting Volley)
+      // ОСОБАЯ АТАКА ФАЗЫ 2: «ДВОЙНОЕ ЖАЛО СКОРПИОНА» (Twin-Tail Dual Sting Volley — частый плотный веер)
       if(e.phase2Form && e.action === 'idle' && e.twinStingCd <= 0){
         e.action = 'twin_sting_windup';
-        e.actionT = 0.42;
-        e.twinStingCd = 3.2;
+        e.actionT = 0.38;
+        e.twinStingCd = 1.9;
         Sfx.play('shoot');
         continue;
       }
@@ -25536,24 +25669,24 @@ function update(dt){
         e.actionT -= dt;
         if(e.actionT <= 0){
           e.action = 'acid_spit';
-          e.actionT = 0.48;
+          e.actionT = 0.42;
           Sfx.play('dash');
           const aimA = Math.atan2(dy, dx);
-          // Две перекрёстные веерные очереди с левого и правого хвоста!
+          // Две перекрёстные веерные очереди по 5 игл с левого и правого хвоста!
           for(const sideOff of [-22, 22]){
             const sx = e.x + Math.cos(aimA + Math.PI / 2) * sideOff;
             const sy = e.y - 18 + Math.sin(aimA + Math.PI / 2) * sideOff;
             const fanSign = sideOff < 0 ? -1 : 1;
-            for(let j = 0; j < 4; j++){
-              const a = aimA + fanSign * (0.28 - j * 0.14);
-              const spd = 285 + j * 15;
+            for(let j = 0; j < 5; j++){
+              const a = aimA + fanSign * (0.34 - j * 0.14);
+              const spd = 290 + j * 16;
               g.bossShockwaves.push({
                 x: sx, y: sy,
                 vx: Math.cos(a) * spd,
                 vy: Math.sin(a) * spd,
                 angle: a,
                 l: 1.55, maxL: 1.55,
-                dmg: 22,
+                dmg: 24,
                 type: 'chitin_spine',
                 col: '#f97316'
               });
@@ -25566,8 +25699,8 @@ function update(dt){
       // УНИКАЛЬНЫЙ УЛЬТИМЕЙТ В ЯРОСТИ: «РОЖДЕНИЕ УЛЬЯ» (Brood Infestation)
       if(e.enraged && e.action === 'idle' && e.broodCd <= 0){
         e.action = 'brood_prep';
-        e.actionT = 0.65;
-        e.broodCd = 18.0;
+        e.actionT = 0.62;
+        e.broodCd = e.phase2Form ? 11.5 : 15.0;
         Sfx.play('anvil');
         g.shake = Math.max(g.shake, 0.65);
         continue;
@@ -25576,7 +25709,7 @@ function update(dt){
         e.actionT -= dt;
         if(e.actionT <= 0){
           e.action = 'brood_burrow';
-          e.actionT = 1.25;
+          e.actionT = 1.15;
           e.invulnerable = true;
           e.burrowTargetX = (g.bossArena?.cx ?? p.x);
           e.burrowTargetY = (g.bossArena?.cy ?? p.y);
@@ -25586,19 +25719,22 @@ function update(dt){
           const acy = arena.cy !== undefined ? arena.cy : (arena.y + arena.size / 2);
           const arad = arena.rad !== undefined ? arena.rad : (arena.size / 2);
           const angles = [0.78, 2.35, 3.92, 5.49];
+          const bCol = e.phase2Form ? '#f97316' : '#22c55e';
           for(const a of angles){
             const fx = acx + Math.cos(a) * (arad * 0.6);
             const fy = acy + Math.sin(a) * (arad * 0.6);
-            for(let k = 0; k < 4; k++){
-              const sa = (k / 4) * 6.283;
+            const spCount = e.phase2Form ? 6 : 4;
+            for(let k = 0; k < spCount; k++){
+              const sa = (k / spCount) * 6.283;
               g.bossShockwaves.push({
                 x: fx, y: fy,
-                vx: Math.cos(sa) * 240,
-                vy: Math.sin(sa) * 240,
+                vx: Math.cos(sa) * 255,
+                vy: Math.sin(sa) * 255,
+                angle: sa,
                 l: 1.5, maxL: 1.5,
-                dmg: 22,
+                dmg: 24,
                 type: 'chitin_spine',
-                col: '#22c55e'
+                col: bCol
               });
             }
           }
@@ -25613,21 +25749,23 @@ function update(dt){
         e.y += (ty - e.y) * Math.min(1, 3.5 * dt);
         if(e.actionT <= 0){
           e.action = 'brood_erupt';
-          e.actionT = 0.65;
+          e.actionT = 0.60;
           e.invulnerable = false;
           e.x = tx;
           e.y = ty;
           Sfx.play('anvil');
           g.shake = Math.max(g.shake, 0.9);
-          // Гигантская расширяющаяся кислотная волна
+          const novaCol = e.phase2Form ? '#f97316' : '#22c55e';
+          g.fx.push({ type: 'groundQuake', x: e.x, y: e.y, r: 148, col: novaCol, l: 0.48, maxL: 0.48 });
+          // Гигантская расширяющаяся кислотная/плазменная волна
           g.bossShockwaves.push({
             x: e.x, y: e.y,
             vx: 0, vy: 0,
             rad: 25,
             l: 1.4, maxL: 1.4,
-            dmg: 34,
+            dmg: 36,
             type: 'chitin_toxic_nova',
-            col: '#22c55e'
+            col: novaCol
           });
           let curPuddles = countShockwavesByType(g, 'puddle');
           for(let k = 0; k < 8 && curPuddles < 14; k++){
@@ -25637,7 +25775,7 @@ function update(dt){
               y: e.y + Math.sin(pa) * pd,
               vx: 0, vy: 0,
               l: 4.5, maxL: 4.5,
-              dmg: 10,
+              dmg: 12,
               type: 'puddle',
               col: '#22c55e'
             });
@@ -25653,18 +25791,20 @@ function update(dt){
       }
 
       // 2. Атака: Жатва серпами-жвалами вблизи (усиленный Anti-Melee)
-      if(e.action === 'idle' && d < 112 && e.slashCd <= 0){
+      if(e.action === 'idle' && d < 115 && e.slashCd <= 0){
         e.action = 'slash_windup';
-        e.actionT = 0.40;
-        e.slashCd = e.enraged ? 2.0 : 3.0;
+        e.actionT = 0.38;
+        e.slashCd = e.phase2Form ? 1.5 : (e.enraged ? 2.0 : 2.8);
         continue;
       }
       if(e.action === 'slash_windup'){
         e.actionT -= dt;
         if(e.actionT <= 0){
           e.action = 'slash_strike';
-          e.actionT = 0.35;
+          e.actionT = 0.34;
           Sfx.play('dash');
+          const baseS = Math.atan2(dy, dx);
+          g.fx.push({ type: 'clawSlash', x: e.x + Math.cos(baseS) * 44, y: e.y + Math.sin(baseS) * 44, ang: baseS, col: e.phase2Form ? '#f97316' : '#22c55e', thick: 4.5, r: 92, l: 0.28, maxL: 0.28 });
           if(d < 120 && p.inv <= 0){
             damagePlayer(42);
             p.x += (dx / d) * 44;
@@ -25672,18 +25812,18 @@ function update(dt){
             keepInsideBossArena(p, g.bossArena, (p.r || 16) + 6);
             g.shake = Math.max(g.shake, 0.5);
           }
-          const baseS = Math.atan2(dy, dx);
           for(let sw = -1; sw <= 1; sw++){
             const wa = baseS + sw * 0.28;
             g.bossShockwaves.push({
               x: e.x + Math.cos(wa) * 20,
               y: e.y + Math.sin(wa) * 20,
-              vx: Math.cos(wa) * 265,
-              vy: Math.sin(wa) * 265,
-              l: 1.2, maxL: 1.2,
-              dmg: 20,
-              type: 'slime_glob',
-              col: '#22c55e'
+              vx: Math.cos(wa) * 285,
+              vy: Math.sin(wa) * 285,
+              angle: wa,
+              l: 1.25, maxL: 1.25,
+              dmg: 22,
+              type: e.phase2Form ? 'chitin_spine' : 'slime_glob',
+              col: e.phase2Form ? '#f97316' : '#22c55e'
             });
           }
         }
@@ -25692,13 +25832,13 @@ function update(dt){
       if(e.action === 'slash_strike'){
         e.actionT -= dt;
         g.shake = Math.max(g.shake, 0.4);
-        if(Math.random() < 0.45 && g.fx && g.fx.length < 130){
+        if(Math.random() < 0.45 && g.fx && g.fx.length < 150){
           g.fx.push({
             x: e.x + (Math.random() - 0.5) * 40,
             y: e.y + (Math.random() - 0.5) * 30,
             vx: (Math.random() - 0.5) * 60,
             vy: -20 - Math.random() * 30,
-            col: '#22c55e',
+            col: e.phase2Form ? '#f97316' : '#22c55e',
             r: 2.6, l: 0.35
           });
         }
@@ -25706,13 +25846,14 @@ function update(dt){
         continue;
       }
 
-      // НОВАЯ СПОСОБНОСТЬ: «КИСЛОТНЫЕ ГЕЙЗЕРЫ» (Acid Geysers)
+      // НОВАЯ СПОСОБНОСТЬ: «КИСЛОТНЫЕ ГЕЙЗЕРЫ» (Acid Geysers — чаще и плотнее в Фазе 2!)
       if(e.action === 'idle' && e.geyserCd <= 0){
         e.action = 'geyser_cast';
-        e.actionT = 0.50;
-        e.geyserCd = e.enraged ? 4.8 : 7.0;
+        e.actionT = 0.45;
+        e.geyserCd = e.phase2Form ? 2.5 : (e.enraged ? 4.2 : 6.2);
         Sfx.play('dash');
-        for(let gIdx = 0; gIdx < 5; gIdx++){
+        const gCount = e.phase2Form ? 6 : 5;
+        for(let gIdx = 0; gIdx < gCount; gIdx++){
           const gAng = Math.random() * 6.283;
           const gDist = (gIdx * 32) + Math.random() * 25;
           const gp = { x: p.x + Math.cos(gAng) * gDist, y: p.y + Math.sin(gAng) * gDist };
@@ -25722,7 +25863,7 @@ function update(dt){
             y: gp.y,
             vx: 0, vy: 0,
             l: 0.80 + gIdx * 0.12, maxL: 0.80 + gIdx * 0.12,
-            dmg: 30,
+            dmg: e.phase2Form ? 34 : 30,
             type: 'acid_geyser',
             col: '#22c55e'
           });
@@ -25738,8 +25879,8 @@ function update(dt){
       // 1. Атака: Закапывание под землю и прорыв под игроком (Burrow & Eruption)
       if(e.action === 'idle' && e.burrowCd <= 0 && d > 100){
         e.action = 'burrow_dig';
-        e.actionT = 0.55;
-        e.burrowCd = e.enraged ? 8.5 : 10.5;
+        e.actionT = 0.50;
+        e.burrowCd = e.phase2Form ? 4.8 : (e.enraged ? 7.2 : 9.5);
         e.burrowTargetX = p.x;
         e.burrowTargetY = p.y;
         Sfx.play('hit');
@@ -25749,7 +25890,7 @@ function update(dt){
         e.actionT -= dt;
         if(e.actionT <= 0){
           e.action = 'burrow_travel';
-          e.actionT = 0.75;
+          e.actionT = 0.72;
           e.invulnerable = true;
         }
         continue;
@@ -25764,31 +25905,43 @@ function update(dt){
         e.burrowTargetY = bt.y;
         const tx = e.burrowTargetX, ty = e.burrowTargetY;
         const bdx = tx - e.x, bdy = ty - e.y, bd = Math.hypot(bdx, bdy) || 1;
-        const bSpd = 285;
+        const bSpd = e.phase2Form ? 315 : 285;
         e.x += (bdx / bd) * Math.min(bd, bSpd * dt);
         e.y += (bdy / bd) * Math.min(bd, bSpd * dt);
         if(Math.abs(bdx) > 1) e.facing = bdx >= 0 ? 1 : -1;
 
-        if(Math.random() < 0.45 && g.fx && g.fx.length < 130){
+        if(Math.random() < 0.45 && g.fx && g.fx.length < 150){
           g.fx.push({
             x: e.x + (Math.random() - 0.5) * 16,
             y: e.y + 10 + (Math.random() - 0.5) * 10,
             vx: (Math.random() - 0.5) * 40,
             vy: -15 - Math.random() * 25,
-            col: '#15803d',
-            r: 2.2, l: 0.35
+            col: e.phase2Form ? '#f97316' : '#15803d',
+            r: 2.4, l: 0.35
           });
         }
         if(e.actionT <= 0){
           e.action = 'burrow_erupt';
-          e.actionT = 0.55;
+          e.actionT = 0.52;
           e.invulnerable = false;
           Sfx.play('anvil');
-          g.shake = Math.max(g.shake, 0.7);
+          g.shake = Math.max(g.shake, 0.72);
+          g.fx.push({ type: 'groundQuake', x: e.x, y: e.y, r: 120, col: e.phase2Form ? '#f97316' : '#22c55e', l: 0.42, maxL: 0.42 });
           const erDist = Math.hypot(p.x - e.x, p.y - e.y);
           if(erDist < 105 && p.inv <= 0){
-            damagePlayer(38);
-            p.slowT = 1.5;
+            damagePlayer(e.phase2Form ? 42 : 38);
+            p.slowT = 1.4;
+          }
+          if(e.phase2Form){
+            for(let k = 0; k < 8; k++){
+              const sa = (k / 8) * 6.283;
+              g.bossShockwaves.push({
+                x: e.x + Math.cos(sa) * 24, y: e.y + Math.sin(sa) * 24,
+                vx: Math.cos(sa) * 275, vy: Math.sin(sa) * 275,
+                angle: sa, l: 1.45, maxL: 1.45, dmg: 24,
+                type: 'chitin_spine', col: '#f97316'
+              });
+            }
           }
           let curPuddles = countShockwavesByType(g, 'puddle');
           for(let k = 0; k < 8 && curPuddles < 14; k++){
@@ -25814,25 +25967,26 @@ function update(dt){
         continue;
       }
 
-      // 3. Атака: Залп кислотными иглами из хвоста
+      // 3. Атака: Залп кислотными/плазменными иглами из хвоста
       if(e.action === 'idle' && e.acidCd <= 0){
         e.action = 'acid_spit';
-        e.actionT = 0.45;
-        e.acidCd = e.enraged ? 3.8 : 5.5;
+        e.actionT = 0.42;
+        e.acidCd = e.phase2Form ? 2.4 : (e.enraged ? 3.4 : 4.8);
         Sfx.play('shoot');
-        const needleCount = e.enraged ? 5 : 3;
+        const needleCount = e.phase2Form ? 7 : (e.enraged ? 5 : 3);
         for(let k = 0; k < needleCount; k++){
           const baseA = Math.atan2(dy, dx);
-          const nAng = baseA + (k - (needleCount - 1) / 2) * 0.25;
-          const nSpd = 260 + Math.random() * 30;
+          const nAng = baseA + (k - (needleCount - 1) / 2) * (e.phase2Form ? 0.19 : 0.25);
+          const nSpd = (e.phase2Form ? 295 : 265) + Math.random() * 30;
           g.bossShockwaves.push({
             x: e.x, y: e.y - 12,
             vx: Math.cos(nAng) * nSpd,
             vy: Math.sin(nAng) * nSpd,
+            angle: nAng,
             l: 1.6, maxL: 1.6,
-            dmg: 20,
-            type: 'slime_glob',
-            col: '#84cc16'
+            dmg: e.phase2Form ? 24 : 20,
+            type: e.phase2Form ? 'chitin_spine' : 'slime_glob',
+            col: e.phase2Form ? '#f97316' : '#84cc16'
           });
         }
         continue;
@@ -25906,9 +26060,9 @@ function update(dt){
       // НОВАЯ СПОСОБНОСТЬ ФИНАЛЬНОГО БОССА: «БАГРОВЫЙ ПРЫЖОК КАЗНИ» (Crimson Execution Leap + Cross Scythe Shockwaves)
       if(e.action === 'idle' && e.crimsonLeapCd <= 0 && d > 110){
         e.action = 'crimson_leap_prep';
-        e.actionT = e.phase3 ? 0.58 : 0.72;
+        e.actionT = e.phase3 ? 0.56 : 0.70;
         e.actionMaxT = e.actionT;
-        e.crimsonLeapCd = e.phase3 ? 5.2 : (e.enraged ? 6.5 : 8.5);
+        e.crimsonLeapCd = e.phase3 ? 3.8 : (e.enraged ? 5.0 : 6.8);
         const lt = { x: p.x, y: p.y };
         keepInsideBossArena(lt, g.bossArena, 64);
         e.leapTargetX = lt.x;
@@ -25940,18 +26094,19 @@ function update(dt){
           e.actionT = 0.36;
           e.actionMaxT = 0.36;
           Sfx.play('explosion');
-          g.shake = Math.max(g.shake || 0, 0.82);
-          g.fx.push({ type: 'blast', x: e.x, y: e.y, r: 120, l: 0.40, maxL: 0.40, col: '#dc2626' });
+          g.shake = Math.max(g.shake || 0, 0.85);
+          g.fx.push({ type: 'blast', x: e.x, y: e.y, r: 120, l: 0.42, maxL: 0.42, col: '#dc2626' });
+          g.fx.push({ type: 'groundQuake', x: e.x, y: e.y, r: 132, col: '#dc2626', l: 0.46, maxL: 0.46 });
           if(Math.hypot(p.x - e.x, p.y - e.y) <= 120 && p.inv <= 0){
-            damagePlayer(e.phase3 ? 42 : 34);
+            damagePlayer(e.phase3 ? 46 : 38);
           }
           const crossN = e.phase3 ? 8 : 4;
           for(let k = 0; k < crossN; k++){
             const ca = (k / crossN) * 6.283 + 0.39;
             g.bossShockwaves.push({
               x: e.x + Math.cos(ca) * 32, y: e.y + Math.sin(ca) * 32,
-              vx: Math.cos(ca) * 330, vy: Math.sin(ca) * 330,
-              angle: ca, l: 1.05, maxL: 1.05, dmg: 24,
+              vx: Math.cos(ca) * 345, vy: Math.sin(ca) * 345,
+              angle: ca, l: 1.05, maxL: 1.05, dmg: 28,
               type: 'abomination', col: '#ef4444'
             });
           }
@@ -25964,12 +26119,12 @@ function update(dt){
         e.action = 'blood_eclipse_prep';
         e.actionT = 1.25;
         e.actionMaxT = 1.25;
-        e.eclipseCd = 13.5;
+        e.eclipseCd = 9.5;
         Sfx.play('boss_roar');
         g.shake = Math.max(g.shake, 0.72);
         const arena = g.bossArena;
         const baseA = Math.atan2(dy, dx);
-        // 6 крупных чётко телеграфируемых зон взрыва (1 под игроком + 5 кольцом с безопасными проходами)
+        // 6 крупных чётко телеграфируемых зон взрыва (1 под игроком + 5 кольцом с каскадной детонацией)
         for(let z = 0; z < 6; z++){
           let zx, zy;
           if(z === 0){
@@ -25984,11 +26139,12 @@ function update(dt){
             zx = Math.max(arena.x + 76, Math.min(arena.x + arena.size - 76, zx));
             zy = Math.max(arena.y + 76, Math.min(arena.y + arena.size - 76, zy));
           }
+          const zDelay = 1.15 + z * 0.09;
           g.bossShockwaves.push({
             x: zx, y: zy, vx: 0, vy: 0,
-            l: 1.25, maxL: 1.25,
+            l: zDelay, maxL: zDelay,
             rad: 76, hitR: 76,
-            dmg: 32,
+            dmg: 50,
             type: 'blood_eclipse_zone',
             col: '#dc2626'
           });
@@ -26002,15 +26158,16 @@ function update(dt){
           e.action = 'blood_eclipse_burst';
           e.actionT = 0.55;
           Sfx.play('explosion');
-          g.shake = Math.max(g.shake, 0.8);
-          for(let k = 0; k < 10; k++){
-            const sa = (k / 10) * 6.283 + 0.15;
+          g.shake = Math.max(g.shake, 0.85);
+          g.fx.push({ type: 'groundQuake', x: e.x, y: e.y, r: 145, col: '#dc2626', l: 0.45, maxL: 0.45 });
+          for(let k = 0; k < 12; k++){
+            const sa = (k / 12) * 6.283 + 0.15;
             g.bossShockwaves.push({
               x: e.x, y: e.y,
-              vx: Math.cos(sa) * 285,
-              vy: Math.sin(sa) * 285,
+              vx: Math.cos(sa) * 295,
+              vy: Math.sin(sa) * 295,
               l: 1.9, maxL: 1.9,
-              dmg: 20,
+              dmg: 28,
               type: 'blood_eclipse_orb',
               col: '#ef4444'
             });
@@ -26030,7 +26187,7 @@ function update(dt){
         e.actionT = 1.15;
         e.actionMaxT = 1.15;
         e.apocalypseRot = 0;
-        e.apocalypseCd = 16.5;
+        e.apocalypseCd = 12.0;
         Sfx.play('anvil');
         g.shake = Math.max(g.shake, 0.75);
         showGameToast('☠️ ' + T('APOCALYPSE OF CONTAGION: INFERNAL RIFT!', 'АПОКАЛИПСИС СКВЕРНЫ: ИНФЕРНАЛЬНЫЙ РАЗЛОМ!'), '#ef4444', 4.2);
@@ -26044,15 +26201,16 @@ function update(dt){
           e.actionT = 2.2;
           e.apocalypseRot = 0;
           Sfx.play('dash');
+          g.fx.push({ type: 'groundQuake', x: e.x, y: e.y, r: 140, col: '#ef4444', l: 0.45, maxL: 0.45 });
           // Радиальный выброс 12 плазменных сфер
           for(let k = 0; k < 12; k++){
             const sa = (k / 12) * 6.283;
             g.bossShockwaves.push({
               x: e.x, y: e.y,
-              vx: Math.cos(sa) * 260,
-              vy: Math.sin(sa) * 260,
+              vx: Math.cos(sa) * 270,
+              vy: Math.sin(sa) * 270,
               l: 1.8, maxL: 1.8,
-              dmg: 20,
+              dmg: 26,
               type: 'apocalypse_orb',
               col: '#ef4444'
             });
@@ -26077,8 +26235,8 @@ function update(dt){
           const nearX = bx1 + proj * lDx, nearY = by1 + proj * lDy;
           const distToBeam = Math.hypot(p.x - nearX, p.y - nearY);
           if(distToBeam < p.r + 14 && p.inv <= 0){
-            damagePlayer(24);
-            p.slowT = 0.5;
+            damagePlayer(32);
+            p.slowT = 0.4;
             g.shake = Math.max(g.shake, 0.35);
           }
         }
@@ -26090,10 +26248,10 @@ function update(dt){
       if(e.action === 'idle' && e.boomerangCd <= 0 && d > 110){
         e.action = 'boomerang_throw';
         e.actionT = 0.50;
-        e.boomerangCd = e.phase3 ? 4.4 : (e.enraged ? 5.2 : 7.5);
+        e.boomerangCd = e.phase3 ? 3.4 : (e.enraged ? 4.2 : 6.0);
         Sfx.play('dash');
         const bAng = Math.atan2(dy, dx);
-        const bSpd = e.phase3 ? 385 : 360;
+        const bSpd = e.phase3 ? 395 : 365;
         const fanOffsets = e.phase3 ? [-0.42, 0, 0.42] : [0];
         for(const off of fanOffsets){
           const a = bAng + off;
@@ -26104,7 +26262,7 @@ function update(dt){
             vy: Math.sin(a) * bSpd,
             originX: e.x, originY: e.y,
             l: 2.35, maxL: 2.35,
-            dmg: 24,
+            dmg: 30,
             flightT: 0,
             type: 'bone_boomerang',
             col: '#ef4444'
@@ -26122,7 +26280,7 @@ function update(dt){
       if(e.action === 'idle' && e.spikeCd <= 0){
         e.action = 'spike_stamp';
         e.actionT = 0.55;
-        e.spikeCd = e.phase3 ? 4.8 : (e.enraged ? 5.8 : 8.5);
+        e.spikeCd = e.phase3 ? 3.6 : (e.enraged ? 4.5 : 6.5);
         Sfx.play('anvil');
         g.shake = Math.max(g.shake, 0.5);
         const sAng = Math.atan2(dy, dx);
@@ -26141,7 +26299,7 @@ function update(dt){
               vx: 0, vy: 0,
               l: delay, maxL: delay,
               rad: 45, hitR: 45,
-              dmg: 28,
+              dmg: 36,
               type: 'abyssal_spike_eruption',
               col: '#ef4444'
             });
@@ -26160,7 +26318,7 @@ function update(dt){
         e.action = 'scythe_windup';
         e.actionT = 0.68;
         e.actionMaxT = 0.68;
-        e.frenzyCd = e.phase3 ? 2.8 : (e.enraged ? 3.4 : 4.8);
+        e.frenzyCd = e.phase3 ? 2.2 : (e.enraged ? 2.8 : 4.0);
         continue;
       }
       if(e.action === 'scythe_windup'){
@@ -26169,24 +26327,25 @@ function update(dt){
           e.action = 'scythe_strike';
           e.actionT = 0.45;
           Sfx.play('dash');
-          g.shake = Math.max(g.shake, 0.6);
+          g.shake = Math.max(g.shake, 0.65);
           if(d <= 140 && p.inv <= 0){
-            damagePlayer(36);
+            damagePlayer(44);
             p.x += Math.cos(Math.atan2(dy, dx)) * 30;
             p.y += Math.sin(Math.atan2(dy, dx)) * 30;
             keepInsideBossArena(p, g.bossArena, (p.r || 16) + 6);
           }
           const sAng = Math.atan2(dy, dx);
-          g.fx.push({ type: 'clawSlash', x: e.x + Math.cos(sAng) * 58, y: e.y + Math.sin(sAng) * 58, ang: sAng, col: '#ef4444', thick: 5.0, r: 105, l: 0.30, maxL: 0.30 });
+          g.fx.push({ type: 'clawSlash', x: e.x + Math.cos(sAng) * 58, y: e.y + Math.sin(sAng) * 58, ang: sAng, col: '#ef4444', thick: 5.4, r: 108, l: 0.32, maxL: 0.32 });
+          g.fx.push({ type: 'groundQuake', x: e.x, y: e.y, r: 118, col: '#dc2626', l: 0.36, maxL: 0.36 });
           const slashAngles = e.phase3 ? [sAng - 0.35, sAng, sAng + 0.35] : [sAng];
           for(const sa of slashAngles){
             g.bossShockwaves.push({
               x: e.x + Math.cos(sa) * 45,
               y: e.y + Math.sin(sa) * 45,
-              vx: Math.cos(sa) * 320,
-              vy: Math.sin(sa) * 320,
+              vx: Math.cos(sa) * 335,
+              vy: Math.sin(sa) * 335,
               l: 0.85, maxL: 0.85,
-              dmg: 22,
+              dmg: 28,
               type: 'abomination',
               col: '#ef4444'
             });
@@ -26205,7 +26364,7 @@ function update(dt){
         e.action = 'laser_charge';
         e.actionT = 0.90;
         e.actionMaxT = 0.90;
-        e.laserCd = e.phase3 ? 5.2 : (e.enraged ? 6.2 : 8.5);
+        e.laserCd = e.phase3 ? 4.0 : (e.enraged ? 4.8 : 6.8);
         e.laserAng = Math.atan2(dy, dx);
         e.laserSweepDir = (Math.random() < 0.5 ? 1 : -1);
         Sfx.play('shoot');
@@ -26220,10 +26379,10 @@ function update(dt){
         }
         if(e.actionT <= 0){
           e.action = 'laser_fire';
-          e.actionT = e.phase3 ? 1.35 : 0.90;
+          e.actionT = e.phase3 ? 1.35 : 0.95;
           e.actionMaxT = e.actionT;
           Sfx.play('dash');
-          g.shake = Math.max(g.shake, 0.55);
+          g.shake = Math.max(g.shake, 0.58);
         }
         continue;
       }
@@ -26241,8 +26400,17 @@ function update(dt){
         const u = Math.max(0, Math.min(1, ((p.x - e.x) * ldx + (p.y - e.y) * ldy) / lDistSq));
         const nearX = e.x + u * ldx, nearY = e.y + u * ldy;
         const hitDist = Math.hypot(p.x - nearX, p.y - nearY);
+        if(g.fx.length < 180 && Math.random() < 0.50){
+          const frac = 0.20 + Math.random() * 0.78;
+          g.fx.push({
+            x: e.x + ldx * frac + (Math.random() - 0.5) * 14,
+            y: e.y + ldy * frac + (Math.random() - 0.5) * 14,
+            vx: (Math.random() - 0.5) * 70, vy: (Math.random() - 0.5) * 70,
+            col: Math.random() < 0.5 ? '#ef4444' : '#fef08a', r: 2.8, l: 0.24
+          });
+        }
         if(hitDist < 30 && p.inv <= 0){
-          damagePlayer(14);
+          damagePlayer(36);
         }
         if(e.actionT <= 0) e.action = 'idle';
         continue;
@@ -26358,7 +26526,7 @@ function update(dt){
             const angles = (g.wave || 1) >= 18 ? [shotAng - 0.13, shotAng + 0.13] : [shotAng];
             const dPer = angles.length > 1 ? Math.round((e.c.damage || 13) * 0.85) : (e.c.damage || 13);
             for(const a of angles){
-              pushBunkerProjectile(g, e, a, 'spitter_glob', { speed: 210, life: 1.55, dmg: dPer, col: '#c084fc', sparkCol: '#84cc16', hitR: 15, sparks: 4 });
+              pushBunkerProjectile(g, e, a, 'spitter_glob', { speed: 280, life: 1.55, dmg: dPer, col: '#c084fc', sparkCol: '#84cc16', hitR: 15, sparks: 4 });
             }
           } else if(isHazmat){
             const angles = (g.wave || 1) >= 24 ? [shotAng - 0.16, shotAng, shotAng + 0.16] : [shotAng - 0.12, shotAng + 0.12];
@@ -27101,19 +27269,32 @@ function update(dt){
         }
       }
 
-      // psi_needle (Нейро-Сверхразум: Самонаводящиеся пси-иглы)
+      // psi_needle (Нейро-Сверхразум: Самонаводящиеся пси-ракеты с ярким следом)
       if(sw.type === 'psi_needle'){
         const nAng = Math.atan2(p.y - sw.y, p.x - sw.x);
         const curAng = Math.atan2(sw.vy, sw.vx);
         let diffA = nAng - curAng;
         while(diffA > Math.PI) diffA -= Math.PI * 2;
         while(diffA < -Math.PI) diffA += Math.PI * 2;
-        const turn = Math.max(-1.9 * dt, Math.min(1.9 * dt, diffA));
+        const turn = Math.max(-1.85 * dt, Math.min(1.85 * dt, diffA));
         const newAng = curAng + turn;
         const spd = Math.hypot(sw.vx, sw.vy);
         sw.vx = Math.cos(newAng) * spd;
         sw.vy = Math.sin(newAng) * spd;
         sw.angle = newAng;
+        if(g.fx.length < 220 && Math.random() < 0.72){
+          const tailX = sw.x - Math.cos(newAng) * 14;
+          const tailY = sw.y - Math.sin(newAng) * 14;
+          g.fx.push({
+            x: tailX + (Math.random() - 0.5) * 4,
+            y: tailY + (Math.random() - 0.5) * 4,
+            vx: -Math.cos(newAng) * 35 + (Math.random() - 0.5) * 26,
+            vy: -Math.sin(newAng) * 35 + (Math.random() - 0.5) * 26,
+            col: Math.random() < 0.45 ? '#f43f5e' : (Math.random() < 0.5 ? '#e879f9' : '#fef08a'),
+            r: 2.6 + Math.random() * 1.4,
+            l: 0.28
+          });
+        }
       }
 
       // brain_psi (Мозгохват: Мягко корректируемая пси-волна)
@@ -27464,39 +27645,59 @@ function update(dt){
           }
         } else if(sw.type === 'acid_geyser'){
           Sfx.play('dash');
-          g.shake = Math.max(g.shake, 0.45);
+          g.shake = Math.max(g.shake, 0.48);
           const gDist = Math.hypot(p.x - sw.x, p.y - sw.y);
           if(gDist < 64 && p.inv <= 0){
             damagePlayer(sw.dmg || 30);
             p.slowT = 1.6; p.poisonT = 2.6; p.poisonDps = 5.0;
           }
+          g.fx.push({ type: 'groundQuake', x: sw.x, y: sw.y, r: 72, col: '#22c55e', l: 0.36, maxL: 0.36 });
+          g.fx.push({ type: 'blast', x: sw.x, y: sw.y, r: 64, l: 0.32, maxL: 0.32, col: '#84cc16' });
           if(countShockwavesByType(g, 'puddle') < 14){
             g.bossShockwaves.push({ x: sw.x, y: sw.y, vx: 0, vy: 0, l: 4.5, maxL: 4.5, dmg: 10, type: 'puddle', col: '#22c55e' });
           }
-          for(let k = 0; k < 12; k++){
-            g.fx.push({ x: sw.x, y: sw.y, vx: (Math.random() - 0.5) * 80, vy: -30 - Math.random() * 40, col: '#22c55e', r: 2.8, l: 0.4 });
+          for(let k = 0; k < 14; k++){
+            g.fx.push({ x: sw.x, y: sw.y, vx: (Math.random() - 0.5) * 110, vy: -35 - Math.random() * 55, col: k % 3 === 0 ? '#bef264' : '#22c55e', r: 3.0, l: 0.42 });
           }
         } else if(sw.type === 'abyssal_spike_eruption'){
           Sfx.play('hit');
-          g.shake = Math.max(g.shake, 0.5);
+          g.shake = Math.max(g.shake, 0.55);
+          const spR = sw.rad || 45;
           const spDist = Math.hypot(p.x - sw.x, p.y - sw.y);
-          if(spDist < (sw.rad || 45) && p.inv <= 0){
-            damagePlayer(sw.dmg || 28);
+          if(spDist < spR && p.inv <= 0){
+            damagePlayer(sw.dmg || 36);
           }
-          g.fx.push({ type: 'blast', x: sw.x, y: sw.y, r: sw.rad || 45, l: 0.34, maxL: 0.34, col: '#ef4444' });
-          for(let k = 0; k < 6; k++){
-            g.fx.push({ x: sw.x, y: sw.y, vx: (Math.random() - 0.5) * 60, vy: -20 - Math.random() * 30, col: '#ef4444', r: 2.2, l: 0.3 });
+          g.fx.push({ type: 'crimsonPillar', x: sw.x, y: sw.y, r: spR * 0.85, l: 0.36, maxL: 0.36 });
+          g.fx.push({ type: 'groundQuake', x: sw.x, y: sw.y, r: spR * 1.15, col: '#ef4444', l: 0.34, maxL: 0.34 });
+          g.fx.push({ type: 'blast', x: sw.x, y: sw.y, r: spR, l: 0.34, maxL: 0.34, col: '#ef4444' });
+          for(let k = 0; k < 10; k++){
+            const ka = Math.random() * 6.283, kspd = 45 + Math.random() * 90;
+            g.fx.push({ x: sw.x, y: sw.y, vx: Math.cos(ka) * kspd, vy: Math.sin(ka) * kspd - 24, col: k % 3 === 0 ? '#fef08a' : '#ef4444', r: 2.6, l: 0.36 });
           }
         } else if(sw.type === 'blood_eclipse_zone'){
           Sfx.play('explosion');
-          g.shake = Math.max(g.shake, 0.65);
+          g.shake = Math.max(g.shake, 0.75);
           const beR = sw.rad || 76;
           if(Math.hypot(p.x - sw.x, p.y - sw.y) < beR && p.inv <= 0){
-            damagePlayer(sw.dmg || 32);
+            damagePlayer(sw.dmg || 50);
             p.slowT = Math.max(p.slowT || 0, 1.0);
+            p.poisonT = Math.max(p.poisonT || 0, 2.5);
+            p.poisonDps = Math.max(p.poisonDps || 0, 6.0);
           }
+          g.fx.push({ type: 'crimsonPillar', x: sw.x, y: sw.y, r: beR, l: 0.58, maxL: 0.58 });
+          g.fx.push({ type: 'groundQuake', x: sw.x, y: sw.y, r: beR * 1.15, col: '#dc2626', l: 0.48, maxL: 0.48 });
           g.fx.push({ type: 'blast', x: sw.x, y: sw.y, r: beR, l: 0.42, maxL: 0.42, col: '#dc2626' });
-          g.fx.push({ type: 'frostRing', x: sw.x, y: sw.y, r: 16, maxR: beR, l: 0.38, maxL: 0.38, col: '#f87171' });
+          if(g.bossCraters && g.bossCraters.length < 24){
+            g.bossCraters.push({ x: sw.x, y: sw.y, r: beR * 0.58, l: 8.5, maxL: 8.5 });
+          }
+          if(countShockwavesByType(g, 'puddle') < 14){
+            g.bossShockwaves.push({ x: sw.x, y: sw.y, vx: 0, vy: 0, l: 3.5, maxL: 3.5, dmg: 14, type: 'puddle', col: '#991b1b' });
+          }
+          for(let k = 0; k < 14; k++){
+            const ka = (k / 14) * 6.283 + (Math.random() - 0.5) * 0.3;
+            const kspd = 65 + Math.random() * 145;
+            g.fx.push({ x: sw.x, y: sw.y, vx: Math.cos(ka) * kspd, vy: Math.sin(ka) * kspd - 25, col: k % 3 === 0 ? '#fef08a' : '#dc2626', r: 3.0, l: 0.45 });
+          }
         } else if(sw.type === 'mutagen_bomb'){
           Sfx.play('explosion');
           g.shake = Math.max(g.shake, 0.42);
@@ -28076,7 +28277,7 @@ function update(dt){
           if(s.aoeTriggers <= 2){
             const radius = s.aoe * (s.aoeTriggers > 1 ? 0.78 : 1);
             const aoeDmgMult = s.special === 'supernova'
-              ? ((s.aoeTriggers === 1 ? 0.54 : 0.34) + (s.astralBlast || 0) * 0.05)
+              ? ((s.aoeTriggers === 1 ? 0.44 : 0.26) + (s.astralBlast || 0) * 0.04)
               : (0.44 + (s.novaFusion || 0) * 0.06);
             pushBlastFx(s.x,s.y,radius,.3,s.color||'#38bdf8');
             for(const other of g.enemies){
@@ -28810,8 +29011,8 @@ function update(dt){
           const ed = Math.hypot(en.x - pet.x, en.y - pet.y);
           if(ed < 85 && ed > 1){
             const pa = Math.atan2(en.y - pet.y, en.x - pet.x);
-            en.x += Math.cos(pa) * 42;
-            en.y += Math.sin(pa) * 42;
+            en.kbVx = (en.kbVx || 0) * 0.25 + Math.cos(pa) * 340;
+            en.kbVy = (en.kbVy || 0) * 0.25 + Math.sin(pa) * 340;
           }
         }
       }
@@ -28821,7 +29022,7 @@ function update(dt){
       if(pet.tauntT > 0) pet.tauntT = Math.max(0, pet.tauntT - dt);
       if(pet.regenDelay > 0) pet.regenDelay = Math.max(0, pet.regenDelay - dt);
       else if(pet.maxHp && pet.hp < pet.maxHp){
-        pet.hp = Math.min(pet.maxHp, pet.hp + pet.maxHp * 0.045 * dt);
+        pet.hp = Math.min(pet.maxHp, pet.hp + pet.maxHp * 0.022 * dt);
       }
       pet.floatA+=dt*3.8;
       const isFlying=!!pet.flying;
@@ -29326,9 +29527,6 @@ function update(dt){
               g.fx.push({type:'lifeStream',x:f.target.x,y:f.target.y,l:0.45,maxL:0.45,col:'#4ade80'});
               const siphonHp = Math.min(3,p.maxHp * 0.003);
               healFromPet(p,siphonHp);
-              if(p.maxShield > 0 && p.shield > 0 && p.shield < p.maxShield){
-                p.shield = Math.min(p.maxShield, p.shield + Math.max(1, Math.round(p.maxShield * 0.03)));
-              }
             }
           }
         }
@@ -29340,10 +29538,10 @@ function update(dt){
       if(f.tick <= 0){
         f.tick = 0.65;
         if(Math.hypot(p.x - f.x, p.y - f.y) <= (f.r || 95)){
-          healFromPet(p, Math.max(2, Math.round(p.maxHp * 0.016)));
+          healFromPet(p, Math.max(2, Math.round(p.maxHp * 0.014)));
         }
         if(g.pet && !g.pet.dead && g.pet.maxHp && Math.hypot(g.pet.x - f.x, g.pet.y - f.y) <= (f.r || 95)){
-          g.pet.hp = Math.min(g.pet.maxHp, g.pet.hp + Math.round(g.pet.maxHp * 0.06));
+          g.pet.hp = Math.min(g.pet.maxHp, g.pet.hp + Math.round(g.pet.maxHp * 0.025));
         }
       }
     }else if(f.type==='rootThorns'){
@@ -29364,8 +29562,8 @@ function update(dt){
     const el = hcDom.xpFill || (hcDom.xpFill = document.getElementById('hud-xp-fill'));
     if(el) el.style.width = xpPctStr;
   }
-  const isMaxLv = g.lvl >= 40;
-  const lvlTxt = isMaxLv ? '40' : String(g.lvl);
+  const isMaxLv = g.lvl >= MAX_RUN_LVL;
+  const lvlTxt = isMaxLv ? String(MAX_RUN_LVL) : String(g.lvl);
   if(hcDom.lvlTxt !== lvlTxt || hcDom.isMaxLv !== isMaxLv){
     hcDom.lvlTxt = lvlTxt;
     hcDom.isMaxLv = isMaxLv;
@@ -29416,13 +29614,13 @@ function update(dt){
   if(g.chapterClearedPending){die(true);return;}
   if(g.xp>=g.need){
     g.xp-=g.need;
-    if(g.lvl < 40){
+    if(g.lvl < MAX_RUN_LVL){
       g.lvl++;
       g.need=getLevelXpRequirement(g.lvl);
       triggerLevelUp();
     } else {
-      g.lvl = 40;
-      g.need=getLevelXpRequirement(40);
+      g.lvl = MAX_RUN_LVL;
+      g.need=getLevelXpRequirement(MAX_RUN_LVL);
       triggerLevelUp();
     }
   }
@@ -32071,56 +32269,98 @@ function drawBossShockwaves(g, ox, oy, cam){
       cx.fillStyle = '#facc15'; cx.beginPath(); cx.arc(0, 0, 5.0, 0, 6.283); cx.fill();
       cx.fillStyle = '#000000'; cx.beginPath(); cx.ellipse(0, 0, 1.8, 4.2, 0, 0, 6.283); cx.fill();
     } else if(sw.type === 'chitin_spine'){
-      // ЯДОВИТАЯ / ПЛАЗМЕННАЯ ХИТИНОВАЯ ИГЛА (Chitin-Reaper P1 & P2) с контрастной обводкой
+      // ЯДОВИТАЯ / ПЛАЗМЕННАЯ ХИТИНОВАЯ ИГЛА (Chitin-Reaper P1 & P2) с ореолом, зазубринами и шлейфом
       const isP2Col = sw.col === '#f97316' || sw.col === '#ef4444';
+      const sAng = (sw.angle !== undefined && !isNaN(sw.angle)) ? sw.angle : (sw.vx || sw.vy ? Math.atan2(sw.vy, sw.vx) : 0);
       cx.translate(sx, sy);
-      cx.rotate(sw.angle || Math.atan2(sw.vy, sw.vx));
+      cx.rotate(sAng);
+      // Свечение-шлейф позади иглы
+      const trailGrad = cx.createLinearGradient(-26, 0, 12, 0);
+      trailGrad.addColorStop(0, isP2Col ? 'rgba(249,115,22,0)' : 'rgba(132,204,22,0)');
+      trailGrad.addColorStop(0.65, isP2Col ? `rgba(249,115,22,${0.65 * swAlpha})` : `rgba(132,204,22,${0.65 * swAlpha})`);
+      trailGrad.addColorStop(1, isP2Col ? `rgba(254,240,138,${0.90 * swAlpha})` : `rgba(236,252,203,${0.90 * swAlpha})`);
+      cx.fillStyle = trailGrad;
+      cx.beginPath(); cx.moveTo(-26, 0); cx.lineTo(4, -5.5); cx.lineTo(4, 5.5); cx.closePath(); cx.fill();
+      // Зазубренный хитиновый шип с тёмным контуром
       cx.beginPath();
-      cx.moveTo(19, 0); cx.lineTo(-16, -5.5); cx.lineTo(-9, 0); cx.lineTo(-16, 5.5);
+      cx.moveTo(22, 0); cx.lineTo(4, -5.8); cx.lineTo(7, -3.2); cx.lineTo(-14, -7.2);
+      cx.lineTo(-8, 0); cx.lineTo(-14, 7.2); cx.lineTo(7, 3.2); cx.lineTo(4, 5.8);
       cx.closePath();
-      cx.strokeStyle = '#090d16'; cx.lineWidth = 4.2; cx.stroke();
+      cx.strokeStyle = '#090d16'; cx.lineWidth = 4.4; cx.stroke();
       cx.fillStyle = isP2Col ? '#f97316' : '#84cc16'; cx.fill();
       cx.strokeStyle = isP2Col ? '#fef08a' : '#ecfccb'; cx.lineWidth = 1.6; cx.stroke();
-      cx.fillStyle = '#ffffff'; cx.beginPath(); cx.arc(14, 0, 2.8, 0, 6.283); cx.fill();
+      cx.fillStyle = '#ffffff'; cx.beginPath(); cx.arc(15, 0, 3.0, 0, 6.283); cx.fill();
     } else if(sw.type === 'chitin_toxic_nova'){
       // РАСШИРЯЮЩАЯСЯ ВОЛНА УЛЬТИМЕЙТА «КИСЛОТНЫЙ КАТАКЛИЗМ / ПЕРЕРОЖДЕНИЕ»
       const isP2Nova = sw.col === '#f97316' || sw.col === '#ef4444';
       const r = sw.rad || 20;
-      cx.strokeStyle = isP2Nova ? `rgba(249, 115, 22, ${0.95 * swAlpha})` : `rgba(34, 197, 94, ${0.95 * swAlpha})`;
-      cx.lineWidth = 4.8 * swAlpha;
+      const numSpikes = 28;
+      // Контрастная тёмная подложка кольца
+      cx.strokeStyle = `rgba(9, 13, 22, ${(0.72 * swAlpha).toFixed(2)})`;
+      cx.lineWidth = 8.5 * swAlpha;
       cx.beginPath();
-      const numSpikes = 24;
       for(let s = 0; s <= numSpikes; s++){
         const sa = (s / numSpikes) * 6.28318;
-        const wave = Math.sin(sa * 8 + performance.now() * 0.02) * 6;
-        const curR = r + wave;
+        const curR = r + Math.sin(sa * 8 + performance.now() * 0.022) * 6.5;
         const px = sx + Math.cos(sa) * curR, py = sy + Math.sin(sa) * curR;
         if(s === 0) cx.moveTo(px, py); else cx.lineTo(px, py);
       }
       cx.closePath(); cx.stroke();
-      cx.strokeStyle = `rgba(250, 204, 21, ${0.85 * swAlpha})`;
+      cx.strokeStyle = isP2Nova ? `rgba(249, 115, 22, ${0.98 * swAlpha})` : `rgba(34, 197, 94, ${0.98 * swAlpha})`;
+      cx.lineWidth = 4.6 * swAlpha;
+      cx.stroke();
+      cx.strokeStyle = `rgba(254, 240, 138, ${0.88 * swAlpha})`;
       cx.lineWidth = 2.4;
-      cx.beginPath(); cx.arc(sx, sy, Math.max(0, r - 14), 0, 6.283); cx.stroke();
-      cx.strokeStyle = isP2Nova ? `rgba(251, 146, 60, ${0.7 * swAlpha})` : `rgba(163, 230, 53, ${0.65 * swAlpha})`;
-      cx.lineWidth = 1.4;
-      for(let z = 0; z < 8; z++){
-        const za = (z / 8) * 6.283 + performance.now() * 0.005;
+      cx.beginPath(); cx.arc(sx, sy, Math.max(0, r - 12), 0, 6.283); cx.stroke();
+      cx.strokeStyle = isP2Nova ? `rgba(251, 146, 60, ${0.78 * swAlpha})` : `rgba(163, 230, 53, ${0.72 * swAlpha})`;
+      cx.lineWidth = 1.8;
+      for(let z = 0; z < 10; z++){
+        const za = (z / 10) * 6.283 + performance.now() * 0.006;
         cx.beginPath();
-        cx.moveTo(sx + Math.cos(za) * (r - 20), sy + Math.sin(za) * (r - 20));
-        cx.lineTo(sx + Math.cos(za + 0.1) * (r + 10), sy + Math.sin(za + 0.1) * (r + 10));
+        cx.moveTo(sx + Math.cos(za) * Math.max(0, r - 22), sy + Math.sin(za) * Math.max(0, r - 22));
+        cx.lineTo(sx + Math.cos(za + 0.12) * (r + 12), sy + Math.sin(za + 0.12) * (r + 12));
         cx.stroke();
       }
     } else if(sw.type === 'psi_needle'){
-      // САМОНАВОДЯЩАЯСЯ ПСИ-ИГЛА (Neuro-Overmind) с чётким тёмным контуром
+      // САМОНАВОДЯЩАЯСЯ ПСИ-РАКЕТА (Neuro-Overmind) — яркий силуэт, пламенное сопло, контур и ореол
+      const mAng = (sw.angle !== undefined && !isNaN(sw.angle)) ? sw.angle : (sw.vx || sw.vy ? Math.atan2(sw.vy, sw.vx) : 0);
+      const pulse = 0.86 + 0.14 * Math.sin(performance.now() * 0.045 + sw.x);
       cx.translate(sx, sy);
-      cx.rotate(sw.angle || Math.atan2(sw.vy, sw.vx));
+      cx.rotate(mAng);
+      // 1. Внешнее неоновое свечение-ореол (мгновенно читается на тёмном полу и среди выстрелов игрока)
+      const halo = cx.createRadialGradient(2, 0, 2, 2, 0, 22 * pulse);
+      halo.addColorStop(0, `rgba(254, 240, 138, ${0.55 * swAlpha})`);
+      halo.addColorStop(0.45, `rgba(244, 63, 94, ${0.42 * swAlpha})`);
+      halo.addColorStop(1, 'rgba(232, 121, 249, 0)');
+      cx.fillStyle = halo;
+      cx.beginPath(); cx.arc(2, 0, 22 * pulse, 0, 6.283); cx.fill();
+      // 2. Длинный огненно-псионический шлейф двигателя
+      const flameLen = 22 + 8 * pulse;
+      const exGrad = cx.createLinearGradient(-flameLen - 8, 0, -6, 0);
+      exGrad.addColorStop(0, 'rgba(244, 63, 94, 0)');
+      exGrad.addColorStop(0.45, `rgba(232, 121, 249, ${0.85 * swAlpha})`);
+      exGrad.addColorStop(0.82, `rgba(251, 146, 60, ${0.95 * swAlpha})`);
+      exGrad.addColorStop(1, '#ffffff');
+      cx.fillStyle = exGrad;
       cx.beginPath();
-      cx.moveTo(19, 0); cx.lineTo(-13, -5.5); cx.lineTo(-6, 0); cx.lineTo(-13, 5.5);
+      cx.moveTo(-8, -4.2); cx.lineTo(-flameLen - 8, 0); cx.lineTo(-8, 4.2);
+      cx.closePath(); cx.fill();
+      // 3. Крылатый корпус ракеты с жёсткой тёмной обводкой
+      cx.beginPath();
+      cx.moveTo(20, 0); cx.lineTo(8, -5.8); cx.lineTo(-10, -5.2); cx.lineTo(-15, -10.5);
+      cx.lineTo(-9, -2.5); cx.lineTo(-12, 0); cx.lineTo(-9, 2.5);
+      cx.lineTo(-15, 10.5); cx.lineTo(-10, 5.2); cx.lineTo(8, 5.8);
       cx.closePath();
-      cx.strokeStyle = '#090d16'; cx.lineWidth = 4.4; cx.stroke();
-      cx.fillStyle = '#38bdf8'; cx.fill();
-      cx.strokeStyle = '#e0f2fe'; cx.lineWidth = 1.6; cx.stroke();
-      cx.fillStyle = '#ffffff'; cx.beginPath(); cx.arc(12, 0, 2.8, 0, 6.283); cx.fill();
+      cx.strokeStyle = '#090d16'; cx.lineWidth = 4.6; cx.stroke();
+      cx.fillStyle = '#f43f5e'; cx.fill();
+      cx.strokeStyle = '#fbcfe8'; cx.lineWidth = 1.6; cx.stroke();
+      // 4. Ярко-золотая боеголовка + полоса фюзеляжа
+      cx.fillStyle = '#fef08a';
+      cx.beginPath(); cx.moveTo(20, 0); cx.lineTo(9, -4.6); cx.lineTo(9, 4.6); cx.closePath(); cx.fill();
+      cx.fillStyle = '#ffffff';
+      cx.beginPath(); cx.arc(13, 0, 2.6, 0, 6.283); cx.fill();
+      cx.fillStyle = '#e879f9';
+      cx.fillRect(-5, -2.2, 10, 4.4);
     } else if(sw.type === 'napalm_burst'){
       // РАСКАЛЕННЫЙ ШАР ОГНЕМЁТА (Cyber-Cerberus) с контрастным bullet-hell ядром
       cx.translate(sx, sy);
@@ -32227,26 +32467,34 @@ function drawBossShockwaves(g, ox, oy, cam){
       cx.strokeStyle = '#fef08a'; cx.lineWidth = 1.5; cx.stroke();
       cx.fillStyle = '#ffffff'; cx.beginPath(); cx.arc(9, 0, 2.2, 0, 6.283); cx.fill();
     } else if(sw.type === 'cyber_missile'){
-      // Самонаводящаяся микроракета «Цербер-9» с контрастным корпусом
+      // Самонаводящаяся микроракета «Цербер-9» с ярким ореолом, пламенем и контрастным корпусом
       const mAng = (sw.angle !== undefined && !isNaN(sw.angle)) ? sw.angle : (sw.vx || sw.vy ? Math.atan2(sw.vy, sw.vx) : 0);
+      const pulse = 0.85 + 0.15 * Math.sin(performance.now() * 0.05 + sw.x);
       cx.translate(sx, sy);
       cx.rotate(mAng);
-      const exGrad = cx.createLinearGradient(-18, 0, 0, 0);
+      const halo = cx.createRadialGradient(2, 0, 2, 2, 0, 20 * pulse);
+      halo.addColorStop(0, `rgba(254, 240, 138, ${0.48 * swAlpha})`);
+      halo.addColorStop(0.5, `rgba(239, 68, 68, ${0.38 * swAlpha})`);
+      halo.addColorStop(1, 'rgba(239, 68, 68, 0)');
+      cx.fillStyle = halo;
+      cx.beginPath(); cx.arc(2, 0, 20 * pulse, 0, 6.283); cx.fill();
+      const fl = 20 + 7 * pulse;
+      const exGrad = cx.createLinearGradient(-fl - 6, 0, -4, 0);
       exGrad.addColorStop(0, 'rgba(239, 68, 68, 0)');
-      exGrad.addColorStop(0.6, `rgba(249, 115, 22, ${0.85 * swAlpha})`);
+      exGrad.addColorStop(0.55, `rgba(249, 115, 22, ${0.92 * swAlpha})`);
       exGrad.addColorStop(1, '#ffffff');
-      cx.strokeStyle = exGrad; cx.lineWidth = 3.8; cx.lineCap = 'round';
-      cx.beginPath(); cx.moveTo(-18, 0); cx.lineTo(-2, 0); cx.stroke();
-      cx.strokeStyle = '#090d16'; cx.lineWidth = 2.6;
-      cx.strokeRect(-8, -3.5, 16, 7);
+      cx.fillStyle = exGrad;
+      cx.beginPath(); cx.moveTo(-8, -4); cx.lineTo(-fl - 6, 0); cx.lineTo(-8, 4); cx.closePath(); cx.fill();
+      cx.strokeStyle = '#090d16'; cx.lineWidth = 3.2;
+      cx.strokeRect(-9, -4.2, 18, 8.4);
       cx.fillStyle = '#ef4444';
-      cx.fillRect(-8, -3.5, 16, 7);
+      cx.fillRect(-9, -4.2, 18, 8.4);
       cx.fillStyle = '#fef08a';
-      cx.beginPath(); cx.moveTo(8, -3.5); cx.lineTo(15, 0); cx.lineTo(8, 3.5); cx.closePath(); cx.fill();
+      cx.beginPath(); cx.moveTo(9, -4.2); cx.lineTo(18, 0); cx.lineTo(9, 4.2); cx.closePath(); cx.fill();
       cx.fillStyle = '#0f172a';
       cx.beginPath();
-      cx.moveTo(-8, -3.5); cx.lineTo(-12, -7); cx.lineTo(-5, -3.5);
-      cx.moveTo(-8, 3.5); cx.lineTo(-12, 7); cx.lineTo(-5, 3.5);
+      cx.moveTo(-9, -4.2); cx.lineTo(-14, -9); cx.lineTo(-5, -4.2);
+      cx.moveTo(-9, 4.2); cx.lineTo(-14, 9); cx.lineTo(-5, 4.2);
       cx.fill();
     } else if(sw.type === 'bouncing_saw'){
       // Рикошетящая циркулярная пила Хирурга-Мясника
@@ -32309,16 +32557,20 @@ function drawBossShockwaves(g, ox, oy, cam){
       cx.stroke();
       cx.strokeStyle = '#fef08a'; cx.lineWidth = 1.4; cx.stroke();
     } else if(sw.type === 'psi_bolt'){
-      // Сгусток псионической молнии Нейро-Сверхразума с bullet-hell обводкой
-      const pPulse = 0.90 + 0.10 * Math.sin(performance.now() * 0.03 + sx);
-      const r = 10.5 * pPulse;
-      drawEnemyOrbCore(sx, sy, r, '#a855f7', '#e879f9', '#ffffff');
-      cx.strokeStyle = '#ffffff'; cx.lineWidth = 1.5;
-      for(let sp = 0; sp < 3; sp++){
-        const sa = (sp * 2.094) + performance.now() * 0.012;
+      // Сгусток псионической молнии Нейро-Сверхразума с ярким шлейфом и bullet-hell ядром
+      const pPulse = 0.90 + 0.10 * Math.sin(performance.now() * 0.035 + sx);
+      const r = 13.0 * pPulse;
+      const bAng = (sw.vx || sw.vy) ? Math.atan2(sw.vy, sw.vx) : 0;
+      cx.strokeStyle = `rgba(232, 121, 249, ${0.55 * swAlpha})`;
+      cx.lineWidth = 6.5; cx.lineCap = 'round';
+      cx.beginPath(); cx.moveTo(sx - Math.cos(bAng) * 20, sy - Math.sin(bAng) * 20); cx.lineTo(sx, sy); cx.stroke();
+      drawEnemyOrbCore(sx, sy, r, '#c026d3', '#f472b6', '#fef08a');
+      cx.strokeStyle = '#ffffff'; cx.lineWidth = 1.8;
+      for(let sp = 0; sp < 4; sp++){
+        const sa = (sp * 1.5708) + performance.now() * 0.015;
         cx.beginPath();
-        cx.moveTo(sx + Math.cos(sa) * r * 0.5, sy + Math.sin(sa) * r * 0.5);
-        cx.lineTo(sx + Math.cos(sa) * (r * 1.35), sy + Math.sin(sa) * (r * 1.35));
+        cx.moveTo(sx + Math.cos(sa) * r * 0.45, sy + Math.sin(sa) * r * 0.45);
+        cx.lineTo(sx + Math.cos(sa) * (r * 1.45), sy + Math.sin(sa) * (r * 1.45));
         cx.stroke();
       }
     } else if(sw.type === 'psi_nova'){
@@ -36269,14 +36521,27 @@ function drawNeuroOvermindBoss(e, ox, oy){
     cx.restore();
   }
 
-  // 1b. Орбитальный Луч Смерти (beam_prep телеграф 36px шириной и beam_fire видимый луч!)
+  // 1b. Орбитальный Луч Смерти (beam_prep телеграф с чёткой фиксацией за 0.36с и beam_fire)
   if(e.action === 'beam_prep'){
     const bAng = e.beamAngle !== undefined ? e.beamAngle : Math.atan2(G.p.y - (e.y - 12), G.p.x - e.x);
-    const prog = getBossTelegraphProg(e, 0.75);
-    drawDangerLane(ex, ey - 12, bAng, 420, 18, prog, '192,132,252');
+    const prog = getBossTelegraphProg(e, 0.92);
+    const locked = (e.actionT || 0) <= 0.36;
+    drawDangerLane(ex, ey - 12, bAng, 420, 18, prog, locked ? '244,63,94' : '192,132,252');
     cx.save();
-    cx.fillStyle = prog > 0.78 ? '#ffffff' : '#e879f9';
-    cx.beginPath(); cx.arc(ex, ey - 12, 8 + prog * 7, 0, 6.283); cx.fill();
+    if(locked){
+      const flash = 0.65 + 0.35 * Math.sin(performance.now() * 0.055);
+      cx.strokeStyle = `rgba(254, 240, 138, ${flash.toFixed(2)})`;
+      cx.lineWidth = 3.2;
+      cx.beginPath();
+      cx.moveTo(ex, ey - 12);
+      cx.lineTo(ex + Math.cos(bAng) * 420, ey - 12 + Math.sin(bAng) * 420);
+      cx.stroke();
+    }
+    cx.strokeStyle = locked ? '#fef08a' : '#e879f9';
+    cx.lineWidth = 2.5;
+    cx.beginPath(); cx.arc(ex, ey - 12, 16 + (1 - prog) * 18, 0, 6.283); cx.stroke();
+    cx.fillStyle = locked ? '#ffffff' : '#e879f9';
+    cx.beginPath(); cx.arc(ex, ey - 12, 8 + prog * 8, 0, 6.283); cx.fill();
     cx.restore();
   } else if(e.action === 'beam_fire'){
     cx.save();
@@ -36285,17 +36550,24 @@ function drawNeuroOvermindBoss(e, ox, oy){
     const pulse = 0.88 + 0.12 * Math.sin(performance.now() * 0.05);
     cx.translate(ex, ey - 12);
     cx.rotate(bAng);
-    cx.strokeStyle = `rgba(168, 85, 247, ${0.42 * pulse})`;
-    cx.lineWidth = 24;
+    cx.strokeStyle = `rgba(168, 85, 247, ${0.46 * pulse})`;
+    cx.lineWidth = 28;
     cx.beginPath(); cx.moveTo(0, 0); cx.lineTo(bLen, 0); cx.stroke();
-    cx.strokeStyle = `rgba(216, 180, 254, ${0.85 * pulse})`;
-    cx.lineWidth = 11;
+    cx.strokeStyle = `rgba(232, 121, 249, ${0.88 * pulse})`;
+    cx.lineWidth = 13;
     cx.beginPath(); cx.moveTo(0, 0); cx.lineTo(bLen, 0); cx.stroke();
     cx.strokeStyle = '#ffffff';
-    cx.lineWidth = 4;
+    cx.lineWidth = 4.5;
     cx.beginPath(); cx.moveTo(0, 0); cx.lineTo(bLen, 0); cx.stroke();
+    // Энергетические кольца вдоль луча
+    cx.strokeStyle = `rgba(254, 240, 138, ${0.72 * pulse})`;
+    cx.lineWidth = 2.0;
+    const waveOff = (performance.now() * 0.45) % 68;
+    for(let dist = waveOff; dist < bLen - 20; dist += 68){
+      cx.beginPath(); cx.ellipse(dist, 0, 5, 13 * pulse, 0, 0, 6.283); cx.stroke();
+    }
     cx.fillStyle = '#ffffff';
-    cx.beginPath(); cx.arc(0, 0, 12, 0, 6.283); cx.fill();
+    cx.beginPath(); cx.arc(0, 0, 14 * pulse, 0, 6.283); cx.fill();
     cx.restore();
   }
 
@@ -39073,20 +39345,99 @@ function drawGame(){
       cx.restore();
     }else if(f.type==='blast'){
       const maxL=f.maxL||0.3;
-      const progress=Math.min(1,Math.max(0,1-f.l/maxL)),alpha=Math.min(1,Math.max(0,f.l/maxL)),rad=Math.max(0.1,(f.r||40)*(.35+.65*progress));
+      const progress=Math.min(1,Math.max(0,1-f.l/maxL)),alpha=Math.min(1,Math.max(0,f.l/maxL)),rad=Math.max(0.1,(f.r||40)*(.32+.68*progress));
       const col=f.col||'#fb923c';
+      const bx=f.x+ox, by=f.y+oy;
       cx.save();
-      cx.globalAlpha=alpha*0.14;
+      cx.globalAlpha=alpha*0.24;
       cx.fillStyle=col;
-      cx.beginPath();cx.arc(f.x+ox,f.y+oy,rad,0,6.283);cx.fill();
-      cx.globalAlpha=alpha*0.85;
+      cx.beginPath();cx.arc(bx,by,rad,0,6.283);cx.fill();
+      if(progress<0.45){
+        cx.globalAlpha=(1-progress/0.45)*0.55;
+        cx.fillStyle='#fff7ed';
+        cx.beginPath();cx.arc(bx,by,rad*0.42,0,6.283);cx.fill();
+      }
+      cx.globalAlpha=alpha*0.92;
       cx.strokeStyle=col;
-      cx.lineWidth=Math.max(1.0,3.2*(1-progress*0.5));
-      cx.beginPath();cx.arc(f.x+ox,f.y+oy,rad,0,6.283);cx.stroke();
-      cx.globalAlpha=alpha*0.65;
+      cx.lineWidth=Math.max(1.2,4.0*(1-progress*0.45));
+      cx.beginPath();cx.arc(bx,by,rad,0,6.283);cx.stroke();
+      cx.globalAlpha=alpha*0.75;
       cx.strokeStyle='#fff7ed';
-      cx.lineWidth=Math.max(0.6,1.6*(1-progress));
-      cx.beginPath();cx.arc(f.x+ox,f.y+oy,rad*0.86,0,6.283);cx.stroke();
+      cx.lineWidth=Math.max(0.7,1.8*(1-progress));
+      cx.beginPath();cx.arc(bx,by,rad*0.84,0,6.283);cx.stroke();
+      cx.restore();
+    }else if(f.type==='kineticWave'){
+      // Кинетическая ударная волна (Реактивная нано-броня): чёткий двойной фронт давления + радиальные штрихи
+      const maxL = f.maxL || 0.42;
+      const progress = Math.min(1, Math.max(0, 1 - (f.l / maxL)));
+      const easeOut = 1 - Math.pow(1 - progress, 2.4);
+      const startR = f.r || 18;
+      const curR = startR + easeOut * ((f.maxR || 160) - startR);
+      const alpha = Math.min(1, Math.max(0, f.l / maxL));
+      const kx = f.x + ox, ky = f.y + oy;
+      cx.save();
+      // Мягкая вспышка внутри фронта
+      cx.globalAlpha = alpha * 0.16;
+      cx.fillStyle = f.col || '#38bdf8';
+      cx.beginPath(); cx.arc(kx, ky, curR, 0, 6.283); cx.fill();
+      // Внешний тёмно-голубой ореол давления
+      cx.globalAlpha = alpha * 0.45;
+      cx.strokeStyle = f.col || '#38bdf8';
+      cx.lineWidth = Math.max(2, 11 * (1 - progress * 0.55));
+      cx.beginPath(); cx.arc(kx, ky, curR, 0, 6.283); cx.stroke();
+      // Яркий передний гребень волны
+      cx.globalAlpha = alpha * 0.96;
+      cx.strokeStyle = f.innerCol || '#e0f2fe';
+      cx.lineWidth = Math.max(1.4, 3.6 * (1 - progress * 0.35));
+      cx.beginPath(); cx.arc(kx, ky, curR, 0, 6.283); cx.stroke();
+      // Вторичное внутреннее кольцо
+      cx.globalAlpha = alpha * 0.65;
+      cx.strokeStyle = f.col || '#38bdf8';
+      cx.lineWidth = Math.max(1.0, 2.2 * (1 - progress * 0.5));
+      cx.beginPath(); cx.arc(kx, ky, curR * 0.78, 0, 6.283); cx.stroke();
+      // 12 радиальных штрихов ударного потока
+      cx.globalAlpha = alpha * 0.85;
+      cx.strokeStyle = '#ffffff';
+      cx.lineWidth = 1.6;
+      for(let k = 0; k < 12; k++){
+        const a = (k / 12) * 6.283 + progress * 0.25;
+        const r0 = Math.max(6, curR - 22 * (1 - progress * 0.4));
+        cx.beginPath();
+        cx.moveTo(kx + Math.cos(a) * r0, ky + Math.sin(a) * r0);
+        cx.lineTo(kx + Math.cos(a) * (curR + 3), ky + Math.sin(a) * (curR + 3));
+        cx.stroke();
+      }
+      cx.restore();
+    }else if(f.type==='crimsonPillar'){
+      // Багровый плазменный столб взрыва Blood Eclipse (Patient Zero Фаза 3)
+      const maxL = f.maxL || 0.55;
+      const progress = Math.min(1, Math.max(0, 1 - (f.l / maxL)));
+      const alpha = Math.min(1, Math.max(0, f.l / maxL));
+      const px = f.x + ox, py = f.y + oy;
+      const rad = f.r || 76;
+      const colW = rad * (1.0 - progress * 0.48);
+      const colH = 260 * (0.65 + 0.35 * Math.min(1, progress * 3));
+      cx.save();
+      // Внешнее алое сияние столба
+      cx.globalAlpha = alpha * 0.48;
+      cx.fillStyle = '#dc2626';
+      cx.fillRect(px - colW * 0.75, py - colH, colW * 1.5, colH);
+      // Средний огненно-багровый слой
+      cx.globalAlpha = alpha * 0.78;
+      cx.fillStyle = '#ef4444';
+      cx.fillRect(px - colW * 0.42, py - colH, colW * 0.84, colH);
+      // Раскалённое белое ядро
+      cx.globalAlpha = alpha * 0.92;
+      cx.fillStyle = '#fef08a';
+      cx.fillRect(px - colW * 0.16, py - colH, colW * 0.32, colH);
+      // Наземный эллипс кратера вспышки
+      cx.globalAlpha = alpha * 0.72;
+      cx.fillStyle = '#ef4444';
+      cx.beginPath(); cx.ellipse(px, py, rad * (0.45 + 0.55 * progress), rad * 0.55 * (0.45 + 0.55 * progress), 0, 0, 6.283); cx.fill();
+      cx.globalAlpha = alpha * 0.95;
+      cx.strokeStyle = '#fef08a';
+      cx.lineWidth = 3.0 * alpha;
+      cx.beginPath(); cx.arc(px, py, rad * (0.35 + 0.72 * progress), 0, 6.283); cx.stroke();
       cx.restore();
     }else if(f.type==='frostRing'){
       const maxL = f.maxL || 0.45;
@@ -39262,9 +39613,14 @@ function drawGame(){
       cx.restore();
       cx.globalAlpha=alpha;
       if(theme==='gold'){
-        cx.strokeStyle=palette[0];cx.lineWidth=3;cx.beginPath();cx.arc(0,0,r*.62,-.75,.75);cx.stroke();
-        cx.strokeStyle=palette[1];cx.lineWidth=3;cx.beginPath();cx.arc(0,0,r*.62,Math.PI-.75,Math.PI+.75);cx.stroke();
-        for(let i=0;i<5;i++){cx.fillStyle=palette[1];cx.beginPath();cx.arc(-r*.5+i*r*.25,(i%2?1:-1)*8,2.8,0,6.283);cx.fill()}
+        const gFlash=cx.createRadialGradient(0,0,1,0,0,r*.65);
+        gFlash.addColorStop(0,'rgba(255,255,255,'+(0.82*alpha)+')');
+        gFlash.addColorStop(.5,'rgba(251,191,36,'+(0.48*alpha)+')');
+        gFlash.addColorStop(1,'rgba(251,191,36,0)');
+        cx.fillStyle=gFlash;cx.beginPath();cx.arc(0,0,r*.65,0,6.283);cx.fill();
+        cx.strokeStyle=palette[0];cx.lineWidth=3.2;cx.beginPath();cx.arc(0,0,r*.68,-.85,.85);cx.stroke();
+        cx.strokeStyle=palette[1];cx.lineWidth=3.2;cx.beginPath();cx.arc(0,0,r*.68,Math.PI-.85,Math.PI+.85);cx.stroke();
+        for(let i=0;i<6;i++){const ga=i*1.047+progress*1.1;cx.fillStyle=i%2?palette[0]:palette[1];cx.beginPath();cx.arc(Math.cos(ga)*r*.75,Math.sin(ga)*r*.44,2.8*alpha,0,6.283);cx.fill()}
       }else if(theme==='stone'){
         // Обсидиановая вспышка: холодное ядро + разлёт тёмных гранёных осколков
         const fgS=cx.createRadialGradient(0,0,1,0,0,r*.7);
@@ -39285,11 +39641,19 @@ function drawGame(){
           cx.beginPath();cx.moveTo(Math.cos(a)*dR*0.4,Math.sin(a)*dR*0.2);cx.lineTo(Math.cos(a)*dR,Math.sin(a)*dR*0.5);cx.stroke();
         }
       }else if(theme==='web'){
-        cx.strokeStyle=palette[0];cx.lineWidth=1.6;for(let i=0;i<8;i++){const a=i*6.283/8;cx.beginPath();cx.moveTo(0,0);cx.lineTo(Math.cos(a)*r,Math.sin(a)*r*.55);cx.stroke()}
+        cx.strokeStyle='rgba(255,255,255,'+(0.9*alpha)+')';cx.lineWidth=1.8;for(let i=0;i<8;i++){const a=i*6.283/8;cx.beginPath();cx.moveTo(0,0);cx.lineTo(Math.cos(a)*r,Math.sin(a)*r*.55);cx.stroke()}
         cx.strokeStyle=palette[1];cx.lineWidth=2.6;for(const s of [.38,.68,1]){cx.beginPath();cx.ellipse(0,0,r*s,r*s*.55,0,0,6.283);cx.stroke()}
+        cx.fillStyle='#ffffff';cx.beginPath();cx.arc(0,0,4.5*alpha,0,6.283);cx.fill();
       }else if(theme==='frenzy'||theme==='blood'){
-        const col=theme==='blood'?palette[1]:palette[0];cx.strokeStyle=col;cx.lineWidth=theme==='blood'?5:3;
-        for(const offset of [-.45,0,.45]){cx.beginPath();cx.arc(0,0,r*.9,offset-.55,offset+.55);cx.stroke()}
+        const bGrad=cx.createRadialGradient(0,0,1,0,0,r*.68);
+        bGrad.addColorStop(0,'rgba(255,255,255,'+(0.68*alpha)+')');
+        bGrad.addColorStop(.45,theme==='blood'?'rgba(220,38,38,'+(0.52*alpha)+')':'rgba(251,113,133,'+(0.48*alpha)+')');
+        bGrad.addColorStop(1,'rgba(0,0,0,0)');
+        cx.fillStyle=bGrad;cx.beginPath();cx.arc(0,0,r*.68,0,6.283);cx.fill();
+        const col=theme==='blood'?palette[1]:palette[0];cx.strokeStyle=col;cx.lineWidth=theme==='blood'?5.2:3.4;
+        for(const offset of [-.45,0,.45]){cx.beginPath();cx.arc(0,0,r*.92,offset-.58,offset+.58);cx.stroke()}
+        cx.strokeStyle='#ffffff';cx.lineWidth=1.6;
+        cx.beginPath();cx.arc(0,0,r*.84,-.45,.45);cx.stroke();
       }else if(theme==='magma'){
         // Жар эпицентра и угли
         const hgM=cx.createRadialGradient(0,0,1,0,0,r);
@@ -39516,23 +39880,52 @@ function drawGame(){
       cx.restore();
     }else if(f.type==='sanctuaryGrove'){
       const alpha = Math.min(1, Math.max(0, f.l / 0.55));
-      const sx = f.x + ox, sy = f.y + oy, sr = f.r || 95;
+      const sx = f.x + ox, sy = f.y + oy + 12, sr = f.r || 95;
+      const nowS = performance.now() * 0.0022;
+      const pulse = 0.94 + 0.06 * Math.sin(nowS * 3.0);
       cx.save();
       cx.globalAlpha = alpha;
-      cx.fillStyle = 'rgba(34, 197, 94, 0.10)';
-      cx.beginPath(); cx.ellipse(sx, sy + 12, sr, sr * 0.58, 0, 0, 6.283); cx.fill();
-      cx.strokeStyle = 'rgba(74, 222, 128, 0.72)';
+      // 1. Мягкий изумрудный градиент Рощи (без плоского залитого овала)
+      cx.save();
+      cx.translate(sx, sy);
+      cx.scale(1, 0.58);
+      const grd = cx.createRadialGradient(0, 0, sr * 0.1, 0, 0, sr * pulse);
+      grd.addColorStop(0, 'rgba(74, 222, 128, 0.22)');
+      grd.addColorStop(0.65, 'rgba(34, 197, 94, 0.12)');
+      grd.addColorStop(0.92, 'rgba(16, 185, 129, 0.06)');
+      grd.addColorStop(1, 'rgba(16, 185, 129, 0)');
+      cx.fillStyle = grd;
+      cx.beginPath(); cx.arc(0, 0, sr * pulse, 0, 6.283); cx.fill();
+      // Внешний тонкий сияющий обод
+      cx.strokeStyle = 'rgba(74, 222, 128, 0.62)';
       cx.lineWidth = 2.0;
-      cx.setLineDash([7, 5]);
-      cx.beginPath(); cx.ellipse(sx, sy + 12, sr, sr * 0.58, 0, 0, 6.283); cx.stroke();
+      cx.beginPath(); cx.arc(0, 0, sr * pulse, 0, 6.283); cx.stroke();
+      // Вращающийся внутренний рунический круг природы
+      cx.rotate(nowS * 0.55);
+      cx.strokeStyle = 'rgba(190, 242, 100, 0.55)';
+      cx.lineWidth = 1.5;
+      cx.setLineDash([12, 8]);
+      cx.beginPath(); cx.arc(0, 0, sr * 0.78, 0, 6.283); cx.stroke();
       cx.setLineDash([]);
-      const nowS = performance.now() * 0.003;
-      for(let leaf = 0; leaf < 6; leaf++){
-        const la = nowS + leaf * 1.047;
-        const lx = sx + Math.cos(la) * (sr * 0.72);
-        const ly = sy + 12 + Math.sin(la) * (sr * 0.42) - ((nowS * 12 + leaf * 9) % 18);
-        cx.fillStyle = leaf % 2 === 0 ? '#4ade80' : '#bef264';
-        cx.beginPath(); cx.arc(lx, ly, 2.2, 0, 6.283); cx.fill();
+      // 6 светящихся рунических лепестков по контуру
+      for(let k = 0; k < 6; k++){
+        const a = (k / 6) * 6.283;
+        const rx = Math.cos(a) * sr * 0.78, ry = Math.sin(a) * sr * 0.78;
+        cx.fillStyle = k % 2 === 0 ? '#bef264' : '#4ade80';
+        cx.beginPath(); cx.arc(rx, ry, 3.2, 0, 6.283); cx.fill();
+      }
+      cx.restore();
+      // 2. Парящие вверх светлячки и пыльца исцеления с мягким ореолом
+      for(let leaf = 0; leaf < 8; leaf++){
+        const la = nowS * 1.15 + leaf * 0.785;
+        const lift = ((nowS * 18 + leaf * 11) % 28);
+        const lFade = Math.sin((lift / 28) * Math.PI);
+        const lx = sx + Math.cos(la) * (sr * (0.35 + (leaf % 3) * 0.20));
+        const ly = sy + Math.sin(la) * (sr * 0.36) - lift;
+        cx.fillStyle = leaf % 2 === 0 ? `rgba(190,242,100,${(0.42 * lFade).toFixed(2)})` : `rgba(74,222,128,${(0.42 * lFade).toFixed(2)})`;
+        cx.beginPath(); cx.arc(lx, ly, 4.5, 0, 6.283); cx.fill();
+        cx.fillStyle = `rgba(255,255,255,${(0.90 * lFade).toFixed(2)})`;
+        cx.beginPath(); cx.arc(lx, ly, 1.7, 0, 6.283); cx.fill();
       }
       cx.restore();
     }else if(f.type==='webCocoon'){
