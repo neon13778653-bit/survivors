@@ -558,5 +558,51 @@ async function testEndingCutscene(){
  }
  e.run("LANG='ru';");
 }
-(async()=>{for(const test of [testFrameTransitions,testRevive,testDamageAndStats,testEconomyAndRarity,testSecondaryAndWaves,testGroundDamageAndHealing,testEvolutionSlots,testCadenceAndRefund,testAdaptiveDifficultyAndFixes,testPlaytestAuditFixes,testTesterFeedbackFixes,testAccountXpAndUnlocks,testEndingCutscene]){await test();console.log('PASS '+test.name);}})().catch(e=>{console.error(e);process.exitCode=1;});
+async function testFreshStartAndGiveAll(){
+ const e=environment();await e.loadAll();
+ // 1. Brand-new account has ONLY w_pistol (no starter pet, shield, or extra weapons)
+ assert.deepEqual(Array.from(e.run('save.inv')),['w_pistol'],'Fresh save must contain only w_pistol');
+ assert.equal(e.run('save.equip.weapon'),'w_pistol');
+ assert.equal(e.run('save.equip.shield'),null,'Fresh save must not have a starter shield equipped');
+ assert.equal(e.run('save.equip.pet'),null,'Fresh save must not have a starter pet equipped');
+ assert.equal(e.run('save.equip.art1'),null);
+ assert.equal(e.run('save.equip.art2'),null);
+ assert.equal(e.run('save.equip.art3'),null);
+ e.run('renderMenuLoadout();');
+ assert.equal(e.element('menu-loadout-slots').innerHTML.includes('loadout-empty-plus'),false,'Empty shield/pet slots must not show + alert when player owns none');
+ e.run('startGame();drawGame=()=>{};drawLobby=()=>{};');
+ assert.equal(e.run('G.pet'),null,'Fresh start run must not spawn a pet');
+ assert.equal(e.run('G.p.maxShield'),0,'Fresh start run must not grant starter shield');
+
+ // 2. Chapter 1 loot pool drops first 1★ shield and pets naturally
+ assert.equal(e.run("GEAR_BY_TIER[1].includes('sh_buckler')"),true,'Ch1 1★ loot pool must include sh_buckler');
+ assert.equal(e.run("GEAR_BY_TIER[1].includes('pet_slime')"),true,'Ch1 1★ loot pool must include pet_slime');
+ assert.equal(e.run("GEAR_BY_TIER[1].includes('pet_mushroom')"),true,'Ch1 1★ loot pool must include pet_mushroom');
+ const rolledGear=e.run("rollGearId(1,{preferMissingSlot:true})");
+ assert.ok(e.run(`GEAR_BY_TIER[1].includes('${rolledGear}')`),`Fresh save 1★ drop must roll from Ch1 1★ gear pool, got ${rolledGear}`);
+
+ // 3. Settings modal exposes GIVE ALL button without ?dev=1 and grants full test loadout
+ assert.equal(e.run('DEV_TOOLS'),false,'Default run must have DEV_TOOLS=false');
+ e.run("quitToMenu();openModal('modal-settings');");
+ assert.ok(e.element('settings-body').innerHTML.includes('btn-dev-give-all'),'Settings modal must expose #btn-dev-give-all outside DEV_TOOLS');
+ assert.equal(typeof e.element('btn-dev-give-all').onclick,'function','#btn-dev-give-all must bind click handler');
+ e.element('btn-dev-give-all').onclick();
+ assert.equal(e.run('save.inv.length'),e.run('Object.keys(ITEMS).length'),'GIVE ALL must grant all items');
+ assert.equal(e.run('save.unlockedChars.length'),e.run('CHARACTERS.length'),'GIVE ALL must unlock all heroes');
+ assert.equal(e.run('save.unlockedLvls.length'),e.run('LEVELS.length'),'GIVE ALL must unlock all chapters');
+ assert.ok(e.run('save.accLv')>=25,'GIVE ALL must raise account level to >=25');
+ assert.ok(e.run('save.gold')>=50000,'GIVE ALL must grant >=50000 gold');
+ assert.ok(e.run('save.gems')>=5000,'GIVE ALL must grant >=5000 gems');
+ assert.equal(e.run("isFeatureUnlocked('chars')"),true,'GIVE ALL must unlock all dock tabs');
+ assert.equal(e.element('menu-loadout-slots').innerHTML.includes('loadout-empty-plus'),true,'Empty shield/pet slots should show + badge once player owns unequipped shield/pet');
+
+ // 4. Reset to zero returns cleanly to pistol-only Lv.1 state
+ e.run('resetAllGameProgress();');
+ assert.deepEqual(Array.from(e.run('save.inv')),['w_pistol'],'resetAllGameProgress must reset inventory to pistol-only');
+ assert.equal(e.run('save.equip.shield'),null);
+ assert.equal(e.run('save.equip.pet'),null);
+ assert.equal(e.run('save.accLv'),1);
+ assert.deepEqual(Array.from(e.run('save.unlockedLvls')),[1]);
+}
+(async()=>{for(const test of [testFrameTransitions,testRevive,testDamageAndStats,testEconomyAndRarity,testSecondaryAndWaves,testGroundDamageAndHealing,testEvolutionSlots,testCadenceAndRefund,testAdaptiveDifficultyAndFixes,testPlaytestAuditFixes,testTesterFeedbackFixes,testAccountXpAndUnlocks,testEndingCutscene,testFreshStartAndGiveAll]){await test();console.log('PASS '+test.name);}})().catch(e=>{console.error(e);process.exitCode=1;});
 
