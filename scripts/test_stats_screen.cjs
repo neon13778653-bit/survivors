@@ -7,7 +7,9 @@ async function fresh(){const e=make();await e.loadAll();return e;}
 function buyHero(e,key){e.run(`document.getElementById('stat-up-list').onclick({target:{closest:()=>({dataset:{up:${JSON.stringify(key)}},disabled:false})}})`);}
 function buyPet(e,key){e.run(`document.getElementById('stat-pet-box').onclick({target:{closest:s=>s==='[data-petup]'?{dataset:{petup:${JSON.stringify(key)}},disabled:false}:null}})`);}
 async function tabs(){
- const e=await fresh();e.run("openModal('modal-stats')");
+ const e=await fresh();
+ assert.equal(e.run("openModal('modal-stats')"),false,'Stats must stay locked at Account Lv.1');
+ e.run("save.accLv=2;updateMenuUI();openModal('modal-stats')");
  assert.equal(e.element('stats-hero-panel').hidden,false);assert.equal(e.element('stats-pets-panel').hidden,true);
  e.element('#modal-stats .modal-body').scrollTop=90;e.run("selectStatsTab('pets')");
  assert.equal(e.element('stats-hero-panel').hidden,true);assert.equal(e.element('stats-pets-panel').hidden,false);

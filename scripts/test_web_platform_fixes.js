@@ -137,7 +137,9 @@ async function testProgression() {
   e.emit('keydown');
   assert.equal(e.context.G.wave, 1, 'Release keyboard shortcuts must not skip waves');
   e.run('die(true)');
-  assert.equal(e.run('JSON.stringify(save.unlockedLvls)'), '[1,2]', 'Winning Chapter 1 must unlock Chapter 2');
+  assert.equal(e.run('JSON.stringify(save.completedLvls)'), '[1]', 'Winning Chapter 1 must record completion');
+  assert.equal(e.run('JSON.stringify(save.unlockedLvls)'), '[1]', 'Winning Chapter 1 must not bypass Lv.10 + gold purchase for Chapter 2');
+  assert.ok(e.run('save.accLv') >= 2, 'First Chapter 1 win must award victory Account XP bonus');
   const existing = environment({ local: { unlockedLvls: [1,2,3] } });
   assert.equal(existing.run('JSON.stringify(save.unlockedLvls)'), '[1,2,3]', 'Keep existing unlocks');
   existing.run('resetAllGameProgress()');

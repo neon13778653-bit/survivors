@@ -492,6 +492,45 @@ button:disabled{opacity:.35;cursor:default;transform:none}
   background:#ef4444;box-shadow:0 0 6px #ef4444;display:none;
 }
 .badge-dot.show{display:block}
+.dock-btn.is-locked{opacity:.66}
+.dock-btn.is-locked .dock-icon-img{filter:grayscale(1) brightness(.55)}
+.dock-btn.is-locked .dock-label{color:#64748b}
+.dock-lock-badge{
+  display:none;position:absolute;bottom:-3px;left:50%;transform:translateX(-50%);
+  padding:1px 5px;border-radius:7px;background:rgba(15,23,42,.95);
+  border:1px solid rgba(251,191,36,.45);color:#fde68a;
+  font-family:'Rajdhani',sans-serif;font-weight:800;font-size:9px;letter-spacing:.3px;
+  white-space:nowrap;line-height:1.15;pointer-events:none;z-index:3;
+}
+.dock-btn.is-locked .dock-lock-badge{display:inline-flex;align-items:center;gap:2px}
+.menu-lock-toast{
+  position:absolute;left:50%;bottom:136px;transform:translateX(-50%);
+  max-width:calc(100% - 28px);padding:8px 14px;border-radius:12px;
+  background:rgba(15,23,42,.96);border:1px solid rgba(251,191,36,.48);
+  color:#fef3c7;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:13px;
+  text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.65);
+  z-index:45;pointer-events:none;display:none;
+}
+.menu-lock-toast.show{display:block}
+.it-pop-forge-btn.is-locked{opacity:.58;filter:grayscale(.75)}
+.prof-roadmap-list{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.prof-rm-row{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:7px 10px;border-radius:10px;background:rgba(15,23,42,.68);
+  border:1px solid rgba(148,163,184,.16);font-family:'Rajdhani',sans-serif;font-size:12px;
+}
+.prof-rm-row.is-open{border-color:rgba(74,222,128,.32);background:rgba(20,83,45,.22)}
+.prof-rm-row.is-ready{border-color:rgba(251,191,36,.42);background:rgba(120,53,15,.26)}
+.prof-rm-left{display:flex;align-items:center;gap:7px;color:#e2e8f0;font-weight:700}
+.prof-rm-lv{
+  padding:1px 6px;border-radius:6px;background:rgba(30,41,59,.9);
+  border:1px solid rgba(148,163,184,.28);color:#94a3b8;font-size:10px;font-weight:800;
+}
+.prof-rm-row.is-open .prof-rm-lv{border-color:rgba(74,222,128,.45);color:#86efac}
+.prof-rm-row.is-ready .prof-rm-lv{border-color:rgba(251,191,36,.55);color:#fde68a}
+.prof-rm-state{font-size:11px;font-weight:800;color:#94a3b8;white-space:nowrap}
+.prof-rm-row.is-open .prof-rm-state{color:#4ade80}
+.prof-rm-row.is-ready .prof-rm-state{color:#fbbf24}
 
 /* ЦЕНТРАЛЬНАЯ 3D КНОПКА PLAY */
 .dock-play-btn{
@@ -4133,6 +4172,7 @@ button:disabled{opacity:.35;cursor:default;transform:none}
         </button>
       </div>
       <div class="menu-bottom-actions">
+        <div id="menu-lock-toast" class="menu-lock-toast" role="status" aria-live="polite"></div>
         <button id="btn-dock-play" class="dock-play-btn" title="В бой">
           <div class="play-flare"></div>
           <span class="dock-play-icon">▶</span>
@@ -4144,6 +4184,7 @@ button:disabled{opacity:.35;cursor:default;transform:none}
           <div class="dock-icon-box">
             <span id="dot-dock-chars" class="dock-notif-dot"></span>
             <img src="img/ui/dock_heroes.webp" class="dock-icon-img" alt="Герои">
+            <span id="lock-dock-chars" class="dock-lock-badge"></span>
           </div>
           <span class="dock-label">ГЕРОИ</span>
         </button>
@@ -4160,6 +4201,7 @@ button:disabled{opacity:.35;cursor:default;transform:none}
           <div class="dock-icon-box">
             <span id="dot-dock-stats" class="dock-notif-dot"></span>
             <img src="img/ui/dock_stats.webp" class="dock-icon-img" alt="Статы">
+            <span id="lock-dock-stats" class="dock-lock-badge"></span>
           </div>
           <span class="dock-label">СТАТЫ</span>
         </button>
@@ -4168,6 +4210,7 @@ button:disabled{opacity:.35;cursor:default;transform:none}
           <div class="dock-icon-box">
             <span id="dot-dock-craft" class="dock-notif-dot"></span>
             <img src="img/ui/dock_craft.webp" class="dock-icon-img" alt="Кузница">
+            <span id="lock-dock-craft" class="dock-lock-badge"></span>
           </div>
           <span class="dock-label">КУЗНИЦА</span>
         </button>
@@ -6634,8 +6677,8 @@ const LEVELS=[
     maxWaves:30,
     bonusText:'Золото ×1.0',bonusTextEn:'Gold ×1.0',
     bonusCrystalsText:'Кристаллы ×1.0',bonusCrystalsTextEn:'Crystals ×1.0',
-    reqLv:1,cost:0,
-    recText:'Рек.: старт 1★ · к W30 — сет 2★ (боссы и аирдропы)',recTextEn:'Rec.: 1★ start · 2★ set for W30 (bosses & airdrops)',
+    reqLv:1,cost:0,multAccXp:1.0,
+    recText:'Доступна со старта · к W30 — сет 2★',recTextEn:'Open from start · 2★ set for W30',
     emberCols:['rgba(249,115,22,0.7)','rgba(251,146,60,0.5)','rgba(56,189,248,0.4)']
   },
   {
@@ -6646,8 +6689,8 @@ const LEVELS=[
     maxWaves:40,
     bonusText:'Золото ×1.25',bonusTextEn:'Gold ×1.25',
     bonusCrystalsText:'Кристаллы ×1.25',bonusCrystalsTextEn:'Crystals ×1.25',
-    reqLv:5,cost:600,
-    recText:'Рек.: полный сет 2★+ (бесплатно после Гл.1)',recTextEn:'Rec.: full 2★+ set (free after Ch.1)',
+    reqLv:10,cost:1500,multAccXp:1.45,
+    recText:'Покупка с 10 ур. (1 500 🪙) · рек. сет 2★+',recTextEn:'Buy at Lv.10 (1,500 🪙) · rec. 2★+ set',
     emberCols:['rgba(168,85,247,0.7)','rgba(192,132,252,0.55)','rgba(74,222,128,0.55)']
   },
   {
@@ -6658,8 +6701,8 @@ const LEVELS=[
     maxWaves:50,
     bonusText:'Золото ×1.75',bonusTextEn:'Gold ×1.75',
     bonusCrystalsText:'Кристаллы ×2.4',bonusCrystalsTextEn:'Crystals ×2.4',
-    reqLv:8,cost:2000,requireClearPrev:true,
-    recText:'Рек.: сет 4★+ (фарм Гл.2 W30–40) · к W50 — 5★',recTextEn:'Rec.: 4★+ set (farm Ch.2 W30–40) · 5★ for W50',
+    reqLv:20,cost:5000,multAccXp:1.75,
+    recText:'Покупка с 20 ур. (5 000 🪙) · рек. сет 4★+',recTextEn:'Buy at Lv.20 (5,000 🪙) · rec. 4★+ set',
     emberCols:['rgba(249,115,22,0.55)','rgba(251,191,36,0.45)','rgba(148,163,184,0.35)']
   }
 ];
@@ -9611,6 +9654,45 @@ function showScreen(name){
   }
 }
 
+const FEATURE_UNLOCKS={
+  inventory:{reqLv:1, modal:'modal-inventory',  btn:'btn-dock-inventory', lockId:null,             ru:'Снаряжение',        en:'Gear'},
+  stats:    {reqLv:2, modal:'modal-stats',      btn:'btn-dock-stats',     lockId:'lock-dock-stats',ru:'Прокачка',          en:'Stats'},
+  craft:    {reqLv:4, modal:'modal-craft',      btn:'btn-dock-craft',     lockId:'lock-dock-craft',ru:'Кузница',           en:'Forge'},
+  chars:    {reqLv:6, modal:'modal-characters', btn:'btn-dock-chars',     lockId:'lock-dock-chars',ru:'Герои',             en:'Heroes'},
+  chapter2: {reqLv:10,ru:'Покупка Главы 2',     en:'Chapter 2 unlock',    chapterId:2},
+  chapter3: {reqLv:20,ru:'Покупка Главы 3',     en:'Chapter 3 unlock',    chapterId:3}
+};
+const MODAL_FEATURE_KEY={'modal-inventory':'inventory','modal-stats':'stats','modal-craft':'craft','modal-characters':'chars'};
+function isFeatureUnlocked(key){
+  const def=FEATURE_UNLOCKS[key];
+  if(!def)return true;
+  return (save?.accLv||1)>=(def.reqLv||1);
+}
+let _menuLockToastTimer=null;
+function showMenuLockToast(msg){
+  const el=document.getElementById('menu-lock-toast');
+  if(!el)return;
+  el.textContent=msg;
+  el.classList.add('show');
+  if(_menuLockToastTimer)clearTimeout(_menuLockToastTimer);
+  _menuLockToastTimer=setTimeout(()=>{el.classList.remove('show');},2400);
+}
+function syncDockLocks(){
+  const al=save?.accLv||1;
+  for(const key of ['stats','craft','chars']){
+    const def=FEATURE_UNLOCKS[key];
+    const btn=def.btn&&document.getElementById(def.btn);
+    const lockEl=def.lockId&&document.getElementById(def.lockId);
+    const unlocked=al>=def.reqLv;
+    if(btn){
+      btn.classList.toggle('is-locked',!unlocked);
+      btn.setAttribute?.('aria-disabled',unlocked?'false':'true');
+    }
+    if(lockEl){
+      lockEl.textContent=unlocked?'':`🔒 ${T('LV.','УР.')}${def.reqLv}`;
+    }
+  }
+}
 const SYS=['modal-profile','modal-characters','modal-inventory','modal-stats','modal-craft','modal-rewards','modal-settings'];
 const SYS_BTN={'modal-characters':'btn-dock-chars','modal-inventory':'btn-dock-inventory','modal-stats':'btn-dock-stats','modal-craft':'btn-dock-craft','modal-rewards':'btn-dock-rewards'};
 function syncSys(){
@@ -9622,6 +9704,13 @@ function syncSys(){
 }
 function closeSys(){SYS.forEach(i=>document.getElementById(i).classList.remove('open'));syncSys()}
 function openModal(id){
+  const featKey=MODAL_FEATURE_KEY[id];
+  if(featKey&&!isFeatureUnlocked(featKey)){
+    const def=FEATURE_UNLOCKS[featKey];
+    Sfx.play('click');
+    showMenuLockToast(`🔒 ${T(def.en,def.ru)}: ${T('unlocks at Account Lv.','откроется на Ур. аккаунта')} ${def.reqLv} (${T('now Lv.','сейчас Ур.')} ${save?.accLv||1})`);
+    return false;
+  }
   if(SYS.includes(id)&&document.getElementById(id).classList.contains('open')){closeModal(id);return}
   if((id==='modal-levelup'||id==='modal-pause'||id==='modal-gameover')&&typeof clearAllInputs==='function')clearAllInputs();
   Sfx.play('click');
@@ -9738,7 +9827,10 @@ function renderMenuLoadout(){
 }
 function updateDockNotifs(){
   const gold=save?.gold||0,gems=save?.gems||0;
-  const canBuyChar=typeof CHARACTERS!=='undefined'&&CHARACTERS.some(c=>!save?.unlockedChars?.includes(c.id)&&gold>=c.cost);
+  const charsOpen=isFeatureUnlocked('chars');
+  const statsOpen=isFeatureUnlocked('stats');
+  const craftOpen=isFeatureUnlocked('craft');
+  const canBuyChar=charsOpen&&typeof CHARACTERS!=='undefined'&&CHARACTERS.some(c=>!save?.unlockedChars?.includes(c.id)&&gold>=c.cost);
   const dotChars=document.getElementById('dot-dock-chars');
   if(dotChars)dotChars.classList.toggle('show',canBuyChar);
 
@@ -9753,16 +9845,16 @@ function updateDockNotifs(){
 
   const al=save?.accLv||1;
   const cap=typeof statCap==='function'?statCap():2;
-  const canStat=typeof STAT_UP!=='undefined'&&typeof upCost==='function'&&STAT_UP.some(u=>{
+  const canStat=statsOpen&&typeof STAT_UP!=='undefined'&&typeof upCost==='function'&&STAT_UP.some(u=>{
     const lv=Math.min(20,save?.[u.lv]||0);
     return lv<20&&al>=u.unlock&&lv<cap&&gold>=upCost(u);
   });
-  const canPet=typeof ITEMS!=='undefined'&&typeof petUpgradeDefs==='function'&&!!save?.equip?.pet&&ITEMS[save.equip.pet]?.s==='pet'&&petUpgradeDefs(save.equip.pet).some(d=>d.lv<d.max&&gems>=d.cost);
+  const canPet=statsOpen&&typeof ITEMS!=='undefined'&&typeof petUpgradeDefs==='function'&&!!save?.equip?.pet&&ITEMS[save.equip.pet]?.s==='pet'&&petUpgradeDefs(save.equip.pet).some(d=>d.lv<d.max&&gems>=d.cost);
   const dotStats=document.getElementById('dot-dock-stats');
   if(dotStats)dotStats.classList.toggle('show',canStat||canPet);
 
   const equippedGear=[save?.equip?.weapon,save?.equip?.shield,save?.equip?.art1,save?.equip?.art2,save?.equip?.art3].filter(id=>id&&ITEMS?.[id]&&ITEMS[id].s!=='pet');
-  const canCraft=typeof ITEMS!=='undefined'&&typeof getItemUpgradeDefs==='function'&&equippedGear.some(id=>getItemUpgradeDefs(id).some(d=>d.curLv<d.maxLv&&!d.isCapped&&gems>=d.cost));
+  const canCraft=craftOpen&&typeof ITEMS!=='undefined'&&typeof getItemUpgradeDefs==='function'&&equippedGear.some(id=>getItemUpgradeDefs(id).some(d=>d.curLv<d.maxLv&&!d.isCapped&&gems>=d.cost));
   const dotCraft=document.getElementById('dot-dock-craft');
   if(dotCraft)dotCraft.classList.toggle('show',canCraft);
 }
@@ -9909,6 +10001,20 @@ function renderProfile(){
     { lbl: T('Gear','Снаряж.'), ...cGear }
   ];
 
+  const roadmapRows=[
+    {reqLv:1,  name:T('Gear / Storage','Склад / Инвентарь'),       open:true},
+    {reqLv:2,  name:T('Stats & Pets','Прокачка и Питомцы'),        open:lv>=2},
+    {reqLv:4,  name:T('Forge (Gear Upgrades)','Кузница (апгрейд)'),open:lv>=4},
+    {reqLv:6,  name:T('Heroes Shop','Герои (наём бойцов)'),        open:lv>=6},
+    {reqLv:10, name:T('Chapter 2 (1,500 gold)','Глава 2 (1 500 🪙)'), open:unlockedLvls.includes(2), ready:!unlockedLvls.includes(2)&&lv>=10},
+    {reqLv:20, name:T('Chapter 3 (5,000 gold)','Глава 3 (5 000 🪙)'), open:unlockedLvls.includes(3), ready:!unlockedLvls.includes(3)&&lv>=20}
+  ];
+  const roadmapHtml=roadmapRows.map(r=>{
+    const cls=r.open?'is-open':(r.ready?'is-ready':'');
+    const st=r.open?`✓ ${T('OPEN','ОТКРЫТО')}`:(r.ready?`🔓 ${T('BUY IN MENU','КУПИТЬ В МЕНЮ')}`:`🔒 ${T('LV.','УР.')} ${r.reqLv}`);
+    return `<div class="prof-rm-row ${cls}"><div class="prof-rm-left"><span class="prof-rm-lv">${T('LV.','УР.')} ${r.reqLv}</span><span>${r.name}</span></div><span class="prof-rm-state">${st}</span></div>`;
+  }).join('');
+
   body.innerHTML = `
     <div class="prof-hero-card">
       <div class="prof-avatar-box"><img src="${curChar.portrait || 'img/heroes/hero_portrait.webp?v=2'}" alt=""></div>
@@ -9923,6 +10029,9 @@ function renderProfile(){
         <div class="prof-loadout-strip">${loadoutHtml}</div>
       </div>
     </div>
+
+    <div class="prof-section-hd">${T('Unlock Roadmap','Открытие функций по уровню')}</div>
+    <div class="prof-roadmap-list">${roadmapHtml}</div>
 
     <div class="prof-section-hd">${T('Combat Statistics','Боевая статистика')}</div>
     <div class="prof-stats-grid">
@@ -10094,25 +10203,33 @@ function updateMenuUI(){
         <span class="lvl-unlock-icon">${unlockSvg(14)}</span>
         <span class="lvl-unlock-text">${T('UNLOCK','ОТКРЫТЬ')} · ${coinIco(14)} ${lvl.cost}</span>
       `;
+      if(!unlockBtn.dataset)unlockBtn.dataset={};
       unlockBtn.dataset.warnConfirm='';
       unlockBtn.onclick=()=>{
         if(unlockBtn.disabled||save.unlockedLvls.includes(lvl.id)||(save.gold||0)<lvl.cost)return;
         const ch1Cleared=Array.isArray(save.completedLvls)&&save.completedLvls.includes(1);
-        if(lvl.id===2&&!ch1Cleared&&unlockBtn.dataset.warnConfirm!=='1'){
+        const ch2Cleared=Array.isArray(save.completedLvls)&&save.completedLvls.includes(2);
+        const needWarn=(lvl.id===2&&!ch1Cleared)||(lvl.id===3&&!ch2Cleared);
+        if(needWarn&&unlockBtn.dataset.warnConfirm!=='1'){
           unlockBtn.dataset.warnConfirm='1';
           Sfx.play('click');
           const ut=unlockBtn.querySelector('.lvl-unlock-text');
-          if(ut)ut.innerHTML=`⚠ ${T('HARD WITHOUT 2★ SET · TAP AGAIN','СЛОЖНО БЕЗ 2★ СЕТА · ЕЩЁ РАЗ')} · ${coinIco(14)} ${lvl.cost}`;
+          const warnTxt=lvl.id===3
+            ? T('HARD WITHOUT 4★ SET · TAP AGAIN','СЛОЖНО БЕЗ 4★ СЕТА · ЕЩЁ РАЗ')
+            : T('HARD WITHOUT 2★ SET · TAP AGAIN','СЛОЖНО БЕЗ 2★ СЕТА · ЕЩЁ РАЗ');
+          if(ut)ut.innerHTML=`⚠ ${warnTxt} · ${coinIco(14)} ${lvl.cost}`;
           setTimeout(()=>{
             if(unlockBtn.dataset.warnConfirm==='1'){
-              unlockBtn.dataset.warnConfirm='';
+              if(!unlockBtn.dataset)unlockBtn.dataset={};
+      unlockBtn.dataset.warnConfirm='';
               const u2=unlockBtn.querySelector('.lvl-unlock-text');
               if(u2)u2.innerHTML=`${T('UNLOCK','ОТКРЫТЬ')} · ${coinIco(14)} ${lvl.cost}`;
             }
           },4000);
           return;
         }
-        unlockBtn.dataset.warnConfirm='';
+        if(!unlockBtn.dataset)unlockBtn.dataset={};
+      unlockBtn.dataset.warnConfirm='';
         unlockBtn.disabled=true;
         save.gold-=lvl.cost;
         if(!save.unlockedLvls.includes(lvl.id))save.unlockedLvls.push(lvl.id);
@@ -10155,6 +10272,7 @@ function updateMenuUI(){
   }
 
   renderMenuLoadout();
+  syncDockLocks();
   updateDockNotifs();
   syncSoundBtnIcon();
 }
@@ -11014,54 +11132,72 @@ const _I18N_P3_EXTRA = {
     'REVIVE':'WIEDERBELEBEN',
     'WASD / Arrows — Move · Auto-fire active':'WASD / Pfeile — Bewegung · Auto-Feuer aktiv',
     'Drag anywhere to move · Auto-fire active':'Zum Bewegen ziehen · Auto-Feuer aktiv',
-    'Rec.: 1★ start · 2★ set for W30 (bosses & airdrops)':'Empf.: 1★ Start · 2★ Set für W30 (Bosse & Abwürfe)',
-    'Rec.: full 2★+ set (free after Ch.1)':'Empf.: volles 2★+ Set (gratis nach Kap.1)',
+    'Open from start · 2★ set for W30':'Von Anfang an offen · 2★ Set für W30',
+    'Buy at Lv.10 (1,500 🪙) · rec. 2★+ set':'Kauf ab Lv.10 (1.500 🪙) · Empf. 2★+ Set',
+    'Buy at Lv.20 (5,000 🪙) · rec. 4★+ set':'Kauf ab Lv.20 (5.000 🪙) · Empf. 4★+ Set',
     'HARD WITHOUT 2★ SET · TAP AGAIN':'SCHWER OHNE 2★ SET · NOCHMAL TIPPEN',
+    'HARD WITHOUT 4★ SET · TAP AGAIN':'SCHWER OHNE 4★ SET · NOCHMAL TIPPEN',
+    'Unlock Roadmap':'Freischalt-Fortschritt',
     'Recommended set progress':'Empfohlener Set-Fortschritt'
   },
   es: {
     'REVIVE':'REVIVIR',
     'WASD / Arrows — Move · Auto-fire active':'WASD / Flechas — Moverse · Disparo automático',
     'Drag anywhere to move · Auto-fire active':'Arrastra para moverte · Disparo automático',
-    'Rec.: 1★ start · 2★ set for W30 (bosses & airdrops)':'Rec.: inicio 1★ · set 2★ para O30 (jefes y suministros)',
-    'Rec.: full 2★+ set (free after Ch.1)':'Rec.: set completo 2★+ (gratis tras Cap.1)',
+    'Open from start · 2★ set for W30':'Abierta al inicio · set 2★ para O30',
+    'Buy at Lv.10 (1,500 🪙) · rec. 2★+ set':'Compra en Nv.10 (1.500 🪙) · rec. set 2★+',
+    'Buy at Lv.20 (5,000 🪙) · rec. 4★+ set':'Compra en Nv.20 (5.000 🪙) · rec. set 4★+',
     'HARD WITHOUT 2★ SET · TAP AGAIN':'DIFÍCIL SIN SET 2★ · TOCA OTRA VEZ',
+    'HARD WITHOUT 4★ SET · TAP AGAIN':'DIFÍCIL SIN SET 4★ · TOCA OTRA VEZ',
+    'Unlock Roadmap':'Desbloqueos por nivel',
     'Recommended set progress':'Progreso del set recomendado'
   },
   fr: {
     'REVIVE':'RÉANIMER',
     'WASD / Arrows — Move · Auto-fire active':'WASD / Flèches — Déplacer · Tir automatique',
     'Drag anywhere to move · Auto-fire active':'Glisser pour bouger · Tir automatique',
-    'Rec.: 1★ start · 2★ set for W30 (bosses & airdrops)':'Rec. : départ 1★ · set 2★ pour V30 (boss & largages)',
-    'Rec.: full 2★+ set (free after Ch.1)':'Rec. : set complet 2★+ (gratuit après Ch.1)',
+    'Open from start · 2★ set for W30':'Ouvert au départ · set 2★ pour V30',
+    'Buy at Lv.10 (1,500 🪙) · rec. 2★+ set':'Achat au Niv.10 (1 500 🪙) · rec. set 2★+',
+    'Buy at Lv.20 (5,000 🪙) · rec. 4★+ set':'Achat au Niv.20 (5 000 🪙) · rec. set 4★+',
     'HARD WITHOUT 2★ SET · TAP AGAIN':'DIFFICILE SANS SET 2★ · REAPPUYER',
+    'HARD WITHOUT 4★ SET · TAP AGAIN':'DIFFICILE SANS SET 4★ · REAPPUYER',
+    'Unlock Roadmap':'Déblocages par niveau',
     'Recommended set progress':'Progression du set recommandé'
   },
   zh: {
     'REVIVE':'复活',
     'WASD / Arrows — Move · Auto-fire active':'WASD / 方向键移动 · 自动射击',
     'Drag anywhere to move · Auto-fire active':'拖动屏幕移动 · 自动射击',
-    'Rec.: 1★ start · 2★ set for W30 (bosses & airdrops)':'推荐：1★开局 · W30前凑齐2★套装（首领与空投）',
-    'Rec.: full 2★+ set (free after Ch.1)':'推荐：完整2★+套装（通关第1章免费解锁）',
+    'Open from start · 2★ set for W30':'开局可用 · W30推荐2★套装',
+    'Buy at Lv.10 (1,500 🪙) · rec. 2★+ set':'10级可购买（1,500 🪙）· 推荐2★+套装',
+    'Buy at Lv.20 (5,000 🪙) · rec. 4★+ set':'20级可购买（5,000 🪙）· 推荐4★+套装',
     'HARD WITHOUT 2★ SET · TAP AGAIN':'无2★套装较难 · 再次点击确认',
+    'HARD WITHOUT 4★ SET · TAP AGAIN':'无4★套装较难 · 再次点击确认',
+    'Unlock Roadmap':'等级解锁路线',
     'Recommended set progress':'推荐套装进度'
   },
   ja: {
     'REVIVE':'復活',
     'WASD / Arrows — Move · Auto-fire active':'WASD / 矢印で移動 · オート射撃',
     'Drag anywhere to move · Auto-fire active':'ドラッグで移動 · オート射撃',
-    'Rec.: 1★ start · 2★ set for W30 (bosses & airdrops)':'推奨: 1★開始 · W30までに2★一式（ボス・投下）',
-    'Rec.: full 2★+ set (free after Ch.1)':'推奨: 2★+フル装備（第1章クリアで無料）',
+    'Open from start · 2★ set for W30':'開始時から解放 · W30は2★一式推奨',
+    'Buy at Lv.10 (1,500 🪙) · rec. 2★+ set':'Lv.10で購入（1,500 🪙）· 2★+推奨',
+    'Buy at Lv.20 (5,000 🪙) · rec. 4★+ set':'Lv.20で購入（5,000 🪙）· 4★+推奨',
     'HARD WITHOUT 2★ SET · TAP AGAIN':'2★一式なしは高難度 · もう一度タップ',
+    'HARD WITHOUT 4★ SET · TAP AGAIN':'4★一式なしは高難度 · もう一度タップ',
+    'Unlock Roadmap':'レベル解放ロードマップ',
     'Recommended set progress':'推奨装備の進捗'
   },
   pt: {
     'REVIVE':'REVIVER',
     'WASD / Arrows — Move · Auto-fire active':'WASD / Setas — Mover · Tiro automático',
     'Drag anywhere to move · Auto-fire active':'Arraste para mover · Tiro automático',
-    'Rec.: 1★ start · 2★ set for W30 (bosses & airdrops)':'Rec.: início 1★ · set 2★ p/ O30 (chefes e suprimentos)',
-    'Rec.: full 2★+ set (free after Ch.1)':'Rec.: set completo 2★+ (grátis após Cap.1)',
+    'Open from start · 2★ set for W30':'Aberta no início · set 2★ p/ O30',
+    'Buy at Lv.10 (1,500 🪙) · rec. 2★+ set':'Compre no Nv.10 (1.500 🪙) · rec. set 2★+',
+    'Buy at Lv.20 (5,000 🪙) · rec. 4★+ set':'Compre no Nv.20 (5.000 🪙) · rec. set 4★+',
     'HARD WITHOUT 2★ SET · TAP AGAIN':'DIFÍCIL SEM SET 2★ · TOQUE DE NOVO',
+    'HARD WITHOUT 4★ SET · TAP AGAIN':'DIFÍCIL SEM SET 4★ · TOQUE DE NOVO',
+    'Unlock Roadmap':'Desbloqueios por nível',
     'Recommended set progress':'Progresso do set recomendado'
   }
 };
@@ -12425,9 +12561,11 @@ function renderEquip(){
     }
     const forgeSvg=`<svg viewBox="0 0 24 24"><path fill="currentColor" d="M14.7 3.3a1 1 0 0 1 1.4 0l4.6 4.6a1 1 0 0 1 0 1.4l-2.6 2.6-1.8-1.8-9.7 9.7a1.5 1.5 0 0 1-2.1 0l-1.3-1.3a1.5 1.5 0 0 1 0-2.1l9.7-9.7-1.8-1.8 3.6-1.6z"/></svg>`;
     const petUpSvg=`<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 3l4.5 5.5h-3v7h-3v-7h-3L12 3zm-7 15h14v2.5H5V18z"/></svg>`;
+    const forgeUnlocked = isFeatureUnlocked('craft');
+    const statsUnlocked = isFeatureUnlocked('stats');
     const forgeBtnHtml = it.s==='pet'
-      ? `<button class="it-pop-forge-btn pet-mode" data-act="to-pet-up" type="button" title="${T('Upgrade Pet','Улучшить питомца')}">${petUpSvg}${T('STATS','СТАТЫ')}</button>`
-      : `<button class="it-pop-forge-btn" data-act="to-forge" data-forge-id="${invSel.inspectId}" type="button" title="${T('Upgrade in Forge','Улучшить в Кузнице')}">${forgeSvg}${T('FORGE','КУЗНИЦА')}</button>`;
+      ? `<button class="it-pop-forge-btn pet-mode${statsUnlocked?'':' is-locked'}" data-act="to-pet-up" type="button" title="${statsUnlocked?T('Upgrade Pet','Улучшить питомца'):T('Unlocks at Lv.2','Откроется на 2 ур.')}">${petUpSvg}${statsUnlocked?T('STATS','СТАТЫ'):`🔒 ${T('LV.2','УР.2')}`}</button>`
+      : `<button class="it-pop-forge-btn${forgeUnlocked?'':' is-locked'}" data-act="to-forge" data-forge-id="${invSel.inspectId}" type="button" title="${forgeUnlocked?T('Upgrade in Forge','Улучшить в Кузнице'):T('Unlocks at Lv.4','Откроется на 4 ур.')}">${forgeSvg}${forgeUnlocked?T('FORGE','КУЗНИЦА'):`🔒 ${T('LV.4','УР.4')}`}</button>`;
 
     const cmpId = (!isEqHere && eq[sl] && ITEMS[eq[sl]] && eq[sl] !== invSel.inspectId) ? eq[sl] : null;
     const cmpItem = cmpId ? ITEMS[cmpId] : null;
@@ -12850,11 +12988,11 @@ function renderInventory(){
 // ===== УРОВЕНЬ ВЫЖИВШЕГО И ПРОКАЧКА ХАРАКТЕРИСТИК =====
 function accNeed(lv){
   const n = Math.max(1, Math.floor(lv) || 1);
-  if(n <= 12) return Math.round(480 * Math.pow(1.30, n - 1));
-  // Плавный полиномиальный рост после 12 ур. (без экспоненциального взрыва до десятков миллионов XP)
-  const base12 = Math.round(480 * Math.pow(1.30, 11));
-  const d = n - 12;
-  return Math.round(base12 + d * 1450 + d * d * 75);
+  // Органичная прогрессия аккаунта: Ур.2 за 1-2 боя (300 XP), Ур.4 (~1400), Ур.6 (~3300), Ур.10 (~10100 к концу Гл.1), Ур.20 (~41500 к концу Гл.2)
+  if(n <= 10) return Math.round(300 + (n - 1) * 150 + (n - 1) * (n - 1) * 11);
+  const base10 = Math.round(300 + 9 * 150 + 81 * 11);
+  const d = n - 10;
+  return Math.round(base10 + d * 135 + d * d * 5);
 }
 function gainAccXp(n){save.accLv=save.accLv||1;save.accXp=(save.accXp||0)+n;let up=0;
   while(save.accXp>=accNeed(save.accLv)){save.accXp-=accNeed(save.accLv);save.accLv++;up++}persist();return up}
@@ -15899,10 +16037,11 @@ function quitToMenu(){
       if((G.t || 0) > (save.bestTime || 0)) save.bestTime = Math.floor(G.t);
       if(collectedGold > 0 || crystalDelta > 0 || killsDelta > 0) persist();
     }
-    const totalAccXp=(G.accXpKills||0)+(G.accXpWaves||0);
-    const xpG=totalAccXp-(G.xpGiven||0);
+    const accXpMult = (G.lvlConfig && G.lvlConfig.multAccXp) || (G.lvlConfig?.id === 3 ? 1.75 : (G.lvlConfig?.id === 2 ? 1.45 : 1.0));
+    const totalAccXp=Math.round(((G.accXpKills||0)+(G.accXpWaves||0))*accXpMult);
+    const xpG=Math.max(0,totalAccXp-(G.xpGiven||0));
     if(xpG>0){
-      G.xpGiven=totalAccXp;
+      G.xpGiven=(G.xpGiven||0)+xpG;
       gainAccXp(xpG);
     }
     G.run = false;
@@ -18300,26 +18439,30 @@ function die(isVictory){
   save.totalGemsEarned=(save.totalGemsEarned||0)+crystalDelta;
   G.crystalsBanked=earnedCrystals;
 
-  const totalAccXp=(G.accXpKills||0)+(G.accXpWaves||0);
-  const xpG=totalAccXp-(G.xpGiven||0);
-  G.xpGiven=(G.xpGiven||0)+xpG;
-  G.upd=(G.upd||0)+gainAccXp(xpG);
-
   const curLvlId=G.lvlConfig?G.lvlConfig.id:1;
   const maxW = G.lvlConfig?.maxWaves || (curLvlId===1?30:(curLvlId===2?40:50));
   const finalWave=Math.min(maxW,G.wave||1);
   if(finalWave>(save.maxWave||1))save.maxWave=finalWave;
   if(!save.maxWaveByLvl)save.maxWaveByLvl={};
   if(finalWave>((save.maxWaveByLvl[curLvlId])||0))save.maxWaveByLvl[curLvlId]=finalWave;
+
+  const accXpMult = G.lvlConfig?.multAccXp || (curLvlId === 3 ? 1.75 : (curLvlId === 2 ? 1.45 : 1.0));
+  const rawAccXp = (G.accXpKills || 0) + (G.accXpWaves || 0);
+  const firstClearBonus = (isVictory && !(Array.isArray(save.completedLvls) && save.completedLvls.includes(curLvlId))) ? 1.5 : 1.0;
+  const winAccBonus = isVictory ? Math.round((curLvlId === 3 ? 2500 : (curLvlId === 2 ? 1500 : 650)) * firstClearBonus) : 0;
+  const totalAccXp = Math.round(rawAccXp * accXpMult) + winAccBonus;
+  const xpG = Math.max(0, totalAccXp - (G.xpGiven || 0));
+  G.xpGiven = (G.xpGiven || 0) + xpG;
+  const prevAccLv = save.accLv || 1;
+  G.upd = (G.upd || 0) + gainAccXp(xpG);
+  const newAccLv = save.accLv || 1;
+  G.newlyUnlockedFeatures = Object.values(FEATURE_UNLOCKS).filter(f => f.reqLv > prevAccLv && f.reqLv <= newAccLv);
+
   if(isVictory){
     if(!Array.isArray(save.completedLvls))save.completedLvls=[];
     if(!save.completedLvls.includes(curLvlId))save.completedLvls.push(curLvlId);
-    G.justUnlockedNext=((curLvlId===1 && !save.unlockedLvls.includes(2)) || (curLvlId===2 && !save.unlockedLvls.includes(3)));
-    if(curLvlId===1 && !save.unlockedLvls.includes(2)) save.unlockedLvls.push(2);
-    if(curLvlId===2 && !save.unlockedLvls.includes(3)) save.unlockedLvls.push(3);
-  } else {
-    G.justUnlockedNext=false;
   }
+  G.justUnlockedNext = false;
   persist();
 
   const goModal = document.getElementById('modal-gameover');
@@ -18467,18 +18610,28 @@ function die(isVictory){
     }
   }
 
-  // Баннер кампании: открыт новый сектор / все секторы зачищены
+  // Баннер прогрессии: новые функции/локации по уровню аккаунта или зачистка всех секторов
   const nextIdx = LEVELS.findIndex(l => l.id === curLvlId + 1);
-  const hasNext = !!(isVictory && nextIdx >= 0 && (save.unlockedLvls || []).includes(curLvlId + 1));
+  const nextLvlDef = nextIdx >= 0 ? LEVELS[nextIdx] : null;
+  const hasNext = !!(isVictory && nextLvlDef && (save.unlockedLvls || []).includes(nextLvlDef.id));
   const unlockBanner = document.getElementById('go-unlock-banner');
   const unlockTxt = document.getElementById('go-unlock-txt');
+  const newFeats = Array.isArray(G.newlyUnlockedFeatures) ? G.newlyUnlockedFeatures : [];
   if(unlockBanner && unlockTxt){
     if(isVictory && nextIdx < 0){
       unlockBanner.style.display = 'flex';
       unlockTxt.textContent = T('ALL SECTORS CLEARED!','ВСЕ СЕКТОРЫ ЗАЧИЩЕНЫ!');
-    } else if(isVictory && hasNext && G.justUnlockedNext){
+    } else if(newFeats.length > 0){
       unlockBanner.style.display = 'flex';
-      unlockTxt.textContent = T('NEW SECTOR UNLOCKED','ОТКРЫТ НОВЫЙ СЕКТОР') + ': ' + (LEVELS[nextIdx] && LEVELS[nextIdx].name ? trText(LEVELS[nextIdx].name) : '');
+      const names = newFeats.map(f => T(f.en, f.ru)).join(' · ');
+      unlockTxt.textContent = `🔓 ${T('UNLOCKED','ОТКРЫТО')}: ${names}`;
+    } else if(isVictory && nextLvlDef && !(save.unlockedLvls || []).includes(nextLvlDef.id)){
+      unlockBanner.style.display = 'flex';
+      if((save.accLv || 1) >= nextLvlDef.reqLv){
+        unlockTxt.textContent = `🔓 ${T('READY TO BUY IN MENU','ДОСТУПНО К ПОКУПКЕ В МЕНЮ')}: ${T(nextLvlDef.nameEn||nextLvlDef.name, nextLvlDef.name)} (${nextLvlDef.cost} 🪙)`;
+      } else {
+        unlockTxt.textContent = `⭐ ${T('REACH LV.','НУЖЕН УР.')} ${nextLvlDef.reqLv} ${T('TO BUY','ДЛЯ ПОКУПКИ')}: ${T(nextLvlDef.nameEn||nextLvlDef.name, nextLvlDef.name)}`;
+      }
     } else {
       unlockBanner.style.display = 'none';
     }

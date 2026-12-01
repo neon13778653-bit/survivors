@@ -144,9 +144,11 @@ async function testPlaytestAuditFixes(){
  assert.equal(e.run('BUTCHER_RUSH_HIT_R'),58);
  assert.equal(e.run('BUTCHER_SPIN_RADIUS'),85);
 
- // BAL-007 & BAL-008: Ch2 unlock gate & AA-12 tighter spread/range
- assert.equal(e.run('LEVELS[1].reqLv'),5);
- assert.equal(e.run('LEVELS[1].cost'),600);
+ // BAL-007 & BAL-008: Ch2/Ch3 unlock gates (Lv.10 + 1500 / Lv.20 + 5000) & AA-12 tighter spread/range
+ assert.equal(e.run('LEVELS[1].reqLv'),10);
+ assert.equal(e.run('LEVELS[1].cost'),1500);
+ assert.equal(e.run('LEVELS[2].reqLv'),20);
+ assert.equal(e.run('LEVELS[2].cost'),5000);
  assert.ok(e.run('ITEMS.w_aa12.spread')<=0.25);
  assert.ok(parseInt(e.run('ITEMS.w_aa12.range'),10)>=250);
  // 8-language localization check for new Package 2-3 strings
@@ -435,5 +437,75 @@ async function testTesterFeedbackFixes(){
  assert.equal(pityNorm.b,3,'overflow bossLootPity must clamp to 3');
  assert.equal(pityNorm.c,0,'NaN bossLootPity must clamp to 0');
 }
-(async()=>{for(const test of [testFrameTransitions,testRevive,testDamageAndStats,testEconomyAndRarity,testSecondaryAndWaves,testGroundDamageAndHealing,testEvolutionSlots,testCadenceAndRefund,testAdaptiveDifficultyAndFixes,testPlaytestAuditFixes,testTesterFeedbackFixes]){await test();console.log('PASS '+test.name);}})().catch(e=>{console.error(e);process.exitCode=1;});
+
+async function testAccountXpAndUnlocks(){
+ const e=await fresh();
+ // 1. At Lv.1 only Inventory/Gear is open; Stats (Lv.2), Forge (Lv.4), Heroes (Lv.6) are locked
+ assert.equal(e.run('save.accLv'),1);
+ assert.equal(e.run("isFeatureUnlocked('inventory')"),true);
+ assert.equal(e.run("isFeatureUnlocked('stats')"),false);
+ assert.equal(e.run("isFeatureUnlocked('craft')"),false);
+ assert.equal(e.run("isFeatureUnlocked('chars')"),false);
+ assert.equal(e.run("openModal('modal-stats')"),false,'Stats modal blocked at Lv.1');
+ assert.equal(e.run("openModal('modal-craft')"),false,'Forge modal blocked at Lv.1');
+ assert.equal(e.run("openModal('modal-characters')"),false,'Heroes modal blocked at Lv.1');
+ assert.notEqual(e.run("openModal('modal-inventory')"),false,'Inventory modal must be open at Lv.1');
+ assert.equal(e.element('btn-dock-stats').classList.contains('is-locked'),true);
+ assert.equal(e.element('btn-dock-craft').classList.contains('is-locked'),true);
+ assert.equal(e.element('btn-dock-chars').classList.contains('is-locked'),true);
+
+ // 2. Progressive unlocks at Lv.2, Lv.4, Lv.6
+ e.run('save.accLv=2;updateMenuUI()');
+ assert.equal(e.run("isFeatureUnlocked('stats')"),true);
+ assert.equal(e.run("isFeatureUnlocked('craft')"),false);
+ assert.equal(e.element('btn-dock-stats').classList.contains('is-locked'),false);
+ e.run('save.accLv=4;updateMenuUI()');
+ assert.equal(e.run("isFeatureUnlocked('craft')"),true);
+ assert.equal(e.run("isFeatureUnlocked('chars')"),false);
+ e.run('save.accLv=6;updateMenuUI()');
+ assert.equal(e.run("isFeatureUnlocked('chars')"),true);
+ assert.equal(e.element('btn-dock-chars').classList.contains('is-locked'),false);
+
+ // 3. New organic Account XP curve: Lv.1->2 <= 350, cumTo10 around 9k-12k, cumTo20 around 35k-48k
+ const curve=e.run(`(()=>{
+  let c10=0,c20=0;
+  for(let lv=1;lv<10;lv++) c10+=accNeed(lv);
+  for(let lv=1;lv<20;lv++) c20+=accNeed(lv);
+  return {lv1:accNeed(1),c10,c20};
+ })()`);
+ assert.ok(curve.lv1>=250 && curve.lv1<=350,`Lv.1->2 XP should be 250..350, got ${curve.lv1}`);
+ assert.ok(curve.c10>=8500 && curve.c10<=12500,`Cumulative XP to Lv.10 should be ~10k, got ${curve.c10}`);
+ assert.ok(curve.c20>=34000 && curve.c20<=48000,`Cumulative XP to Lv.20 should be ~41k, got ${curve.c20}`);
+
+ // 4. Chapters 2 & 3 require Lv.10 + 1500 gold and Lv.20 + 5000 gold (no free auto-unlock on clear)
+ assert.equal(e.run('LEVELS[1].reqLv'),10);
+ assert.equal(e.run('LEVELS[1].cost'),1500);
+ assert.equal(e.run('LEVELS[2].reqLv'),20);
+ assert.equal(e.run('LEVELS[2].cost'),5000);
+
+ // Cannot buy Ch2 at Lv.9 even with 10,000 gold
+ e.run('save.accLv=9;save.gold=10000;selectedLvlIdx=1;updateMenuUI()');
+ assert.equal(e.element('btn-lvl-unlock').disabled,true,'Ch2 must stay locked below Lv.10');
+ // At Lv.10 with 1500+ gold, can buy Ch2 (with 2-tap caution if Ch1 not cleared)
+ e.run('save.accLv=10;save.completedLvls=[1];updateMenuUI()');
+ assert.equal(e.element('btn-lvl-unlock').disabled,false,'Ch2 must be buyable at Lv.10 with 1500 gold');
+ e.element('btn-lvl-unlock').onclick();
+ assert.equal(e.run('save.unlockedLvls.includes(2)'),true,'Buying Ch2 must unlock Chapter 2');
+ assert.equal(e.run('save.gold'),8500,'Buying Ch2 must deduct 1500 gold');
+
+ // Cannot buy Ch3 at Lv.19 even with 8500 gold
+ e.run('save.accLv=19;selectedLvlIdx=2;updateMenuUI()');
+ assert.equal(e.element('btn-lvl-unlock').disabled,true,'Ch3 must stay locked below Lv.20');
+ // At Lv.20 with 5000+ gold, can buy Ch3
+ e.run('save.accLv=20;save.completedLvls=[1,2];updateMenuUI()');
+ assert.equal(e.element('btn-lvl-unlock').disabled,false,'Ch3 must be buyable at Lv.20 with 5000 gold');
+ e.element('btn-lvl-unlock').onclick();
+ assert.equal(e.run('save.unlockedLvls.includes(3)'),true,'Buying Ch3 must unlock Chapter 3');
+ assert.equal(e.run('save.gold'),3500,'Buying Ch3 must deduct 5000 gold');
+
+ // 5. Profile renders unlock roadmap
+ e.run("openModal('modal-profile')");
+ assert.ok(e.element('profile-body').innerHTML.includes('prof-roadmap-list'),'Profile must render unlock roadmap');
+}
+(async()=>{for(const test of [testFrameTransitions,testRevive,testDamageAndStats,testEconomyAndRarity,testSecondaryAndWaves,testGroundDamageAndHealing,testEvolutionSlots,testCadenceAndRefund,testAdaptiveDifficultyAndFixes,testPlaytestAuditFixes,testTesterFeedbackFixes,testAccountXpAndUnlocks]){await test();console.log('PASS '+test.name);}})().catch(e=>{console.error(e);process.exitCode=1;});
 
