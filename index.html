@@ -3346,30 +3346,37 @@ button:disabled{opacity:.35;cursor:default;transform:none}
   .hud-pause-btn { width: 26px; height: 26px; }
 }
 
-/* Кнопка быстрого скипа 5 волн */
+/* Компактная строка кнопок быстрого пропуска волн и боссов (аккуратно под HUD / полосой босса) */
+.hud-skip-row{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  pointer-events:none;
+  margin-top:1px;
+}
 .test-skip-wave-btn{
-  position:absolute;top:92px;left:12px;z-index:5;pointer-events:auto;
-  height:26px;
-  background:linear-gradient(180deg,rgba(24,33,52,0.94) 0%,rgba(11,16,28,0.96) 100%);
-  border:1px solid rgba(251,146,60,0.48);
-  box-shadow:0 4px 10px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.08);
-  border-radius:9px;
+  position:relative;z-index:5;pointer-events:auto;
+  height:24px;
+  background:linear-gradient(180deg,rgba(24,33,52,0.92) 0%,rgba(11,16,28,0.95) 100%);
+  border:1px solid rgba(251,146,60,0.45);
+  box-shadow:0 3px 8px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.08);
+  border-radius:8px;
   color:#fed7aa;
   font-family:'Rajdhani',sans-serif;
-  font-size:11.5px;
+  font-size:11px;
   font-weight:800;
-  letter-spacing:0.4px;
-  padding:0 9px;
+  letter-spacing:0.35px;
+  padding:0 8px;
   cursor:pointer;
   display:inline-flex;
   align-items:center;
-  gap:5px;
+  gap:4px;
   transition:all .15s ease;
 }
 .test-skip-wave-btn:hover{
   border-color:#fb923c;
   color:#fff7ed;
-  box-shadow:0 4px 14px rgba(249,115,22,0.35);
+  box-shadow:0 4px 12px rgba(249,115,22,0.35);
 }
 .test-skip-wave-btn:active{transform:translateY(1px)}
 .test-skip-wave-btn:disabled{opacity:.42;cursor:default;transform:none}
@@ -3377,34 +3384,34 @@ button:disabled{opacity:.35;cursor:default;transform:none}
 
 /* Кнопка быстрого пропуска / битвы с боссом */
 .test-skip-boss-btn{
-  position:absolute;top:123px;left:12px;z-index:5;pointer-events:auto;
-  height:26px;
-  background:linear-gradient(180deg,rgba(36,16,24,0.94) 0%,rgba(16,8,14,0.96) 100%);
-  border:1px solid rgba(248,113,113,0.48);
-  box-shadow:0 4px 10px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.08);
-  border-radius:9px;
+  position:relative;z-index:5;pointer-events:auto;
+  height:24px;
+  background:linear-gradient(180deg,rgba(36,16,24,0.92) 0%,rgba(16,8,14,0.95) 100%);
+  border:1px solid rgba(248,113,113,0.45);
+  box-shadow:0 3px 8px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.08);
+  border-radius:8px;
   color:#fecaca;
   font-family:'Rajdhani',sans-serif;
-  font-size:11.5px;
+  font-size:11px;
   font-weight:800;
-  letter-spacing:0.4px;
-  padding:0 9px;
+  letter-spacing:0.35px;
+  padding:0 8px;
   cursor:pointer;
   display:inline-flex;
   align-items:center;
-  gap:5px;
+  gap:4px;
   transition:all .15s ease;
 }
 .test-skip-boss-btn:hover{
   border-color:#ef4444;
   color:#fee2e2;
-  box-shadow:0 4px 14px rgba(239,68,68,0.4);
+  box-shadow:0 4px 12px rgba(239,68,68,0.4);
 }
 .test-skip-boss-btn:active{transform:translateY(1px)}
 .test-skip-boss-btn:disabled{opacity:.42;cursor:default;transform:none}
 #screen-game.boss-hud-active .test-skip-boss-btn{
   border-color:rgba(248,113,113,0.85);
-  box-shadow:0 0 14px rgba(239,68,68,0.4), inset 0 1px 0 rgba(255,255,255,0.16);
+  box-shadow:0 0 12px rgba(239,68,68,0.4), inset 0 1px 0 rgba(255,255,255,0.16);
 }
 
 /* ===== ЧИСТЫЙ ХП-БАР БОССА В HUD (БЕЗ ЛИШНЕГО ФОНА) ===== */
@@ -3467,7 +3474,7 @@ button:disabled{opacity:.35;cursor:default;transform:none}
 .hud-banner-stack {
   position: absolute;
   left: 50%;
-  top: 90px;
+  top: 120px;
   transform: translateX(-50%);
   width: min(332px, calc(100% - 24px));
   display: flex;
@@ -3481,7 +3488,7 @@ button:disabled{opacity:.35;cursor:default;transform:none}
   top: calc(22% + 96px);
 }
 #screen-game.boss-hud-active:not(.boss-warning-active) .hud-banner-stack {
-  top: 120px;
+  top: 148px;
 }
 .hud-enrage-banner {
   display: none;
@@ -4406,6 +4413,18 @@ button:disabled{opacity:.35;cursor:default;transform:none}
         </div>
       </div>
 
+      <!-- Кнопки быстрого пропуска волн и перехода к боссу -->
+      <div class="hud-skip-row">
+        <button id="btn-test-skip-wave" class="test-skip-wave-btn" type="button">
+          <svg viewBox="0 0 20 20" width="11" height="11" aria-hidden="true"><path d="M3 4.5v11l6.5-5.5L3 4.5zm7.5 0v11L17 10l-6.5-5.5z" fill="#fb923c"/></svg>
+          <span>СКИП +5 ВОЛН</span>
+        </button>
+        <button id="btn-test-skip-boss" class="test-skip-boss-btn" type="button">
+          <svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M12 2C7.58 2 4 5.58 4 10c0 2.5 1.15 4.73 2.95 6.22V19a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-2.78C18.85 14.73 20 12.5 20 10c0-4.42-3.58-8-8-8zm-3 10a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2zm6 0a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2z" fill="#f87171"/></svg>
+          <span>СКИП БОССА</span>
+        </button>
+      </div>
+
       <!-- ВЕРТИКАЛЬНЫЙ СТЕК ВЕРХНИХ УВЕДОМЛЕНИЙ (ФАЗА БОССА + КАРТОЧКА ДРОПА БЕЗ НАЛОЖЕНИЯ) -->
       <div class="hud-banner-stack" id="hud-banner-stack">
         <!-- БАННЕР ФАЗЫ 2 / ЯРОСТИ БОССА -->
@@ -4433,17 +4452,6 @@ button:disabled{opacity:.35;cursor:default;transform:none}
 
       <!-- ПОДСКАЗКА УПРАВЛЕНИЯ В ПЕРВОМ БОЮ (UX-001) -->
       <div id="hud-controls-hint" class="hud-controls-hint" style="display:none;position:fixed;left:50%;bottom:74px;transform:translateX(-50%);z-index:28;pointer-events:none;padding:8px 14px;border-radius:999px;background:rgba(9,13,24,0.86);border:1px solid rgba(56,189,248,0.45);color:#e2e8f0;font:700 12px/1.25 'Rajdhani',sans-serif;letter-spacing:.4px;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,0.48);transition:opacity .35s ease"></div>
-
-      <!-- Кнопка пропуска 5 волн (только ?dev=1) -->
-      <button id="btn-test-skip-wave" class="test-skip-wave-btn" type="button" style="display:none">
-        <svg viewBox="0 0 20 20" width="12" height="12" aria-hidden="true"><path d="M3 4.5v11l6.5-5.5L3 4.5zm7.5 0v11L17 10l-6.5-5.5z" fill="#fb923c"/></svg>
-        <span>СКИП +5 ВОЛН</span>
-      </button>
-      <!-- Кнопка пропуска босса (только ?dev=1) -->
-      <button id="btn-test-skip-boss" class="test-skip-boss-btn" type="button" style="display:none">
-        <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M12 2C7.58 2 4 5.58 4 10c0 2.5 1.15 4.73 2.95 6.22V19a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-2.78C18.85 14.73 20 12.5 20 10c0-4.42-3.58-8-8-8zm-3 10a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2zm6 0a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2z" fill="#f87171"/></svg>
-        <span>СКИП БОССА</span>
-      </button>
     </div>
 
     <!-- ===== МОДАЛКА: ИНВЕНТАРЬ ===== -->
@@ -16247,11 +16255,9 @@ function testSkipBoss(){
     g.bossArena = null;
     g.bossWarning = null;
     g.bossShockwaves = [];
-    if(typeof closeEndingCutscene === 'function') closeEndingCutscene();
-  if(typeof hideEnrageBanner === 'function') hideEnrageBanner();
+    if(typeof hideEnrageBanner === 'function') hideEnrageBanner();
     const gameHudEl = document.getElementById('screen-game');
     if(gameHudEl) gameHudEl.classList.remove('boss-hud-active', 'boss-warning-active');
-if(typeof hideEnrageBanner === 'function') hideEnrageBanner();
     const nameEl = document.getElementById('hud-boss-name');
     if(nameEl) nameEl.textContent = '';
     const curEl = document.getElementById('hud-boss-hp-cur');
@@ -16271,13 +16277,13 @@ if(typeof hideEnrageBanner === 'function') hideEnrageBanner();
 }
 const skipWaveBtnEl = document.getElementById('btn-test-skip-wave');
 if(skipWaveBtnEl){
-  skipWaveBtnEl.style.display = DEV_TOOLS ? '' : 'none';
-  skipWaveBtnEl.onclick = DEV_TOOLS ? (() => testSkipWaves(5)) : null;
+  skipWaveBtnEl.style.display = '';
+  skipWaveBtnEl.onclick = () => testSkipWaves(5);
 }
 const skipBossBtnEl = document.getElementById('btn-test-skip-boss');
 if(skipBossBtnEl){
-  skipBossBtnEl.style.display = DEV_TOOLS ? '' : 'none';
-  skipBossBtnEl.onclick = DEV_TOOLS ? (() => testSkipBoss()) : null;
+  skipBossBtnEl.style.display = '';
+  skipBossBtnEl.onclick = () => testSkipBoss();
 }
 
 function quitToMenu(){

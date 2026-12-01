@@ -131,8 +131,8 @@ async function testProgression() {
   assert.equal(e.run('JSON.stringify(save.unlockedLvls)'), '[1]', 'Browsing/inventory must not unlock chapters');
   assert.equal(e.context.G, null, 'Locked chapters cannot start');
   assert.equal(e.run('DEV_TOOLS'), false);
-  assert.equal(e.element('btn-test-skip-wave').style.display, 'none', 'Release build must hide wave skip button');
-  assert.equal(e.element('btn-test-skip-boss').style.display, 'none', 'Release build must hide boss skip button');
+  assert.notEqual(e.element('btn-test-skip-wave').style.display, 'none', 'Wave skip button must be visible for player testing');
+  assert.notEqual(e.element('btn-test-skip-boss').style.display, 'none', 'Boss skip button must be visible for player testing');
   e.run('selectedLvlIdx=0; startGame();');
   e.emit('keydown');
   assert.equal(e.context.G.wave, 1, 'Release keyboard shortcuts must not skip waves');
