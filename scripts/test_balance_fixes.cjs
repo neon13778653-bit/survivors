@@ -377,6 +377,63 @@ async function testTesterFeedbackFixes(){
  })()`);
  assert.equal(pityCap.pityAfter,0,'bossLootPity must reset to 0 when tier pool is exhausted (no unbounded growth)');
  assert.ok(pityCap.crystalsSpawned>12,'exhausted bossLootPity must pay out bonus crystals');
+
+ // 8. Audit bug fixes: m_void safe-orbit pull (no suicide pull), Lv.38-54 bonus cards before Lv.55 cap, bossLootPity sanitize
+ const voidSafe=e.run(`(()=>{
+  drawGame=()=>{};drawLobby=()=>{};W=1280;H=720;
+  save.unlockedLvls=[1,2,3];selectedLvlIdx=2;save.inv=Object.keys(ITEMS);
+  save.equip={weapon:'m_void',shield:'sh_aegis',pet:null,art1:null,art2:null,art3:null};
+  startGame();G.spawnT=0;G.spawn=1e9;G.nextAirdropT=1e9;G.enemies=[];G.p.voidSingularity=2;
+  const closeMob={x:G.p.x+48,y:G.p.y,hp:99999,maxHp:99999,c:{r:14,speed:0,damage:0,xp:1},dead:false,fl:0,oh:0,facing:1,animT:0,kbVx:0,kbVy:0};
+  const farMob={x:G.p.x+170,y:G.p.y,hp:99999,maxHp:99999,c:{r:14,speed:0,damage:0,xp:1},dead:false,fl:0,oh:0,facing:1,animT:0,kbVx:0,kbVy:0};
+  G.enemies.push(closeMob,farMob);G.p.cd=0;
+  update(1/60);
+  const closeAfterD=Math.hypot(closeMob.x-G.p.x,closeMob.y-G.p.y);
+  const farAfterD=Math.hypot(farMob.x-G.p.x,farMob.y-G.p.y);
+  const closeKbOut=closeMob.kbVx;
+  // Also verify void_singularity vortex pushes close mob outward rather than sucking onto player
+  closeMob.x=G.p.x+45;closeMob.y=G.p.y;closeMob.kbVx=0;closeMob.kbVy=0;G.p.cd=99;
+  update(1/60);
+  const afterVorD=Math.hypot(closeMob.x-G.p.x,closeMob.y-G.p.y);
+  return {closeAfterD,farAfterD,closeKbOut,afterVorD};
+ })()`);
+ assert.ok(voidSafe.closeKbOut>=150,`m_void must repel close mob outward instead of pulling into hitbox, kbVx=${voidSafe.closeKbOut}`);
+ assert.ok(voidSafe.farAfterD>=103,`m_void pull must stop at safe orbit (>=104px), got ${voidSafe.farAfterD}`);
+ assert.ok(voidSafe.afterVorD>45,`void_singularity vortex must not suck close mob inward, d=${voidSafe.afterVorD}`);
+
+ const lvlBonus=e.run(`(()=>{
+  drawGame=()=>{};drawLobby=()=>{};W=1280;H=720;
+  save.unlockedLvls=[1,2,3];selectedLvlIdx=2;save.inv=Object.keys(ITEMS);
+  save.equip={weapon:'m_astral',shield:'sh_aegis',pet:'pet_treant',art1:'art_crown',art2:'art_heart',art3:'art_singularity'};
+  startGame();G.spawnT=0;G.spawn=1e9;G.nextAirdropT=1e9;G.enemies=[];
+  let pickedBelowCap=0, autoAtCap=0, maxLvl=0;
+  for(let s=0;s<62;s++){
+    G.xp=G.need+1;
+    update(1/60);
+    if(G.lvl>maxLvl)maxLvl=G.lvl;
+    if(G.pause){
+      const btns=document.getElementById('levelup-cards-box').querySelectorAll('button');
+      if(G.lvl<MAX_RUN_LVL) pickedBelowCap++;
+      btns[0].onclick();
+    } else if(G.lvl>=MAX_RUN_LVL){
+      autoAtCap++;
+    }
+  }
+  return {pickedBelowCap,autoAtCap,maxLvl};
+ })()`);
+ assert.equal(lvlBonus.maxLvl,55,'Run level must cap cleanly at MAX_RUN_LVL (55)');
+ assert.equal(lvlBonus.pickedBelowCap,53,'Levels 2..54 must all present upgrade/bonus cards (no premature Lv.38 cutoff)');
+ assert.ok(lvlBonus.autoAtCap>=6,'Post-Lv.55 overflow must auto-grant seamless max-level bonus without modal');
+
+ const pityNorm=e.run(`(()=>{
+  save.bossLootPity=-10;normalizeSave();const a=save.bossLootPity;
+  save.bossLootPity=99;normalizeSave();const b=save.bossLootPity;
+  save.bossLootPity=NaN;normalizeSave();const c=save.bossLootPity;
+  return {a,b,c};
+ })()`);
+ assert.equal(pityNorm.a,0,'negative bossLootPity must clamp to 0');
+ assert.equal(pityNorm.b,3,'overflow bossLootPity must clamp to 3');
+ assert.equal(pityNorm.c,0,'NaN bossLootPity must clamp to 0');
 }
 (async()=>{for(const test of [testFrameTransitions,testRevive,testDamageAndStats,testEconomyAndRarity,testSecondaryAndWaves,testGroundDamageAndHealing,testEvolutionSlots,testCadenceAndRefund,testAdaptiveDifficultyAndFixes,testPlaytestAuditFixes,testTesterFeedbackFixes]){await test();console.log('PASS '+test.name);}})().catch(e=>{console.error(e);process.exitCode=1;});
 

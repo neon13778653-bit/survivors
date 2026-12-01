@@ -9203,6 +9203,7 @@ function normalizeSave(){
     save[k]=Number.isFinite(save[k])?Math.max(0,save[k]):(k==='gems'?15:0);
   }
   save.accLv=Number.isFinite(save.accLv)?Math.max(1,Math.floor(save.accLv)):1;
+  save.bossLootPity=Number.isFinite(save.bossLootPity)?Math.min(3,Math.max(0,Math.floor(save.bossLootPity))):0;
   if(!save.equip||typeof save.equip!=='object'||Array.isArray(save.equip))save.equip={weapon:'w_pistol',shield:null,pet:null,art1:null,art2:null,art3:null};
   if(!save.itemUpgrades||typeof save.itemUpgrades!=='object'||Array.isArray(save.itemUpgrades))save.itemUpgrades={};
   if(save.itemUpgrades.pet_dog && !save.itemUpgrades.pet_bat){
@@ -17977,9 +17978,9 @@ function triggerLevelUp(){
     pushChoice(nextAb);
   }
 
-  // Если все способности и слоты уже полностью прокачаны (достигнут потолок билда) —
-  // не прерываем геймплей модалкой, а сразу начисляем бонус максимального уровня!
-  if(ch.length === 0){
+  // Если достигнут реальный потолок забега (MAX_RUN_LVL) и обычных карт больше нет —
+  // не прерываем геймплей модалкой, а сразу начисляем авто-бонус максимального уровня!
+  if(ch.length === 0 && G.lvl >= MAX_RUN_LVL){
     G.pause = false;
     const p = G.p;
     const bonusGold = 55;
@@ -18002,7 +18003,7 @@ function triggerLevelUp(){
     return;
   }
 
-  // Если доступных карт меньше 3 (или часть слотов закрыта) — предлагаем боевые трофеи, скейл урона и исцеление
+  // Если доступных карт меньше 3 (включая уровни ~38–54 после заполнения 7 слотов) — предлагаем повторяемые боевые бонусы
   if(ch.length < 3){
     const bonusCards = [
       {
@@ -18012,11 +18013,11 @@ function triggerLevelUp(){
         cat: isMagicWep ? 'magic' : 'weapon',
         max: 99,
         isBonus: true,
-        desc: 'Увеличивает весь наносимый урон героя на +6%.',
-        descEn: 'Increases all hero damage by +6%.',
+        desc: 'Увеличивает весь наносимый урон героя на +4%.',
+        descEn: 'Increases all hero damage by +4%.',
         apply: p => {
-          p.dmg *= 1.06;
-          showGameToast('⚡ +6% ' + T('DAMAGE!','УРОНА!'), '#38bdf8', 2.0);
+          p.dmg *= 1.04;
+          showGameToast('⚡ +4% ' + T('DAMAGE!','УРОНА!'), '#38bdf8', 2.0);
         }
       },
       {
@@ -18026,15 +18027,15 @@ function triggerLevelUp(){
         cat: isMagicWep ? 'magic' : 'weapon',
         max: 99,
         isBonus: true,
-        desc: 'Повышает темп стрельбы/каста на +5% (при достижении лимита переходит в урон).',
-        descEn: 'Increases attack/cast speed by +5% (overflow converts into damage).',
+        desc: 'Повышает темп стрельбы/каста на +4% (при достижении лимита переходит в урон).',
+        descEn: 'Increases attack/cast speed by +4% (overflow converts into damage).',
         apply: p => {
-          const targetCool = (p.cool || 0.4) / 1.05;
+          const targetCool = (p.cool || 0.4) / 1.04;
           const wep = (typeof G !== 'undefined' && G && G.weaponDef) || null;
           const clamped = clampPlayerCooldown(targetCool, wep, p);
           p.cool = clamped;
           applyRateOverflowDamage(p, targetCool, clamped);
-          showGameToast('🔥 +5% ' + T('FIRE RATE!','ТЕМПА ОГНЯ!'), '#fb923c', 2.0);
+          showGameToast('🔥 +4% ' + T('FIRE RATE!','ТЕМПА ОГНЯ!'), '#fb923c', 2.0);
         }
       },
       {
@@ -18044,12 +18045,12 @@ function triggerLevelUp(){
         cat: isMagicWep ? 'magic' : 'weapon',
         max: 99,
         isBonus: true,
-        desc: 'Даёт +4% к шансу крита и +0.10x к множителю крит. урона.',
-        descEn: 'Grants +4% crit chance and +0.10x critical damage multiplier.',
+        desc: 'Даёт +3% к шансу крита и +0.06x к множителю крит. урона.',
+        descEn: 'Grants +3% crit chance and +0.06x critical damage multiplier.',
         apply: p => {
-          p.critChance = Math.min(0.90, (p.critChance || 0) + 0.04);
-          clampPlayerCritMult(p, 0.10);
-          showGameToast('🎯 +4% ' + T('CRIT!','КРИТ!'), '#facc15', 2.0);
+          p.critChance = Math.min(0.90, (p.critChance || 0) + 0.03);
+          clampPlayerCritMult(p, 0.06);
+          showGameToast('🎯 +3% ' + T('CRIT!','КРИТ!'), '#facc15', 2.0);
         }
       },
       {
@@ -18059,10 +18060,10 @@ function triggerLevelUp(){
         cat: 'defense',
         max: 99,
         isBonus: true,
-        desc: 'Мгновенно исцеляет +40% от максимального HP.',
-        descEn: 'Instantly restores +40% of maximum health.',
+        desc: 'Мгновенно исцеляет +35% от максимального HP.',
+        descEn: 'Instantly restores +35% of maximum health.',
         apply: p => {
-          const heal = Math.round(p.maxHp * 0.40);
+          const heal = Math.round(p.maxHp * 0.35);
           p.hp = Math.min(p.maxHp, p.hp + heal);
           showGameToast('❤️ +' + heal + ' HP!', '#22c55e', 2.0);
         }
@@ -27803,14 +27804,21 @@ function update(dt){
             const d = Math.hypot(e.x-p.x, e.y-p.y);
             if(d <= radius+(e.c?.r||10)){
               hurt(e, voidDmg, {isCrit: !!isCritVoid});
-              // Гравитационное притяжение к сингулярности Ока Бездны
-              if(!e.isBoss && !e.isMiniBoss && !(e.c && e.c.boss) && d > 15){
-                const pullAngle = Math.atan2(p.y - e.y, p.x - e.x);
-                const pullDist = p.voidSingularity
-                  ? Math.min(54, (radius - d) * 0.48 + 14)
-                  : Math.min(34, (radius - d) * 0.35 + 8);
-                e.x += Math.cos(pullAngle) * pullDist;
-                e.y += Math.sin(pullAngle) * pullDist;
+              // Гравитационный контроль Ока Бездны: стягивает дальних врагов к безопасной орбите (~104px), а прорвавшихся в упор — мягко отбрасывает наружу!
+              if(!e.isBoss && !e.isMiniBoss && !(e.c && e.c.boss)){
+                const safeOrbit = 104;
+                if(d > safeOrbit + 10){
+                  const pullAngle = Math.atan2(p.y - e.y, p.x - e.x);
+                  const maxInward = Math.max(0, d - safeOrbit);
+                  const pullDist = Math.min(maxInward, p.voidSingularity ? 36 : 24);
+                  e.x += Math.cos(pullAngle) * pullDist;
+                  e.y += Math.sin(pullAngle) * pullDist;
+                } else if(d < safeOrbit - 12){
+                  const pushAngle = d > 1 ? Math.atan2(e.y - p.y, e.x - p.x) : Math.random() * 6.283;
+                  const pushSpd = p.voidSingularity ? 260 : 210;
+                  e.kbVx = (e.kbVx || 0) + Math.cos(pushAngle) * pushSpd;
+                  e.kbVy = (e.kbVy || 0) + Math.sin(pushAngle) * pushSpd;
+                }
               }
               applyEnemySlowOrCC(e, p.voidSingularity ? 0.70 : 0.55, p.voidSingularity ? 1.6 : 1.2);
             }
@@ -28660,9 +28668,22 @@ function update(dt){
         if(vd<vor.r){
           const isBossOrMini = !!(e.isBoss || e.isMiniBoss || (e.c && e.c.boss));
           if(!isBossOrMini){
-            const pullSpeed=110*(1-vd/vor.r);
-            e.x+=(vdx/(vd||1))*pullSpeed*dt;
-            e.y+=(vdy/(vd||1))*pullSpeed*dt;
+            if(vor.source === 'void_singularity'){
+              // Сингулярность вокруг игрока удерживает врагов на безопасной орбите, не затягивая их в хитбокс героя
+              if(vd > 106){
+                const pullSpeed=85*(1-vd/vor.r);
+                e.x+=(vdx/(vd||1))*pullSpeed*dt;
+                e.y+=(vdy/(vd||1))*pullSpeed*dt;
+              } else if(vd < 90 && vd > 1){
+                const pushSpeed=75*(1-vd/90);
+                e.x-=(vdx/vd)*pushSpeed*dt;
+                e.y-=(vdy/vd)*pushSpeed*dt;
+              }
+            } else {
+              const pullSpeed=110*(1-vd/vor.r);
+              e.x+=(vdx/(vd||1))*pullSpeed*dt;
+              e.y+=(vdy/(vd||1))*pullSpeed*dt;
+            }
           } else {
             applyEnemySlowOrCC(e, 0.25, 0.45);
           }
