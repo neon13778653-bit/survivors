@@ -539,11 +539,15 @@ async function testEndingCutscene(){
  assert.equal(e.run('isEndingCutsceneOpen()'),false,'View Battle Stats must close ending overlay');
  assert.equal(e.element('btn-go-ending').style.display,'flex','Gameover modal must offer Watch Ending button after Ch3 win');
 
- // Re-open from gameover modal, Skip straight to Finale, then Return to Main Menu
+ // Re-open from gameover modal, Skip straight to Finale, Replay back to Act I, then Return to Main Menu
  e.element('btn-go-ending').onclick();
  assert.equal(e.run('isEndingCutsceneOpen()'),true);
  e.element('btn-ending-skip').onclick({});
  assert.equal(e.run('_endingState.act'),3,'Skip button must jump directly to Finale Card');
+ assert.ok(e.element('ending-sectors-row').innerHTML.includes('01')&&e.element('ending-sectors-row').innerHTML.includes('03'),'Finale card must show 3 liberated sector pills');
+ e.element('btn-ending-replay').onclick({});
+ assert.equal(e.run('_endingState.act'),0,'Replay button must restart ending cutscene at Act I');
+ e.element('btn-ending-skip').onclick({});
  e.element('btn-ending-menu').onclick({});
  assert.equal(e.run('isEndingCutsceneOpen()'),false,'Return to Main Menu must close ending cutscene');
  assert.equal(e.run('currentScreen'),'menu','Return to Main Menu must return to lobby menu');
@@ -551,6 +555,22 @@ async function testEndingCutscene(){
  // Profile shows replay button once Ch3 is cleared
  e.run("openModal('modal-profile')");
  assert.ok(e.element('profile-body').innerHTML.includes('btn-prof-ending'),'Profile must show Watch Ending replay button after Ch3 clear');
+
+ // Boss fight must clear pre-existing crates/airdrops and block new crate/airdrop spawns during boss arena
+ const bossCrateCheck=e.run(`(()=>{
+  save.unlockedLvls=[1,2,3];selectedLvlIdx=2;startGame();G.spawnT=0;
+  G.crates=[{x:G.p.x-600,y:G.p.y},{x:G.p.x+120,y:G.p.y}];
+  G.airdrops=[{x:G.p.x-500,y:G.p.y,altitude:0,vy:110,landed:true,hp:50,maxHp:50,flareT:0,dead:false}];
+  G.wave=20;spawnBioButcherBoss();
+  const afterSpawnCrates=G.crates.length, afterSpawnDrops=G.airdrops.length;
+  G.nextAirdropT=0;G.t=200;G.lastCrateWave=10;
+  for(let i=0;i<15;i++) update(1/60);
+  return {afterSpawnCrates,afterSpawnDrops,duringCrates:G.crates.length,duringDrops:G.airdrops.length};
+ })()`);
+ assert.equal(bossCrateCheck.afterSpawnCrates,0,'prepareBossArena must clear pre-existing crates');
+ assert.equal(bossCrateCheck.afterSpawnDrops,0,'prepareBossArena must clear pre-existing airdrops');
+ assert.equal(bossCrateCheck.duringCrates,0,'No crates may spawn during active boss fight');
+ assert.equal(bossCrateCheck.duringDrops,0,'No airdrops may spawn during active boss fight');
 
  // All 6 extra languages translate THE END
  for(const lang of ['de','es','fr','zh','ja','pt']){
