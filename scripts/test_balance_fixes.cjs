@@ -624,5 +624,241 @@ async function testFreshStartAndGiveAll(){
  assert.equal(e.run('save.accLv'),1);
  assert.deepEqual(Array.from(e.run('save.unlockedLvls')),[1]);
 }
-(async()=>{for(const test of [testFrameTransitions,testRevive,testDamageAndStats,testEconomyAndRarity,testSecondaryAndWaves,testGroundDamageAndHealing,testEvolutionSlots,testCadenceAndRefund,testAdaptiveDifficultyAndFixes,testPlaytestAuditFixes,testTesterFeedbackFixes,testAccountXpAndUnlocks,testEndingCutscene,testFreshStartAndGiveAll]){await test();console.log('PASS '+test.name);}})().catch(e=>{console.error(e);process.exitCode=1;});
+async function testSpeedTreantAndBossOverhaul(){
+ const e=await fresh();
+ // 1. Move speed at 315 cap still upgrades to 20/20 and converts overflow into Crit Chance
+ const spdRes=e.run(`(()=>{
+  save.inv=Object.keys(ITEMS);save.unlockedChars=CHARACTERS.map(c=>c.id);
+  save.selectedChar='kael';save.accLv=25;save.gold=69587;
+  save.hpLv=20;save.dmgLv=20;save.pickLv=20;save.rateLv=20;save.spdLv=16;
+  save.equip={weapon:'w_laser',shield:'sh_aegis',pet:'pet_treant',art1:'art_chronos',art2:'art_heart',art3:'art_crown'};
+  renderStats();
+  const html16=document.getElementById('stat-up-list').innerHTML;
+  const crit16=calcStats().spdCrit;
+  for(let k=0;k<4;k++) document.getElementById('stat-up-list').onclick({target:{closest:()=>({dataset:{up:'spd'},disabled:false})}});
+  const crit20=calcStats().spdCrit;
+  startGame();
+  return {hasCapLock:html16.includes('is-cap'),spdLv:save.spdLv,crit16,crit20,runOverflow:G.p.spdOverflowCrit};
+ })()`);
+ assert.equal(spdRes.hasCapLock,false,'Move speed Lv.16 must not be locked by CAP');
+ assert.equal(spdRes.spdLv,20,'Move speed must reach 20/20 MAX');
+ assert.ok(spdRes.crit20>spdRes.crit16+0.02,'Overflow Move Speed must increase Crit Chance');
+ assert.ok(spdRes.runOverflow>0.02,'startGame must apply spdOverflowCrit');
+
+ // 2. Treant heals consistently out-of-combat AND in-combat with a moving Sanctuary Aura following the hero
+ const trRes=e.run(`(()=>{
+  save.unlockedLvls=[1,2,3];selectedLvlIdx=2;save.inv=Object.keys(ITEMS);
+  save.equip={weapon:'w_pistol',shield:null,pet:'pet_treant',art1:null,art2:null,art3:null};
+  save.itemUpgrades={pet_treant:{dmg:10,cool:10,hp:10}};
+  startGame();G.spawnT=0;G.spawn=1e9;G.waveSpawnedCount=0;G.nextAirdropT=1e9;G.enemies=[];G.crates=[];G.pickups=[];
+  G.p.maxHp=355;G.p.hp=60;G.p.regen=0;G.p.cd=1e9;G.p.speed=315;
+  keys['KeyD']=true;
+  const popups=[];let maxDist=0;
+  for(let f=0;f<600;f++){
+   G.waveProgressT=0;G.spawn=1e9;
+   const n0=G.fx.length;update(1/60);
+   for(let i=n0;i<G.fx.length;i++) if(G.fx[i]&&G.fx[i].type==='dmg'&&String(G.fx[i].txt).includes('💚')) popups.push(G.fx[i].txt);
+   const aura=G.fx.find(x=>x.type==='sanctuaryGrove');
+   if(aura) maxDist=Math.max(maxDist,Math.hypot(aura.x-G.p.x,aura.y-G.p.y));
+  }
+  keys['KeyD']=false;
+  return {healed:Math.round(G.p.hp-60),popups,maxDist};
+ })()`);
+ assert.ok(trRes.healed>=140,`Lv10 Treant must heal >=140 HP in 10s out of combat, got ${trRes.healed}`);
+ assert.ok(trRes.maxDist<=5,`Treant Sanctuary Aura must follow moving hero, maxDist=${trRes.maxDist}`);
+ assert.equal([...new Set(trRes.popups)].length,1,`Treant heal numbers must stay consistent, got ${JSON.stringify(trRes.popups)}`);
+
+ // 3. Patient Zero 2-Stage Apotheosis Rebirth & Final Cutscene lifecycle + canvas stack check
+ const pzRes=e.run(`(()=>{
+  save.unlockedLvls=[1,2,3];selectedLvlIdx=2;save.inv=Object.keys(ITEMS);save.equip={weapon:'w_pistol'};
+  startGame();G.spawnT=0;G.spawn=1e9;G.wave=50;G.waveSpawnedCount=9999;G.enemies=[];G.p.cd=1e9;
+  spawnPatientZeroBoss();
+  const b=G.enemies.find(x=>x.isBoss);
+  b.spawnState='active';b.invulnerable=false;
+  const s1Hp=b.maxHp;
+  b.hp=50;hurt(b,500);
+  const inRebirth=(b.spawnState==='apotheosis_rebirth'&&!b.dead&&b.invulnerable===true);
+  const endingDuringRebirth=isEndingCutsceneOpen();
+  for(let f=0;f<180;f++) update(1/60);
+  const after={spawnState:b.spawnState,phase2Form:b.phase2Form,hp:b.hp,maxHp:b.maxHp,invuln:b.invulnerable};
+  b.hp=50;hurt(b,500);
+  return {s1Hp,inRebirth,endingDuringRebirth,after,deadS2:b.dead,cleared:!!G.chapterClearedPending,noBossIntercept:!_PET_INTERCEPT_TYPES.has('apocalypse_orb')&&!_PET_INTERCEPT_TYPES.has('abomination')};
+ })()`);
+ assert.equal(pzRes.inRebirth,true,'Patient Zero Stage 1 defeat must trigger apotheosis_rebirth');
+ assert.equal(pzRes.endingDuringRebirth,false,'Ending cutscene must not open during Stage 2 rebirth');
+ assert.equal(pzRes.after.phase2Form,true,'Patient Zero must enter Stage 2 Apotheosis after rebirth');
+ assert.equal(pzRes.after.invuln,false,'Patient Zero must become targetable after rebirth');
+ assert.ok(pzRes.after.hp>=pzRes.after.maxHp*0.95 && pzRes.after.maxHp>pzRes.s1Hp,'Stage 2 must grant a higher full HP bar');
+ assert.equal(pzRes.deadS2,true,'Stage 2 defeat must kill Patient Zero');
+ assert.equal(pzRes.cleared,true,'Stage 2 defeat must trigger Chapter 3 victory/ending');
+ assert.equal(pzRes.noBossIntercept,true,'Boss signature projectiles must not be deleted by pet body-block');
+}
+async function testChapter1BossRework(){
+ const e=await fresh();
+ // 1. Airborne leaping bosses (jumpY > 24) must not deal ground body-contact damage while mid-air
+ const airRes=e.run(`(()=>{
+  selectedLvlIdx=0;save.equip={weapon:'w_pistol',shield:null,pet:null};startGame();
+  G.spawn=1e9;G.waveSpawnedCount=9999;G.enemies=[];G.p.cd=1e9;G.p.inv=0;G.p.hp=200;G.p.maxHp=200;
+  spawnGravediggerBoss(false);
+  const b=G.enemies.find(x=>x.isBoss);
+  b.spawnState='active';b.invulnerable=false;b.action='leap_air';b.actionT=0.3;b.actionMaxT=0.42;
+  b.leapStartX=G.p.x;b.leapStartY=G.p.y;b.leapTargetX=G.p.x;b.leapTargetY=G.p.y;
+  b.x=G.p.x;b.y=G.p.y;b.jumpY=80;
+  update(1/60);
+  return 200-G.p.hp;
+ })()`);
+ assert.equal(airRes,0,'Mid-air leaping boss (jumpY>24) must not deal ground contact damage');
+
+ // 2. All 3 Chapter 1 bosses must actively punish mindless back-and-forth walking (previously 0 dmg on Gravedigger/Abomination)
+ for(const [kind,wave,spawner] of [['gravedigger',10,'spawnGravediggerBoss(false)'],['abomination',20,'spawnAbominationBoss()'],['rat_king',30,'spawnRatKingBoss()']]){
+  const res=e.run(`(()=>{
+   selectedLvlIdx=0;save.inv=Object.keys(ITEMS);save.hpLv=5;save.spdLv=5;
+   save.equip={weapon:'w_pistol',shield:null,pet:null};startGame();
+   G.nextAirdropT=1e9;G.spawn=1e9;G.wave=${wave};G.waveSpawnedCount=9999;G.enemies=[];G.bossShockwaves=[];
+   G.p.maxHp=99999;G.p.hp=99999;G.p.cd=1e9;
+   ${spawner};
+   const b=G.enemies.find(x=>x.isBoss);b.spawnState='active';b.invulnerable=false;
+   let dmg=0,hits=0,hadToxicNova=false;
+   for(let f=0;f<15*60;f++){
+    const t=f/60,a=G.bossArena;
+    const tx=a.cx+Math.sin(t*1.5)*240,ty=a.cy+140;
+    const dx=tx-G.p.x,dy=ty-G.p.y,d=Math.hypot(dx,dy)||1;
+    keys.KeyD=dx/d>0.2;keys.KeyA=dx/d<-0.2;keys.KeyS=dy/d>0.2;keys.KeyW=dy/d<-0.2;
+    const hp0=G.p.hp;update(1/60);
+    if(G.p.hp<hp0){dmg+=hp0-G.p.hp;hits++;}
+    if(G.bossShockwaves.some(s=>s.type==='chitin_toxic_nova')) hadToxicNova=true;
+   }
+   keys.KeyD=keys.KeyA=keys.KeyS=keys.KeyW=false;
+   return {dmg:Math.round(dmg),hits,hadToxicNova};
+  })()`);
+  assert.ok(res.hits>=4 && res.dmg>=120,`${kind} must punish mindless back-and-forth walking (>=4 hits & >=120 dmg in 15s), got ${JSON.stringify(res)}`);
+  assert.equal(res.hadToxicNova,false,`${kind} (Ch1) must not spawn undodgeable chitin_toxic_nova`);
+ }
+}
+async function testChapter2BossRework(){
+ const e=await fresh();
+ // 1. Airborne leaping Toxic Slime (negative jumpY) must not deal ground body-contact damage mid-air
+ const slimeAir=e.run(`(()=>{
+  selectedLvlIdx=1;save.unlockedLvls=[1,2,3];save.equip={weapon:'w_pistol',shield:null,pet:null};startGame();
+  G.spawn=1e9;G.waveSpawnedCount=9999;G.enemies=[];G.p.cd=1e9;G.p.inv=0;G.p.hp=300;G.p.maxHp=300;
+  spawnSlimeBoss();
+  const b=G.enemies.find(x=>x.isBoss);
+  b.spawnState='active';b.invulnerable=false;b.action='slam_air';b.actionT=0.22;b.jumpDur=0.44;
+  b.jumpStartX=G.p.x;b.jumpStartY=G.p.y;b.jumpTargetX=G.p.x;b.jumpTargetY=G.p.y;
+  b.x=G.p.x;b.y=G.p.y;b.jumpY=-68;
+  update(1/60);
+  return 300-G.p.hp;
+ })()`);
+ assert.equal(slimeAir,0,'Mid-air Toxic Slime (negative jumpY) must not deal ground contact damage');
+
+ // 2. All 4 Chapter 2 bosses punish mindless back-and-forth walking & Toxic Slime avoids undodgeable chitin_toxic_nova
+ for(const [kind,wave,spawner] of [['broodmother',10,'spawnBroodmotherBoss()'],['toxic_slime',20,'spawnSlimeBoss()'],['treant',30,'spawnTreantBoss()'],['kraken',40,'spawnKrakenBoss()']]){
+  const res=e.run(`(()=>{
+   selectedLvlIdx=1;save.unlockedLvls=[1,2,3];save.inv=Object.keys(ITEMS);save.hpLv=10;save.spdLv=10;
+   save.equip={weapon:'w_pistol',shield:null,pet:null};startGame();
+   G.nextAirdropT=1e9;G.spawn=1e9;G.wave=${wave};G.waveSpawnedCount=9999;G.enemies=[];G.bossShockwaves=[];
+   G.p.maxHp=99999;G.p.hp=99999;G.p.cd=1e9;
+   ${spawner};
+   const b=G.enemies.find(x=>x.isBoss);b.spawnState='active';b.invulnerable=false;
+   let dmg=0,hits=0,hadToxicNova=false;
+   for(let f=0;f<15*60;f++){
+    const t=f/60,a=G.bossArena;
+    const tx=a.cx+Math.sin(t*1.5)*250,ty=a.cy+145;
+    const dx=tx-G.p.x,dy=ty-G.p.y,d=Math.hypot(dx,dy)||1;
+    keys.KeyD=dx/d>0.2;keys.KeyA=dx/d<-0.2;keys.KeyS=dy/d>0.2;keys.KeyW=dy/d<-0.2;
+    const hp0=G.p.hp;update(1/60);
+    if(G.p.hp<hp0){dmg+=hp0-G.p.hp;hits++;}
+    if(G.bossShockwaves.some(s=>s.type==='chitin_toxic_nova')) hadToxicNova=true;
+   }
+   keys.KeyD=keys.KeyA=keys.KeyS=keys.KeyW=false;
+   return {dmg:Math.round(dmg),hits,hadToxicNova};
+  })()`);
+  assert.ok(res.hits>=4 && res.dmg>=150,`${kind} must punish mindless back-and-forth walking (>=4 hits & >=150 dmg in 15s), got ${JSON.stringify(res)}`);
+  assert.equal(res.hadToxicNova,false,`${kind} (Ch2) must not spawn undodgeable chitin_toxic_nova`);
+ }
+}
+async function testChapter3BossRework(){
+ const e=await fresh();
+ // 1. Mid-air Patient Zero (crimson_leap_air) must not deal ground body-contact damage even near takeoff/landing
+ const pzAir=e.run(`(()=>{
+  selectedLvlIdx=2;save.unlockedLvls=[1,2,3];save.equip={weapon:'w_pistol',shield:null,pet:null};startGame();
+  G.spawn=1e9;G.waveSpawnedCount=9999;G.enemies=[];G.p.cd=1e9;G.p.inv=0;G.p.hp=500;G.p.maxHp=500;
+  spawnPatientZeroBoss();
+  const b=G.enemies.find(x=>x.isBoss);
+  b.spawnState='active';b.invulnerable=false;b.action='crimson_leap_air';b.actionT=0.35;b.actionMaxT=0.40;
+  b.leapStartX=G.p.x;b.leapStartY=G.p.y;b.leapTargetX=G.p.x;b.leapTargetY=G.p.y;
+  b.x=G.p.x;b.y=G.p.y;b.jumpY=10;
+  update(1/60);
+  return 500-G.p.hp;
+ })()`);
+ assert.equal(pzAir,0,'Mid-air Patient Zero (crimson_leap_air) must not deal ground contact damage');
+
+ // 2. Regular Ch3 bunker mobs & summoned boss adds must NEVER hit harder than Ch3 bosses (preventing W1-W5 mob brick wall)
+ const mobDmgCheck=e.run(`(()=>{
+  selectedLvlIdx=2;save.unlockedLvls=[1,2,3];save.equip={weapon:'w_pistol',shield:null,pet:null};startGame();
+  G.spawnT=0;G.wave=5;G.spawn=1e9;G.waveSpawnedCount=0;G.enemies=[];G.p.cd=1e9;G.p.inv=0;G.p.armor=0.25;G.p.hp=500;G.p.maxHp=500;G.p.shield=0;
+  spawn(CONFIG.enemies.bunker_servo_hound,0,0,{x:G.p.x,y:G.p.y});
+  G.enemies[0].x=G.p.x;G.enemies[0].y=G.p.y;
+  update(1/60);
+  const w5Hound=Math.round(500-G.p.hp);
+  G.wave=50;G.waveSpawnedCount=0;G.enemies=[];G.p.inv=0;G.p.armor=0.35;G.p.hp=500;G.p.maxHp=500;G.p.shield=0;
+  spawn(CONFIG.enemies.bunker_bio_brute,0,0,{x:G.p.x,y:G.p.y});
+  G.enemies[0].x=G.p.x;G.enemies[0].y=G.p.y;
+  update(1/60);
+  const w50Brute=Math.round(500-G.p.hp);
+  G.enemies=[];G.p.inv=0;G.p.hp=500;G.p.shield=0;
+  spawnPatientZeroBoss();
+  const b=G.enemies.find(x=>x.isBoss);b.spawnState='active';b.x=G.p.x+400;b.y=G.p.y+400;
+  spawnBossBunkerAdds(G,b,['bunker_saw_bot'],0.35,3,'#ef4444');
+  const add=G.enemies.find(x=>x.isBossAdd);add.x=G.p.x;add.y=G.p.y;
+  update(1/60);
+  const w50Add=Math.round(500-G.p.hp);
+  return {w5Hound,w50Brute,w50Add};
+ })()`);
+ assert.ok(mobDmgCheck.w5Hound>0 && mobDmgCheck.w5Hound<=50,`Ch3 W5 Servo-Hound must be survivable in 4★ gear (<=50 dmg), got ${mobDmgCheck.w5Hound}`);
+ assert.ok(mobDmgCheck.w50Brute>0 && mobDmgCheck.w50Brute<=85,`Ch3 W50 Bio-Brute must not out-damage W50 boss (<=85 dmg), got ${mobDmgCheck.w50Brute}`);
+ assert.ok(mobDmgCheck.w50Add>0 && mobDmgCheck.w50Add<=75,`Summoned Ch3 boss add must deal scaled damage (<=75 dmg at W50), got ${mobDmgCheck.w50Add}`);
+
+ // 3. All 5 Chapter 3 bosses punish mindless walking AND lazy circling (esp. Chitin Reaper!), spawn 0 chitin_toxic_nova, and stay <=115 max single hit
+ for(const [kind,wave,spawner] of [
+  ['cyber_cerberus',10,'spawnCyberCerberusBoss()'],
+  ['bio_butcher',20,'spawnBioButcherBoss()'],
+  ['chitin_reaper',30,'spawnChitinReaperBoss()'],
+  ['neuro_overmind',40,'spawnNeuroOvermindBoss()'],
+  ['patient_zero',50,'spawnPatientZeroBoss()']
+ ]){
+  for(const mode of ['backforth','circle']){
+   const res=e.run(`(()=>{
+    selectedLvlIdx=2;save.unlockedLvls=[1,2,3];save.inv=Object.keys(ITEMS);save.hpLv=20;save.spdLv=20;
+    save.equip={weapon:'w_pistol',shield:null,pet:null};startGame();
+    G.nextAirdropT=1e9;G.spawn=1e9;G.wave=${wave};G.waveSpawnedCount=9999;G.enemies=[];G.bossShockwaves=[];
+    G.p.maxHp=99999;G.p.hp=99999;G.p.armor=0.38;G.p.cd=1e9;
+    ${spawner};
+    const b=G.enemies.find(x=>x.isBoss);b.spawnState='active';b.invulnerable=false;
+    let dmg=0,hits=0,maxHit=0,hadToxicNova=false;
+    for(let f=0;f<20*60;f++){
+     const t=f/60,a=G.bossArena;
+     let tx,ty;
+     if('${mode}'==='circle'){
+      const ang=t*1.35,rad=(a.rad||a.size/2)-45;
+      tx=a.cx+Math.cos(ang)*rad*0.78;ty=a.cy+Math.sin(ang)*rad*0.78;
+     } else {
+      tx=a.cx+Math.sin(t*1.5)*220;ty=a.cy+120;
+     }
+     const dx=tx-G.p.x,dy=ty-G.p.y,d=Math.hypot(dx,dy)||1;
+     keys.KeyD=dx/d>0.2;keys.KeyA=dx/d<-0.2;keys.KeyS=dy/d>0.2;keys.KeyW=dy/d<-0.2;
+     const hp0=G.p.hp;update(1/60);
+     if(G.p.hp<hp0){const lost=hp0-G.p.hp;dmg+=lost;hits++;if(lost>maxHit)maxHit=lost;}
+     if(G.bossShockwaves.some(s=>s.type==='chitin_toxic_nova')) hadToxicNova=true;
+    }
+    keys.KeyD=keys.KeyA=keys.KeyS=keys.KeyW=false;
+    return {dmg:Math.round(dmg),hits,maxHit:Math.round(maxHit),hadToxicNova};
+   })()`);
+   assert.ok(res.hits>=4 && res.dmg>=240,`${kind} (${mode}) must punish lazy movement (>=4 hits & >=240 dmg in 20s), got ${JSON.stringify(res)}`);
+   assert.equal(res.hadToxicNova,false,`${kind} (Ch3) must not spawn undodgeable chitin_toxic_nova`);
+   assert.ok(res.maxHit<=115,`${kind} (${mode}) single-hit damage must be calibrated (<=115 on 0.38 armor), got ${res.maxHit}`);
+  }
+ }
+}
+(async()=>{for(const test of [testFrameTransitions,testRevive,testDamageAndStats,testEconomyAndRarity,testSecondaryAndWaves,testGroundDamageAndHealing,testEvolutionSlots,testCadenceAndRefund,testAdaptiveDifficultyAndFixes,testPlaytestAuditFixes,testTesterFeedbackFixes,testAccountXpAndUnlocks,testEndingCutscene,testFreshStartAndGiveAll,testSpeedTreantAndBossOverhaul,testChapter1BossRework,testChapter2BossRework,testChapter3BossRework]){await test();console.log('PASS '+test.name);}})().catch(e=>{console.error(e);process.exitCode=1;});
 

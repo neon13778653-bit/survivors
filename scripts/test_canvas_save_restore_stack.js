@@ -69,6 +69,8 @@ const fn = new Function('window', 'document', 'Image', 'Audio', 'addEventListene
   ${code}
   return {
     save, startGame, update, drawGame,
+    spawnGravediggerBoss, spawnAbominationBoss, spawnRatKingBoss,
+    spawnBroodmotherBoss, spawnSlimeBoss, spawnTreantBoss, spawnKrakenBoss,
     spawnCyberCerberusBoss, spawnBioButcherBoss, spawnChitinReaperBoss,
     spawnNeuroOvermindBoss, spawnPatientZeroBoss,
     setSelectedLvlIdx: (idx) => { selectedLvlIdx = idx; },
@@ -84,6 +86,13 @@ env.startGame();
 const g = env.getG();
 
 const bosses = [
+  { name: 'Gravedigger', spawn: () => env.spawnGravediggerBoss(false) },
+  { name: 'Abomination', spawn: env.spawnAbominationBoss },
+  { name: 'RatKing', spawn: env.spawnRatKingBoss },
+  { name: 'Broodmother', spawn: env.spawnBroodmotherBoss },
+  { name: 'ToxicSlime', spawn: env.spawnSlimeBoss },
+  { name: 'Treant', spawn: env.spawnTreantBoss },
+  { name: 'Kraken', spawn: env.spawnKrakenBoss },
   { name: 'CyberCerberus', spawn: env.spawnCyberCerberusBoss },
   { name: 'BioButcher', spawn: env.spawnBioButcherBoss },
   { name: 'ChitinReaper', spawn: env.spawnChitinReaperBoss },

@@ -22,8 +22,12 @@ async function heroTransactions(){
  e.run('save.hpLv=4;save.gold=1000');buyHero(e,'hp');assert.equal(e.run('save.hpLv'),4);assert.equal(e.run('save.gold'),1000);
  e.run('save.hpLv=20;save.accLv=20');buyHero(e,'hp');assert.equal(e.run('save.hpLv'),20);assert.equal(e.run('save.gold'),1000);
  e.run('save.hpLv=0;save.gold=0');buyHero(e,'hp');assert.equal(e.run('save.hpLv'),0);assert.equal(e.run('save.gold'),0);
- e.run("save.inv=Object.keys(ITEMS);save.selectedChar='kael';save.gold=1000;save.spdLv=0;save.equip={weapon:'w_pistol',shield:'sh_aegis',pet:'pet_bat',art1:'art_crown',art2:'art_overdrive',art3:'art_stim'}");
- assert.equal(e.run('calcStats().spd'),315);buyHero(e,'spd');assert.equal(e.run('save.spdLv'),0);assert.equal(e.run('save.gold'),1000);
+ e.run("save.inv=Object.keys(ITEMS);save.selectedChar='kael';save.gold=1000;save.spdLv=0;save.accLv=20;save.equip={weapon:'w_pistol',shield:'sh_aegis',pet:'pet_bat',art1:'art_crown',art2:'art_overdrive',art3:'art_stim'}");
+ const prevSpdCrit=e.run('calcStats().spdCrit');
+ assert.equal(e.run('calcStats().spd'),315);buyHero(e,'spd');
+ assert.equal(e.run('save.spdLv'),1,'Move speed at 315 cap must still upgrade via Crit Chance overflow');
+ assert.ok(e.run('calcStats().spdCrit')>prevSpdCrit,'Overflow speed upgrade must increase spdCrit');
+ assert.ok(e.run('save.gold')<1000);
 }
 async function petTransactions(){
  const e=await fresh();e.run("save.inv=Object.keys(ITEMS);statsPetSel='pet_treant';save.gems=1000;save.itemUpgrades={};selectStatsTab('pets')");
