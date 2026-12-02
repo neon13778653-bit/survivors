@@ -9606,7 +9606,7 @@ if(cv && typeof cv.addEventListener==='function'){
 addEventListener('resize',()=>resize(false));resize(true);
 
 // Спрайты персонажей (ленивая подгрузка — на старте грузится только активный герой)
-const ASSET_VER='v=22';
+const ASSET_VER='v=23';
 function verUrl(u){return u+(u.includes('?')?'&':'?')+ASSET_VER;}
 function lazyImg(path,addVer){
   const img=new Image();
@@ -18320,7 +18320,7 @@ function getAbilityIcon(id, isEvolved){
   if(isEvolved){
     let innerContent = '';
     if(iconSrc){
-      innerContent = `<img src="${iconSrc}" class="ab-icon-img" alt="${baseId}" style="width:100%;height:100%;object-fit:contain;border-radius:10px">`;
+      innerContent = `<img src="${verUrl(iconSrc)}" class="ab-icon-img" alt="${baseId}" style="width:100%;height:100%;object-fit:contain;border-radius:10px">`;
     } else if(vectorSvg){
       innerContent = `<div class="ab-vector-box ${boxType}">${vectorSvg}</div>`;
     } else {
@@ -18337,7 +18337,7 @@ function getAbilityIcon(id, isEvolved){
   }
 
   if(iconSrc){
-    return `<img src="${iconSrc}" class="ab-icon-img" alt="${baseId}">`;
+    return `<img src="${verUrl(iconSrc)}" class="ab-icon-img" alt="${baseId}">`;
   }
   if(vectorSvg){
     return `<div class="ab-vector-box">${vectorSvg}</div>`;
