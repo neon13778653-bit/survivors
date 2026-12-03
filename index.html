@@ -9606,7 +9606,7 @@ if(cv && typeof cv.addEventListener==='function'){
 addEventListener('resize',()=>resize(false));resize(true);
 
 // Спрайты персонажей (ленивая подгрузка — на старте грузится только активный герой)
-const ASSET_VER='v=24';
+const ASSET_VER='v=25';
 function verUrl(u){return u+(u.includes('?')?'&':'?')+ASSET_VER;}
 function lazyImg(path,addVer){
   const img=new Image();
@@ -10059,8 +10059,6 @@ function slotEmptyIcon(slotKey){
 }
 function renderMenuLoadout(){
   const slotsEl=document.getElementById('menu-loadout-slots');
-  const hdrEl=document.getElementById('stage-loadout-lbl');
-  if(hdrEl)hdrEl.textContent=T('GEAR','СНАРЯЖЕНИЕ');
   const loadoutBtn=document.getElementById('btn-stage-loadout');
   if(loadoutBtn)loadoutBtn.setAttribute?.('title',T('Gear','Снаряжение'));
   if(!slotsEl)return;
@@ -10336,11 +10334,9 @@ function updateMenuUI(){
   document.getElementById('prof-xp-fill').style.width=Math.min(100,Math.round((save.accXp||0)/accNeed(al)*100))+'%';
   document.getElementById('menu-gold').textContent=formatMenuAmount(save.gold);
   document.getElementById('menu-gold').title=String(save.gold||0);
-  const invGold=document.getElementById('inv-gold');if(invGold)invGold.textContent=save.gold||0;
   const statsGold=document.getElementById('stats-gold');if(statsGold)statsGold.textContent=save.gold||0;
   const mg=document.getElementById('menu-gems');
   if(mg){mg.textContent=formatMenuAmount(save.gems);mg.title=String(save.gems||0);}
-  const invGems=document.getElementById('inv-gems');if(invGems)invGems.textContent=save.gems||0;
   const stGems=document.getElementById('stats-gems');if(stGems)stGems.textContent=save.gems||0;
 
   const lvl=LEVELS[selectedLvlIdx];
@@ -11538,8 +11534,82 @@ const _I18N_P3_EXTRA = {
     'GAME COMPLETE · WATCH ENDING':'JOGO ZERADO · VER FINAL'
   }
 };
+const _I18N_P4_EXTRA = {
+  de: {
+    'unlocks at Account Lv.':'wird ab Konto-Lv. freigeschaltet', 'now Lv.':'aktuell Lv.',
+    'Gear / Storage':'Ausrüstung / Lager', 'Stats & Pets':'Werte & Begleiter',
+    'Forge (Gear Upgrades)':'Schmiede (Ausrüstung)', 'Heroes Shop':'Helden-Shop',
+    'OPEN':'OFFEN', 'BUY IN MENU':'IM MENÜ KAUFEN', 'CLAIM':'ABHOLEN',
+    'SKIP +5 WAVES':'+5 WELLEN SKIP', 'SKIP BOSS':'BOSS SKIP', 'GIVE ALL':'ALLES GEBEN',
+    'Shield durability':'Schildstärke', 'Shield recharge':'Schildladung',
+    'Damage reduction':'Schadensreduktion', 'Critical strike':'Kritischer Treffer',
+    'Rate capped: 50% of excess converts to damage':'Tempolimit: 50% Überschuss wird zu Schaden',
+    'Speed capped: 60% of excess converts to Crit Chance':'Tempolimit: 60% Überschuss wird zu Krit-Chance',
+    'Fully upgraded · Speed excess: +':'Maximal · Tempo-Überschuss: +', 'Crit':'Krit'
+  },
+  es: {
+    'unlocks at Account Lv.':'se desbloquea en Nv. de cuenta', 'now Lv.':'ahora Nv.',
+    'Gear / Storage':'Equipo / Almacén', 'Stats & Pets':'Mejoras y Mascotas',
+    'Forge (Gear Upgrades)':'Forja (Mejoras)', 'Heroes Shop':'Tienda de Héroes',
+    'OPEN':'ABIERTO', 'BUY IN MENU':'COMPRAR EN MENÚ', 'CLAIM':'RECLAMAR',
+    'SKIP +5 WAVES':'SALTAR +5 OLEADAS', 'SKIP BOSS':'SALTAR JEFE', 'GIVE ALL':'DAR TODO',
+    'Shield durability':'Durabilidad de escudo', 'Shield recharge':'Recarga de escudo',
+    'Damage reduction':'Reducción de daño', 'Critical strike':'Golpe crítico',
+    'Rate capped: 50% of excess converts to damage':'Límite de cadencia: 50% del exceso pasa a daño',
+    'Speed capped: 60% of excess converts to Crit Chance':'Límite de velocidad: 60% del exceso pasa a crítico',
+    'Fully upgraded · Speed excess: +':'Nivel máximo · Exceso de vel.: +', 'Crit':'Crít'
+  },
+  fr: {
+    'unlocks at Account Lv.':'débloqué au Niv. de compte', 'now Lv.':'actuellement Niv.',
+    'Gear / Storage':'Équipement / Stockage', 'Stats & Pets':'Stats & Familiers',
+    'Forge (Gear Upgrades)':'Forge (Améliorations)', 'Heroes Shop':'Boutique des Héros',
+    'OPEN':'OUVERT', 'BUY IN MENU':'ACHETER AU MENU', 'CLAIM':'RÉCLAMER',
+    'SKIP +5 WAVES':'PASSER +5 VAGUES', 'SKIP BOSS':'PASSER BOSS', 'GIVE ALL':'TOUT DONNER',
+    'Shield durability':'Durabilité du bouclier', 'Shield recharge':'Recharge du bouclier',
+    'Damage reduction':'Réduction de dégâts', 'Critical strike':'Coup critique',
+    'Rate capped: 50% of excess converts to damage':'Cadence max : 50% du surplus converti en dégâts',
+    'Speed capped: 60% of excess converts to Crit Chance':'Vitesse max : 60% du surplus converti en critique',
+    'Fully upgraded · Speed excess: +':'Niveau max · Surplus vitesse : +', 'Crit':'Crit'
+  },
+  zh: {
+    'unlocks at Account Lv.':'账号等级解锁：', 'now Lv.':'当前等级',
+    'Gear / Storage':'装备 / 仓库', 'Stats & Pets':'属性与宠物',
+    'Forge (Gear Upgrades)':'铁匠铺（装备强化）', 'Heroes Shop':'英雄商店',
+    'OPEN':'已开启', 'BUY IN MENU':'在菜单购买', 'CLAIM':'领取',
+    'SKIP +5 WAVES':'跳过+5波', 'SKIP BOSS':'跳过首领', 'GIVE ALL':'一键全满',
+    'Shield durability':'护盾上限', 'Shield recharge':'护盾回复',
+    'Damage reduction':'伤害减免', 'Critical strike':'暴击率',
+    'Rate capped: 50% of excess converts to damage':'攻速已达上限：50%溢出转为伤害',
+    'Speed capped: 60% of excess converts to Crit Chance':'移速已达上限：60%溢出转为暴击率',
+    'Fully upgraded · Speed excess: +':'已满级 · 移速溢出：+', 'Crit':'暴击'
+  },
+  ja: {
+    'unlocks at Account Lv.':'アカウントLvで解放：', 'now Lv.':'現在Lv.',
+    'Gear / Storage':'装備 / 倉庫', 'Stats & Pets':'強化＆ペット',
+    'Forge (Gear Upgrades)':'鍛冶屋（装備強化）', 'Heroes Shop':'ヒーローショップ',
+    'OPEN':'解放済', 'BUY IN MENU':'メニューで購入', 'CLAIM':'受取',
+    'SKIP +5 WAVES':'+5ウェーブスキップ', 'SKIP BOSS':'ボススキップ', 'GIVE ALL':'全解放',
+    'Shield durability':'シールド耐久', 'Shield recharge':'シールド回復',
+    'Damage reduction':'ダメージ軽減', 'Critical strike':'クリティカル',
+    'Rate capped: 50% of excess converts to damage':'連射上限：超過分の50%がダメージに変換',
+    'Speed capped: 60% of excess converts to Crit Chance':'速度上限：超過分の60%がクリティカルに変換',
+    'Fully upgraded · Speed excess: +':'最大強化 · 速度超過：+', 'Crit':'クリ'
+  },
+  pt: {
+    'unlocks at Account Lv.':'desbloqueia no Nv. de conta', 'now Lv.':'agora Nv.',
+    'Gear / Storage':'Equipamento / Baú', 'Stats & Pets':'Status e Mascotes',
+    'Forge (Gear Upgrades)':'Forja (Melhorias)', 'Heroes Shop':'Loja de Heróis',
+    'OPEN':'ABERTO', 'BUY IN MENU':'COMPRAR NO MENU', 'CLAIM':'RESGATAR',
+    'SKIP +5 WAVES':'PULAR +5 ONDAS', 'SKIP BOSS':'PULAR CHEFE', 'GIVE ALL':'DAR TUDO',
+    'Shield durability':'Durabilidade do escudo', 'Shield recharge':'Recarga do escudo',
+    'Damage reduction':'Redução de dano', 'Critical strike':'Acerto crítico',
+    'Rate capped: 50% of excess converts to damage':'Limite de cadência: 50% do excesso vira dano',
+    'Speed capped: 60% of excess converts to Crit Chance':'Limite de velocidade: 60% do excesso vira crítico',
+    'Fully upgraded · Speed excess: +':'Nível máximo · Excesso de vel.: +', 'Crit':'Crít'
+  }
+};
 for(const langKey of Object.keys(I18N)){
-  const merged = Object.assign({}, _I18N_MENU_EXTRA[langKey] || {}, _I18N_P3_EXTRA[langKey] || {});
+  const merged = Object.assign({}, _I18N_MENU_EXTRA[langKey] || {}, _I18N_P3_EXTRA[langKey] || {}, _I18N_P4_EXTRA[langKey] || {});
   Object.assign(I18N[langKey], merged);
   const ci = _I18N_CI[langKey] || {};
   for(const k in merged) ci[k.toLowerCase()] = merged[k];
@@ -11898,7 +11968,7 @@ const ITEMS={
   m_scepter:{s:'weapon',r:3,n:'Чародейский скипетр',img:'img/weapons/weapon_prismatic_scepter_icon.webp',ic:'🌈',d:'Призматический луч непрерывно прорезает строй врагов.',dmg:13.5,fireRate:'3.1 /сек',range:'280 м',speed:1350,pierce:99,isLaser:true,combatStats:true,color:'#e879f9',kind:'magic',m:{dmg:.08,cool:.96}},
   m_heaven:{s:'weapon',r:4,n:'Посох небесной кары',img:'img/weapons/weapon_heaven_staff_icon.webp',ic:'⚡',d:'Призывает столбы грома с оглушением элитных врагов.',dmg:94,fireRate:'1.35 /сек',range:'310 м',special:'heaven',stun:.70,radius:68,combatStats:true,color:'#fef08a',kind:'magic',m:{dmg:.20,cool:.92,critChance:.08}},
   m_void:{s:'weapon',r:4,n:'Око Бездны (Сфера)',img:'img/weapons/weapon_void_eye_icon.webp',ic:'🔮',d:'Выпускает исполинское гравитационное кольцо Бездны, притягивающее и сокрушающее врагов в большом радиусе.',dmg:122,fireRate:'1.25 /сек',range:'285 м',radius:240,special:'void_pulse',combatStats:true,color:'#a78bfa',kind:'magic',m:{dmg:.22,cool:.92,critChance:.08}},
-  m_astral:{s:'weapon',r:5,n:'Астральный посох «Сверхновая»',img:'img/weapons/weapon_astral_staff_icon.webp',ic:'🌌',d:'Запускает сингулярности, детонирующие ослепительной сверхновой.',dmg:192,fireRate:'1.15 /сек',range:'335 м',speed:540,aoe:125,special:'supernova',combatStats:true,color:'#c084fc',kind:'magic',m:{dmg:.28,cool:.90,critChance:.12,pierce:1}},
+  m_astral:{s:'weapon',r:5,n:'Астральный посох «Сверхновая»',img:'img/weapons/weapon_astral_staff_icon.webp',ic:'🌌',d:'Запускает сингулярности, детонирующие ослепительной сверхновой.',dmg:230,fireRate:'1.25 /сек',range:'335 м',speed:740,aoe:125,special:'supernova',combatStats:true,color:'#c084fc',kind:'magic',m:{dmg:.28,cool:.90,critChance:.12,pierce:1}},
 
   // === ЩИТЫ (1★ - 5★) — ТАКТИЧЕСКИЙ БУФЕР ПОВЕРХ ЗДОРОВЬЯ ===
   sh_buckler: {s:'shield',r:1,n:'Барьерный щит',img:'img/shields/shield_buckler_icon.webp',ic:'🛡️',d:'Тактический барьерный щит. Проецирует силовое поле на +28 к прочности щита (зарядка 1.8/сек вне боя).',shield:28,shieldRegen:1.8,m:{shield:28,shieldRegen:1.8}},
@@ -13272,8 +13342,6 @@ document.getElementById('inv-tabs').onclick=e=>{const b=e.target.closest('[data-
   document.getElementById('inv-tab-up').style.display=b.dataset.tab==='up'?'block':'none'};
 
 function renderInventory(){
-  const invGold=document.getElementById('inv-gold');if(invGold)invGold.textContent=save.gold||0;
-  const invGems=document.getElementById('inv-gems');if(invGems)invGems.textContent=save.gems||0;
   const stGems=document.getElementById('stats-gems');if(stGems)stGems.textContent=save.gems||0;
   renderEquip();
   const cap=statCap();
@@ -13483,8 +13551,8 @@ function renderStats(){
       ? T('Fully upgraded · Speed excess: +','Макс. уровень · Избыток скорости: +')+(cur.spdCrit*100).toFixed(1)+'% '+T('Crit','Крит')
       : T('Fully upgraded','Максимальный уровень');
     else if(noGain)reason=T('Current loadout has reached the stat cap','Достигнут предел с текущим снаряжением');
-    else if(convertedToDmg)reason=T('Rate capped: excess converts into damage (+50%)','Потолок темпа: избыток идёт в урон (+50%)');
-    else if(convertedToCrit)reason=T('Speed capped: excess converts into Crit Chance (+60%)','Потолок скорости: избыток идёт в шанс крита (+60%)');
+    else if(convertedToDmg)reason=T('Rate capped: 50% of excess converts to damage','Потолок темпа: 50% избытка идёт в урон');
+    else if(convertedToCrit)reason=T('Speed capped: 60% of excess converts to Crit Chance','Потолок скорости: 60% избытка идёт в шанс крита');
     const curDisp = (u.k==='spd' && (cur.spdCrit||0)>1e-4)
       ? `${fmtS(u.k,cur[u.k])} (+${(cur.spdCrit*100).toFixed(1)}% 🎯)`
       : fmtS(u.k,cur[u.k]);
@@ -14203,10 +14271,10 @@ let showcaseCharIdx = 0;
 const HERO_VISUAL_META = {
   john:   { col:'#f97316', rgb:'249,115,22', role:'BALANCED',      roleRu:'УНИВЕРСАЛ',    perk:'ALL-ROUNDER', perkRu:'БАЛАНС' },
   marcus: { col:'#38bdf8', rgb:'56,189,248', role:'HEAVY ASSAULT', roleRu:'ШТУРМОВИК',    perk:'×2 VOLLEY',   perkRu:'×2 ЗАЛП' },
-  leon:   { col:'#22c55e', rgb:'34,197,94',  role:'RAPID SCOUT',   roleRu:'РАЗВЕДЧИК',    perk:'+28% RATE',   perkRu:'+28% ТЕМП' },
+  leon:   { col:'#22c55e', rgb:'34,197,94',  role:'RAPID SCOUT',   roleRu:'РАЗВЕДЧИК',    perk:'+19% RATE',   perkRu:'+19% ТЕМП' },
   viktor: { col:'#ef4444', rgb:'239,68,68',  role:'HIGH BURST',    roleRu:'АЛХИМИК',      perk:'+65% DMG',    perkRu:'+65% УРОН' },
-  rex:    { col:'#a855f7', rgb:'168,85,247', role:'CYBER TANK',    roleRu:'КИБЕР-ТАНК',   perk:'+12% ARMOR',  perkRu:'+12% БРОНЯ' },
-  kael:   { col:'#f59e0b', rgb:'245,158,11', role:'CYBER NINJA',   roleRu:'КИБЕРНИНДЗЯ',  perk:'+12% CRIT',   perkRu:'+12% КРИТ' }
+  rex:    { col:'#a855f7', rgb:'168,85,247', role:'CYBER TANK',    roleRu:'КИБЕР-ТАНК',   perk:'+14% ARMOR',  perkRu:'+14% БРОНЯ' },
+  kael:   { col:'#f59e0b', rgb:'245,158,11', role:'CYBER NINJA',   roleRu:'КИБЕРНИНДЗЯ',  perk:'+15% CRIT',   perkRu:'+15% КРИТ' }
 };
 
 function navShowcaseChar(delta){
@@ -17663,6 +17731,7 @@ const ABILITY_ICON_FILES = {
   wep_hellfire_eruption: 'img/abilities/style2/wep_hellfire_eruption.webp',
   wep_scepter_prism: 'img/abilities/style2/wep_scepter_prism.webp',
   wep_scepter_refraction: 'img/abilities/style2/wep_scepter_refraction.webp',
+  wep_scepter_overcharge: 'img/abilities/style2/wep_scepter_overcharge.webp',
   wep_heaven_smite: 'img/abilities/style2/wep_heaven_smite.webp',
   wep_heaven_wrath: 'img/abilities/style2/wep_heaven_wrath.webp',
   wep_void_gravity: 'img/abilities/style2/wep_void_gravity.webp',
@@ -17677,6 +17746,7 @@ const ABILITY_ICON_FILES = {
   wep_python_quickdraw: 'img/abilities/style2/wep_python_quickdraw.webp',
   wep_vector_drum: 'img/abilities/style2/wep_vector_drum.webp',
   wep_vector_hollow: 'img/abilities/style2/wep_vector_hollow.webp',
+  wep_vector_ap: 'img/abilities/style2/wep_vector_ap.webp',
   wep_jericho_armor_pierce: 'img/abilities/style2/wep_jericho_armor_pierce.webp',
   wep_jericho_handcannon: 'img/abilities/style2/wep_jericho_handcannon.webp',
   wep_marauder_heavy_barrel: 'img/abilities/style2/wep_marauder_heavy_barrel.webp',
@@ -17687,10 +17757,13 @@ const ABILITY_ICON_FILES = {
   wep_aa12_slug: 'img/abilities/style2/wep_aa12_slug.webp',
   wep_nova_fusion: 'img/abilities/style2/wep_nova_fusion.webp',
   wep_nova_overcharge: 'img/abilities/style2/wep_nova_overcharge.webp',
+  wep_nova_cryo: 'img/abilities/style2/wep_nova_cryo.webp',
   wep_phantom_superconductor: 'img/abilities/style2/wep_phantom_superconductor.webp',
   wep_phantom_rail: 'img/abilities/style2/wep_phantom_rail.webp',
+  wep_phantom_overload: 'img/abilities/style2/wep_phantom_overload.webp',
   wep_laser_bifurcation: 'img/abilities/style2/wep_laser_bifurcation.webp',
   wep_laser_burn: 'img/abilities/style2/wep_laser_burn.webp',
+  wep_laser_overheat: 'img/abilities/style2/wep_laser_overheat.webp',
   wep_grimoire_corpse_explosion: 'img/abilities/style2/wep_grimoire_corpse_explosion.webp',
   wep_grimoire_soul_drain: 'img/abilities/style2/wep_grimoire_soul_drain.webp',
   bonus_gold: 'img/abilities/style2/bonus_gold.webp',

@@ -351,7 +351,13 @@ async function testTesterFeedbackFixes(){
  assert.ok(e.run('ITEMS.w_nova.dmg')>=95 && e.run('ITEMS.w_nova.speed')>=900,'w_nova must have competitive Ch3 speed & damage');
  assert.ok(e.run('ITEMS.w_aa12.spread')<=0.18 && parseInt(e.run('ITEMS.w_aa12.range'),10)>=280,'w_aa12 must have tighter spread & mid-range reach');
  assert.ok(e.run('ITEMS.m_void.radius')>=230 && parseInt(e.run('ITEMS.m_void.range'),10)>=280,'m_void must have viable Bunker range & pulse radius');
- assert.ok(e.run('ITEMS.m_astral.dmg')<=200,'m_astral base damage must stay balanced against w_laser/w_phantom');
+ assert.ok(e.run('ITEMS.m_astral.dmg')>=210 && e.run('ITEMS.m_astral.dmg')<=245 && e.run('ITEMS.m_astral.speed')>=700,'m_astral base damage & speed must stay balanced against w_laser/w_phantom');
+ assert.equal(e.run('HERO_VISUAL_META.leon.perk'),'+19% RATE','Leon badge must match actual +19% fire rate');
+ assert.equal(e.run('HERO_VISUAL_META.rex.perk'),'+14% ARMOR','Rex badge must match actual +14% armor');
+ assert.equal(e.run('HERO_VISUAL_META.kael.perk'),'+15% CRIT','Kael badge must match actual +15% crit');
+ for(const aid of ['wep_vector_ap','wep_nova_cryo','wep_phantom_overload','wep_laser_overheat','wep_scepter_overcharge']){
+  assert.ok(e.run(`Boolean(ABILITY_ICON_FILES['${aid}'])`),`${aid} must have a style2 webp icon entry`);
+ }
  assert.ok(e.run('Array.isArray(CHAPTER_LOOT_CONFIG[3].waves[10].highWeaponPool) && CHAPTER_LOOT_CONFIG[3].waves[10].highWeaponPool.length===3'),'Ch3 W10 must allow 5* weapon highPool once 4* weapon is owned');
  assert.ok(e.run('LEVELS[1].multHp')<=1.85 && e.run('LEVELS[1].multDmg')<=1.35,'Ch2 transition must be smoother than 1.95/1.40');
  const heroCurve=e.run(`(()=>{
